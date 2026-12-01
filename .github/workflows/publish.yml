@@ -1,0 +1,27 @@
+# Выкладывает final.mp4 из рендера в Releases (обычная ссылка на скачивание).
+# Срабатывает сам после каждого успешного «Render short»; при пуше этого файла — для запуска 46732627930.
+name: Publish video
+on:
+  workflow_run:
+    workflows: ["Render short"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [".github/workflows/publish.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: ${{ github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      RUN_ID: ${{ github.event.workflow_run.id || '46732627930' }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-video
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: gh release create "render-$RUN_ID" final.mp4 -R "${{ github.repository }}" --title "Video (render $RUN_ID)" --notes "1080x1920, 30 fps"
