@@ -3,7 +3,7 @@
 // русская озвучка); setTimeMap переводит реальное время английского голоса в это время по опорным словам.
 import React from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import plan from "./plan.json";
 import { FPS, VFPS, Scene3D, Room, Box, Sign, Clock, Shelf, Plant, Doodle, Actor, CamKey, pointKeys, bonkAt, useSec, HEAD_Z, REST_F, REST_B, canvasTex, setTimeMap } from "./kit";
@@ -335,7 +335,6 @@ const Caption: React.FC = () => {
 const RF = (story: number) => Math.round(N(story) * VFPS);   // кадр рендера для секунды истории
 export const TOTAL = RF(SCENES[SCENES.length - 1].t1);
 export const Video: React.FC = () => {
-  const { durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {SCENES.map((s, i) => {
@@ -349,9 +348,7 @@ export const Video: React.FC = () => {
           </Sequence>
         );
       })}
-      <Audio src={staticFile(plan.voice)} />
-      <Audio src={staticFile("music.wav")} loop
-        volume={(f) => interpolate(f, [0, 10, durationInFrames - 22, durationInFrames], [0, 0.11, 0.11, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      {/* голос и музыка сводятся отдельно (ffmpeg в .github/workflows/render.yml) — рендер видео без звука */}
       <Caption />
     </AbsoluteFill>
   );
