@@ -1,0 +1,1453 @@
+{
+ "fps": 30,
+ "total": 1667,
+ "video": "video.mp4",
+ "voice": "voice_en.wav",
+ "music": "music.wav",
+ "mix": {
+  "voice": 1,
+  "music": 0.11
+ },
+ "caption": {
+  "size": 92,
+  "stroke": 16,
+  "bottom": 600,
+  "highlight": null
+ },
+ "groups": [
+  {
+   "text": "Right before landing,",
+   "start": 0,
+   "end": 36,
+   "words": [
+    {
+     "text": "Right",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "text": "before",
+     "start": 8,
+     "end": 19
+    },
+    {
+     "text": "landing,",
+     "start": 19,
+     "end": 36
+    }
+   ]
+  },
+  {
+   "text": "they switch off",
+   "start": 36,
+   "end": 62,
+   "words": [
+    {
+     "text": "they",
+     "start": 36,
+     "end": 43
+    },
+    {
+     "text": "switch",
+     "start": 43,
+     "end": 55
+    },
+    {
+     "text": "off",
+     "start": 55,
+     "end": 62
+    }
+   ]
+  },
+  {
+   "text": "the cabin lights.",
+   "start": 62,
+   "end": 89,
+   "words": [
+    {
+     "text": "the",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "text": "cabin",
+     "start": 66,
+     "end": 78
+    },
+    {
+     "text": "lights.",
+     "start": 78,
+     "end": 89
+    }
+   ]
+  },
+  {
+   "text": "So you can",
+   "start": 89,
+   "end": 106,
+   "words": [
+    {
+     "text": "So",
+     "start": 89,
+     "end": 95
+    },
+    {
+     "text": "you",
+     "start": 95,
+     "end": 100
+    },
+    {
+     "text": "can",
+     "start": 100,
+     "end": 106
+    }
+   ]
+  },
+  {
+   "text": "see better.",
+   "start": 106,
+   "end": 125,
+   "words": [
+    {
+     "text": "see",
+     "start": 106,
+     "end": 113
+    },
+    {
+     "text": "better.",
+     "start": 113,
+     "end": 125
+    }
+   ]
+  },
+  {
+   "text": "Imagine you're in",
+   "start": 125,
+   "end": 156,
+   "words": [
+    {
+     "text": "Imagine",
+     "start": 125,
+     "end": 143
+    },
+    {
+     "text": "you're",
+     "start": 143,
+     "end": 151
+    },
+    {
+     "text": "in",
+     "start": 151,
+     "end": 156
+    }
+   ]
+  },
+  {
+   "text": "seat 23C.",
+   "start": 156,
+   "end": 193,
+   "words": [
+    {
+     "text": "seat",
+     "start": 156,
+     "end": 175
+    },
+    {
+     "text": "23C.",
+     "start": 175,
+     "end": 193
+    }
+   ]
+  },
+  {
+   "text": "Tray table up,",
+   "start": 193,
+   "end": 222,
+   "words": [
+    {
+     "text": "Tray",
+     "start": 193,
+     "end": 203
+    },
+    {
+     "text": "table",
+     "start": 203,
+     "end": 216
+    },
+    {
+     "text": "up,",
+     "start": 216,
+     "end": 222
+    }
+   ]
+  },
+  {
+   "text": "window shade open,",
+   "start": 222,
+   "end": 254,
+   "words": [
+    {
+     "text": "window",
+     "start": 222,
+     "end": 235
+    },
+    {
+     "text": "shade",
+     "start": 235,
+     "end": 245
+    },
+    {
+     "text": "open,",
+     "start": 245,
+     "end": 254
+    }
+   ]
+  },
+  {
+   "text": "your neighbor snoring.",
+   "start": 254,
+   "end": 293,
+   "words": [
+    {
+     "text": "your",
+     "start": 254,
+     "end": 259
+    },
+    {
+     "text": "neighbor",
+     "start": 259,
+     "end": 272
+    },
+    {
+     "text": "snoring.",
+     "start": 272,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "text": "Then suddenly darkness.",
+   "start": 293,
+   "end": 340,
+   "words": [
+    {
+     "text": "Then",
+     "start": 293,
+     "end": 302
+    },
+    {
+     "text": "suddenly",
+     "start": 302,
+     "end": 322
+    },
+    {
+     "text": "darkness.",
+     "start": 322,
+     "end": 340
+    }
+   ]
+  },
+  {
+   "text": "Hey,",
+   "start": 340,
+   "end": 352,
+   "words": [
+    {
+     "text": "Hey,",
+     "start": 340,
+     "end": 352
+    }
+   ]
+  },
+  {
+   "text": "I was reading!",
+   "start": 352,
+   "end": 383,
+   "words": [
+    {
+     "text": "I",
+     "start": 352,
+     "end": 358
+    },
+    {
+     "text": "was",
+     "start": 358,
+     "end": 365
+    },
+    {
+     "text": "reading!",
+     "start": 365,
+     "end": 383
+    }
+   ]
+  },
+  {
+   "text": "A flight attendant",
+   "start": 383,
+   "end": 416,
+   "words": [
+    {
+     "text": "A",
+     "start": 383,
+     "end": 389
+    },
+    {
+     "text": "flight",
+     "start": 389,
+     "end": 400
+    },
+    {
+     "text": "attendant",
+     "start": 400,
+     "end": 416
+    }
+   ]
+  },
+  {
+   "text": "walks down the",
+   "start": 416,
+   "end": 438,
+   "words": [
+    {
+     "text": "walks",
+     "start": 416,
+     "end": 427
+    },
+    {
+     "text": "down",
+     "start": 427,
+     "end": 434
+    },
+    {
+     "text": "the",
+     "start": 434,
+     "end": 438
+    }
+   ]
+  },
+  {
+   "text": "aisle and checks",
+   "start": 438,
+   "end": 468,
+   "words": [
+    {
+     "text": "aisle",
+     "start": 438,
+     "end": 449
+    },
+    {
+     "text": "and",
+     "start": 449,
+     "end": 455
+    },
+    {
+     "text": "checks",
+     "start": 455,
+     "end": 468
+    }
+   ]
+  },
+  {
+   "text": "only one thing:",
+   "start": 468,
+   "end": 492,
+   "words": [
+    {
+     "text": "only",
+     "start": 468,
+     "end": 475
+    },
+    {
+     "text": "one",
+     "start": 475,
+     "end": 484
+    },
+    {
+     "text": "thing:",
+     "start": 484,
+     "end": 492
+    }
+   ]
+  },
+  {
+   "text": "is your shade",
+   "start": 492,
+   "end": 514,
+   "words": [
+    {
+     "text": "is",
+     "start": 492,
+     "end": 497
+    },
+    {
+     "text": "your",
+     "start": 497,
+     "end": 504
+    },
+    {
+     "text": "shade",
+     "start": 504,
+     "end": 514
+    }
+   ]
+  },
+  {
+   "text": "open?",
+   "start": 514,
+   "end": 520,
+   "words": [
+    {
+     "text": "open?",
+     "start": 514,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "text": "Why?",
+   "start": 520,
+   "end": 526,
+   "words": [
+    {
+     "text": "Why?",
+     "start": 520,
+     "end": 526
+    }
+   ]
+  },
+  {
+   "text": "It's not nap",
+   "start": 526,
+   "end": 550,
+   "words": [
+    {
+     "text": "It's",
+     "start": 526,
+     "end": 534
+    },
+    {
+     "text": "not",
+     "start": 534,
+     "end": 540
+    },
+    {
+     "text": "nap",
+     "start": 540,
+     "end": 550
+    }
+   ]
+  },
+  {
+   "text": "time.",
+   "start": 550,
+   "end": 561,
+   "words": [
+    {
+     "text": "time.",
+     "start": 550,
+     "end": 561
+    }
+   ]
+  },
+  {
+   "text": "Think about switching",
+   "start": 561,
+   "end": 594,
+   "words": [
+    {
+     "text": "Think",
+     "start": 561,
+     "end": 572
+    },
+    {
+     "text": "about",
+     "start": 572,
+     "end": 580
+    },
+    {
+     "text": "switching",
+     "start": 580,
+     "end": 594
+    }
+   ]
+  },
+  {
+   "text": "off the light",
+   "start": 594,
+   "end": 611,
+   "words": [
+    {
+     "text": "off",
+     "start": 594,
+     "end": 600
+    },
+    {
+     "text": "the",
+     "start": 600,
+     "end": 605
+    },
+    {
+     "text": "light",
+     "start": 605,
+     "end": 611
+    }
+   ]
+  },
+  {
+   "text": "in your room",
+   "start": 611,
+   "end": 629,
+   "words": [
+    {
+     "text": "in",
+     "start": 611,
+     "end": 616
+    },
+    {
+     "text": "your",
+     "start": 616,
+     "end": 621
+    },
+    {
+     "text": "room",
+     "start": 621,
+     "end": 629
+    }
+   ]
+  },
+  {
+   "text": "at night.",
+   "start": 629,
+   "end": 644,
+   "words": [
+    {
+     "text": "at",
+     "start": 629,
+     "end": 635
+    },
+    {
+     "text": "night.",
+     "start": 635,
+     "end": 644
+    }
+   ]
+  },
+  {
+   "text": "At first,",
+   "start": 644,
+   "end": 657,
+   "words": [
+    {
+     "text": "At",
+     "start": 644,
+     "end": 648
+    },
+    {
+     "text": "first,",
+     "start": 648,
+     "end": 657
+    }
+   ]
+  },
+  {
+   "text": "it's pitch black.",
+   "start": 657,
+   "end": 687,
+   "words": [
+    {
+     "text": "it's",
+     "start": 657,
+     "end": 666
+    },
+    {
+     "text": "pitch",
+     "start": 666,
+     "end": 676
+    },
+    {
+     "text": "black.",
+     "start": 676,
+     "end": 687
+    }
+   ]
+  },
+  {
+   "text": "A minute later,",
+   "start": 687,
+   "end": 712,
+   "words": [
+    {
+     "text": "A",
+     "start": 687,
+     "end": 690
+    },
+    {
+     "text": "minute",
+     "start": 690,
+     "end": 701
+    },
+    {
+     "text": "later,",
+     "start": 701,
+     "end": 712
+    }
+   ]
+  },
+  {
+   "text": "you can see",
+   "start": 712,
+   "end": 730,
+   "words": [
+    {
+     "text": "you",
+     "start": 712,
+     "end": 718
+    },
+    {
+     "text": "can",
+     "start": 718,
+     "end": 724
+    },
+    {
+     "text": "see",
+     "start": 724,
+     "end": 730
+    }
+   ]
+  },
+  {
+   "text": "your slippers.",
+   "start": 730,
+   "end": 755,
+   "words": [
+    {
+     "text": "your",
+     "start": 730,
+     "end": 736
+    },
+    {
+     "text": "slippers.",
+     "start": 736,
+     "end": 755
+    }
+   ]
+  },
+  {
+   "text": "That's your eyes",
+   "start": 755,
+   "end": 777,
+   "words": [
+    {
+     "text": "That's",
+     "start": 755,
+     "end": 764
+    },
+    {
+     "text": "your",
+     "start": 764,
+     "end": 770
+    },
+    {
+     "text": "eyes",
+     "start": 770,
+     "end": 777
+    }
+   ]
+  },
+  {
+   "text": "adjusting to the",
+   "start": 777,
+   "end": 800,
+   "words": [
+    {
+     "text": "adjusting",
+     "start": 777,
+     "end": 790
+    },
+    {
+     "text": "to",
+     "start": 790,
+     "end": 795
+    },
+    {
+     "text": "the",
+     "start": 795,
+     "end": 800
+    }
+   ]
+  },
+  {
+   "text": "dark.",
+   "start": 800,
+   "end": 807,
+   "words": [
+    {
+     "text": "dark.",
+     "start": 800,
+     "end": 807
+    }
+   ]
+  },
+  {
+   "text": "And it's slow:",
+   "start": 807,
+   "end": 831,
+   "words": [
+    {
+     "text": "And",
+     "start": 807,
+     "end": 812
+    },
+    {
+     "text": "it's",
+     "start": 812,
+     "end": 820
+    },
+    {
+     "text": "slow:",
+     "start": 820,
+     "end": 831
+    }
+   ]
+  },
+  {
+   "text": "a full adjustment",
+   "start": 831,
+   "end": 857,
+   "words": [
+    {
+     "text": "a",
+     "start": 831,
+     "end": 834
+    },
+    {
+     "text": "full",
+     "start": 834,
+     "end": 840
+    },
+    {
+     "text": "adjustment",
+     "start": 840,
+     "end": 857
+    }
+   ]
+  },
+  {
+   "text": "takes about 20",
+   "start": 857,
+   "end": 885,
+   "words": [
+    {
+     "text": "takes",
+     "start": 857,
+     "end": 866
+    },
+    {
+     "text": "about",
+     "start": 866,
+     "end": 875
+    },
+    {
+     "text": "20",
+     "start": 875,
+     "end": 885
+    }
+   ]
+  },
+  {
+   "text": "minutes.",
+   "start": 885,
+   "end": 900,
+   "words": [
+    {
+     "text": "minutes.",
+     "start": 885,
+     "end": 900
+    }
+   ]
+  },
+  {
+   "text": "But takeoff and",
+   "start": 900,
+   "end": 929,
+   "words": [
+    {
+     "text": "But",
+     "start": 900,
+     "end": 908
+    },
+    {
+     "text": "takeoff",
+     "start": 908,
+     "end": 923
+    },
+    {
+     "text": "and",
+     "start": 923,
+     "end": 929
+    }
+   ]
+  },
+  {
+   "text": "landing are the",
+   "start": 929,
+   "end": 951,
+   "words": [
+    {
+     "text": "landing",
+     "start": 929,
+     "end": 942
+    },
+    {
+     "text": "are",
+     "start": 942,
+     "end": 946
+    },
+    {
+     "text": "the",
+     "start": 946,
+     "end": 951
+    }
+   ]
+  },
+  {
+   "text": "most dangerous minutes",
+   "start": 951,
+   "end": 984,
+   "words": [
+    {
+     "text": "most",
+     "start": 951,
+     "end": 957
+    },
+    {
+     "text": "dangerous",
+     "start": 957,
+     "end": 974
+    },
+    {
+     "text": "minutes",
+     "start": 974,
+     "end": 984
+    }
+   ]
+  },
+  {
+   "text": "of a flight.",
+   "start": 984,
+   "end": 1000,
+   "words": [
+    {
+     "text": "of",
+     "start": 984,
+     "end": 987
+    },
+    {
+     "text": "a",
+     "start": 987,
+     "end": 990
+    },
+    {
+     "text": "flight.",
+     "start": 990,
+     "end": 1000
+    }
+   ]
+  },
+  {
+   "text": "If something goes",
+   "start": 1000,
+   "end": 1026,
+   "words": [
+    {
+     "text": "If",
+     "start": 1000,
+     "end": 1007
+    },
+    {
+     "text": "something",
+     "start": 1007,
+     "end": 1016
+    },
+    {
+     "text": "goes",
+     "start": 1016,
+     "end": 1026
+    }
+   ]
+  },
+  {
+   "text": "wrong,",
+   "start": 1026,
+   "end": 1035,
+   "words": [
+    {
+     "text": "wrong,",
+     "start": 1026,
+     "end": 1035
+    }
+   ]
+  },
+  {
+   "text": "the lights can",
+   "start": 1035,
+   "end": 1056,
+   "words": [
+    {
+     "text": "the",
+     "start": 1035,
+     "end": 1041
+    },
+    {
+     "text": "lights",
+     "start": 1041,
+     "end": 1050
+    },
+    {
+     "text": "can",
+     "start": 1050,
+     "end": 1056
+    }
+   ]
+  },
+  {
+   "text": "go out instantly.",
+   "start": 1056,
+   "end": 1086,
+   "words": [
+    {
+     "text": "go",
+     "start": 1056,
+     "end": 1062
+    },
+    {
+     "text": "out",
+     "start": 1062,
+     "end": 1068
+    },
+    {
+     "text": "instantly.",
+     "start": 1068,
+     "end": 1086
+    }
+   ]
+  },
+  {
+   "text": "By the rules,",
+   "start": 1086,
+   "end": 1116,
+   "words": [
+    {
+     "text": "By",
+     "start": 1086,
+     "end": 1096
+    },
+    {
+     "text": "the",
+     "start": 1096,
+     "end": 1102
+    },
+    {
+     "text": "rules,",
+     "start": 1102,
+     "end": 1116
+    }
+   ]
+  },
+  {
+   "text": "a plane must",
+   "start": 1116,
+   "end": 1135,
+   "words": [
+    {
+     "text": "a",
+     "start": 1116,
+     "end": 1121
+    },
+    {
+     "text": "plane",
+     "start": 1121,
+     "end": 1129
+    },
+    {
+     "text": "must",
+     "start": 1129,
+     "end": 1135
+    }
+   ]
+  },
+  {
+   "text": "be emptied in",
+   "start": 1135,
+   "end": 1160,
+   "words": [
+    {
+     "text": "be",
+     "start": 1135,
+     "end": 1139
+    },
+    {
+     "text": "emptied",
+     "start": 1139,
+     "end": 1152
+    },
+    {
+     "text": "in",
+     "start": 1152,
+     "end": 1160
+    }
+   ]
+  },
+  {
+   "text": "90 seconds.",
+   "start": 1160,
+   "end": 1181,
+   "words": [
+    {
+     "text": "90",
+     "start": 1160,
+     "end": 1168
+    },
+    {
+     "text": "seconds.",
+     "start": 1168,
+     "end": 1181
+    }
+   ]
+  },
+  {
+   "text": "There's no time",
+   "start": 1181,
+   "end": 1202,
+   "words": [
+    {
+     "text": "There's",
+     "start": 1181,
+     "end": 1189
+    },
+    {
+     "text": "no",
+     "start": 1189,
+     "end": 1195
+    },
+    {
+     "text": "time",
+     "start": 1195,
+     "end": 1202
+    }
+   ]
+  },
+  {
+   "text": "to wait for",
+   "start": 1202,
+   "end": 1220,
+   "words": [
+    {
+     "text": "to",
+     "start": 1202,
+     "end": 1208
+    },
+    {
+     "text": "wait",
+     "start": 1208,
+     "end": 1216
+    },
+    {
+     "text": "for",
+     "start": 1216,
+     "end": 1220
+    }
+   ]
+  },
+  {
+   "text": "your eyes to",
+   "start": 1220,
+   "end": 1238,
+   "words": [
+    {
+     "text": "your",
+     "start": 1220,
+     "end": 1226
+    },
+    {
+     "text": "eyes",
+     "start": 1226,
+     "end": 1232
+    },
+    {
+     "text": "to",
+     "start": 1232,
+     "end": 1238
+    }
+   ]
+  },
+  {
+   "text": "adjust,",
+   "start": 1238,
+   "end": 1253,
+   "words": [
+    {
+     "text": "adjust,",
+     "start": 1238,
+     "end": 1253
+    }
+   ]
+  },
+  {
+   "text": "so they get",
+   "start": 1253,
+   "end": 1268,
+   "words": [
+    {
+     "text": "so",
+     "start": 1253,
+     "end": 1259
+    },
+    {
+     "text": "they",
+     "start": 1259,
+     "end": 1264
+    },
+    {
+     "text": "get",
+     "start": 1264,
+     "end": 1268
+    }
+   ]
+  },
+  {
+   "text": "them ready in",
+   "start": 1268,
+   "end": 1288,
+   "words": [
+    {
+     "text": "them",
+     "start": 1268,
+     "end": 1273
+    },
+    {
+     "text": "ready",
+     "start": 1273,
+     "end": 1284
+    },
+    {
+     "text": "in",
+     "start": 1284,
+     "end": 1288
+    }
+   ]
+  },
+  {
+   "text": "advance.",
+   "start": 1288,
+   "end": 1307,
+   "words": [
+    {
+     "text": "advance.",
+     "start": 1288,
+     "end": 1307
+    }
+   ]
+  },
+  {
+   "text": "And the shade",
+   "start": 1307,
+   "end": 1328,
+   "words": [
+    {
+     "text": "And",
+     "start": 1307,
+     "end": 1313
+    },
+    {
+     "text": "the",
+     "start": 1313,
+     "end": 1319
+    },
+    {
+     "text": "shade",
+     "start": 1319,
+     "end": 1328
+    }
+   ]
+  },
+  {
+   "text": "stays open so",
+   "start": 1328,
+   "end": 1354,
+   "words": [
+    {
+     "text": "stays",
+     "start": 1328,
+     "end": 1340
+    },
+    {
+     "text": "open",
+     "start": 1340,
+     "end": 1346
+    },
+    {
+     "text": "so",
+     "start": 1346,
+     "end": 1354
+    }
+   ]
+  },
+  {
+   "text": "you can see",
+   "start": 1354,
+   "end": 1370,
+   "words": [
+    {
+     "text": "you",
+     "start": 1354,
+     "end": 1358
+    },
+    {
+     "text": "can",
+     "start": 1358,
+     "end": 1364
+    },
+    {
+     "text": "see",
+     "start": 1364,
+     "end": 1370
+    }
+   ]
+  },
+  {
+   "text": "what's outside:",
+   "start": 1370,
+   "end": 1397,
+   "words": [
+    {
+     "text": "what's",
+     "start": 1370,
+     "end": 1381
+    },
+    {
+     "text": "outside:",
+     "start": 1381,
+     "end": 1397
+    }
+   ]
+  },
+  {
+   "text": "fire or water,",
+   "start": 1397,
+   "end": 1429,
+   "words": [
+    {
+     "text": "fire",
+     "start": 1397,
+     "end": 1410
+    },
+    {
+     "text": "or",
+     "start": 1410,
+     "end": 1418
+    },
+    {
+     "text": "water,",
+     "start": 1418,
+     "end": 1429
+    }
+   ]
+  },
+  {
+   "text": "and which way",
+   "start": 1429,
+   "end": 1451,
+   "words": [
+    {
+     "text": "and",
+     "start": 1429,
+     "end": 1436
+    },
+    {
+     "text": "which",
+     "start": 1436,
+     "end": 1444
+    },
+    {
+     "text": "way",
+     "start": 1444,
+     "end": 1451
+    }
+   ]
+  },
+  {
+   "text": "to run.",
+   "start": 1451,
+   "end": 1470,
+   "words": [
+    {
+     "text": "to",
+     "start": 1451,
+     "end": 1458
+    },
+    {
+     "text": "run.",
+     "start": 1458,
+     "end": 1470
+    }
+   ]
+  },
+  {
+   "text": "So the lights",
+   "start": 1470,
+   "end": 1493,
+   "words": [
+    {
+     "text": "So",
+     "start": 1470,
+     "end": 1477
+    },
+    {
+     "text": "the",
+     "start": 1477,
+     "end": 1484
+    },
+    {
+     "text": "lights",
+     "start": 1484,
+     "end": 1493
+    }
+   ]
+  },
+  {
+   "text": "don't go off",
+   "start": 1493,
+   "end": 1513,
+   "words": [
+    {
+     "text": "don't",
+     "start": 1493,
+     "end": 1501
+    },
+    {
+     "text": "go",
+     "start": 1501,
+     "end": 1506
+    },
+    {
+     "text": "off",
+     "start": 1506,
+     "end": 1513
+    }
+   ]
+  },
+  {
+   "text": "for sleep.",
+   "start": 1513,
+   "end": 1528,
+   "words": [
+    {
+     "text": "for",
+     "start": 1513,
+     "end": 1518
+    },
+    {
+     "text": "sleep.",
+     "start": 1518,
+     "end": 1528
+    }
+   ]
+  },
+  {
+   "text": "It's a workout",
+   "start": 1528,
+   "end": 1556,
+   "words": [
+    {
+     "text": "It's",
+     "start": 1528,
+     "end": 1535
+    },
+    {
+     "text": "a",
+     "start": 1535,
+     "end": 1540
+    },
+    {
+     "text": "workout",
+     "start": 1540,
+     "end": 1556
+    }
+   ]
+  },
+  {
+   "text": "for your eyes.",
+   "start": 1556,
+   "end": 1585,
+   "words": [
+    {
+     "text": "for",
+     "start": 1556,
+     "end": 1564
+    },
+    {
+     "text": "your",
+     "start": 1564,
+     "end": 1572
+    },
+    {
+     "text": "eyes.",
+     "start": 1572,
+     "end": 1585
+    }
+   ]
+  },
+  {
+   "text": "Your neighbor slept",
+   "start": 1585,
+   "end": 1620,
+   "words": [
+    {
+     "text": "Your",
+     "start": 1585,
+     "end": 1591
+    },
+    {
+     "text": "neighbor",
+     "start": 1591,
+     "end": 1606
+    },
+    {
+     "text": "slept",
+     "start": 1606,
+     "end": 1620
+    }
+   ]
+  },
+  {
+   "text": "through it,",
+   "start": 1620,
+   "end": 1637,
+   "words": [
+    {
+     "text": "through",
+     "start": 1620,
+     "end": 1630
+    },
+    {
+     "text": "it,",
+     "start": 1630,
+     "end": 1637
+    }
+   ]
+  },
+  {
+   "text": "though.",
+   "start": 1637,
+   "end": 1655,
+   "words": [
+    {
+     "text": "though.",
+     "start": 1637,
+     "end": 1655
+    }
+   ]
+  }
+ ]
+}

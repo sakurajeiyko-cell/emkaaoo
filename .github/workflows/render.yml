@@ -1,0 +1,77 @@
+# Рендер шортса на GitHub Actions: кадры делятся на N частей и рендерятся параллельно,
+# затем склеиваются и сводятся с голосом и музыкой. Запуск: Actions → Render short → Run workflow.
+name: Render short
+on:
+  workflow_dispatch:
+    inputs:
+      fps:   { description: "Частота кадров (15 = быстро, 30 = финал)", default: "30" }
+      scale: { description: "Масштаб (1 = 1080x1920, 0.5 = превью)", default: "1" }
+      parts: { description: "Сколько параллельных машин", default: "20" }
+  push:
+    branches: [main]
+    paths: ["src/**", "public/**"]
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      total: ${{ steps.m.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: m
+        env: { REMOTION_VFPS: "${{ inputs.fps || '30' }}" }
+        run: |
+          TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk '$1=="Video"{print $4}')
+          N=${{ inputs.parts || '20' }}
+          echo "total=$TOTAL" >> $GITHUB_OUTPUT
+          echo "matrix=$(node -e "console.log(JSON.stringify({part:[...Array($N).keys()]}))")" >> $GITHUB_OUTPUT
+          echo "frames: $TOTAL, parts: $N"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env: { REMOTION_VFPS: "${{ inputs.fps || '30' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Render part ${{ matrix.part }}
+        run: |
+          T=${{ needs.plan.outputs.total }}; N=${{ inputs.parts || '20' }}; I=${{ matrix.part }}
+          S=$(( I * T / N )); E=$(( (I + 1) * T / N - 1 ))
+          P=$(printf "%03d" $I)
+          npx remotion render src/index.ts Video out/part_$P.mp4 --frames=$S-$E --muted \
+            --scale=${{ inputs.scale || '1' }} --concurrency=4 --gl=swiftshader --crf=16
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: out/*.mp4, retention-days: 3 }
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: "part-*", merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concat + audio
+        run: |
+          ls parts/*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4)
+          V=$(node -e "console.log(require('./script/edit.json').voice)")
+          ffmpeg -y -loglevel error -i video.mp4 -i public/$V -i public/music.wav -filter_complex \
+            "[2:a]atrim=0:$D,volume=0.11,afade=t=in:d=0.7,afade=t=out:st=$(echo "$D-1.5" | bc):d=1.5[m];[1:a]apad=whole_dur=$D[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]" \
+            -map 0:v -map "[a]" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags faststart final.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration -of compact final.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: final-video, path: final.mp4, retention-days: 30 }
