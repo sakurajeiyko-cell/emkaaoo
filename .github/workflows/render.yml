@@ -51,7 +51,7 @@ jobs:
           S=$(( I * T / N )); E=$(( (I + 1) * T / N - 1 ))
           P=$(printf "%03d" $I)
           npx remotion render src/index.ts Video out/part_$P.mp4 --frames=$S-$E --muted \
-            --scale=${{ inputs.scale || '1' }} --concurrency=4 --gl=swiftshader --crf=16 --timeout=120000
+            --scale=${{ inputs.scale || '1' }} --concurrency=4 --gl=swiftshader --crf=16 --timeout=360000
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.part }}", path: out/*.mp4, retention-days: 3 }
 
