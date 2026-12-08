@@ -1,328 +1,346 @@
-// РОЛИК «Why planes dim the lights»: 4 непрерывные сцены, ракурсы меняются пролётом камеры (без склеек),
-// между локациями — быстрый «вжух»-поворот камеры с размытием. Все ключи — во «времени истории» (старая
-// русская озвучка); setTimeMap переводит реальное время английского голоса в это время по опорным словам.
+// РОЛИК «Timmy waited for GTA 6»: 13 шотов по таймингам английского голоса (секунды голоса).
+// Голос и музыка сводятся в .github/workflows/render.yml — здесь только картинка и субтитры.
 import React from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import plan from "./plan.json";
-import { FPS, VFPS, Scene3D, Room, Box, Sign, Clock, Shelf, Plant, Doodle, Actor, CamKey, pointKeys, bonkAt, useSec, HEAD_Z, REST_F, REST_B, canvasTex, setTimeMap } from "./kit";
+import { FPS, VFPS, Scene3D, Room, Box, Sign, Clock, Shelf, Plant, Desk, Chair, Monitor, Door, Doodle, Actor, CamKey,
+  pointKeys, bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset } from "./kit";
 
 const fontFamily = "Montserrat";
 loadFont({ family: fontFamily, url: staticFile("fonts/montserrat-latin-900-normal.woff2"), weight: "900" });
 type V3 = [number, number, number];
+type K3 = [number, number, number];
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const hide = (s: number) => (s ? 1 : 0.0001);
 
-// ===================================================================== время: история ↔ голос
-// [время истории, время английского голоса] — по ударным словам.
-const ANCH: [number, number][] = [[0, 0], [1.4, 1.4], [1.6, 1.85], [2.6, 3.3], [3.6, 4.2], [5.2, 5.5], [6.1, 6.4], [7.1, 7.4], [8.2, 8.5],
-  [9.4, 9.8], [10.2, 10.7], [11.0, 11.3], [12.7, 12.8], [16.0, 16.6], [17.5, 17.3], [18.3, 17.6], [19.9, 18.7], [21.2, 19.3], [21.7, 20.2],
-  [22.7, 21.4], [25.1, 22.9], [25.9, 24.5], [27.0, 25.2], [29.3, 26.9], [32.1, 29.1], [33.0, 30.0], [34.9, 31.9], [36.5, 33.3], [38.6, 35.2],
-  [40.0, 36.2], [42.1, 38.6], [43.3, 39.4], [45.7, 41.8], [47.5, 43.6], [50.4, 46.6], [51.1, 47.3], [52.4, 48.6], [53.0, 49.0], [55.5, 51.3],
-  [57.6, 52.8], [59.0, 54.0], [60.4, 55.8]];
-const lerpT = (x: number, a: number[], b: number[]) => interpolate(x, a, b, { extrapolateLeft: "extend", extrapolateRight: "extend" });
-const N = (story: number) => lerpT(story, ANCH.map((k) => k[0]), ANCH.map((k) => k[1]));   // история → голос
-const M = (real: number) => lerpT(real, ANCH.map((k) => k[1]), ANCH.map((k) => k[0]));    // голос → история
-setTimeMap(M);
-
-// ===================================================================== САЛОН САМОЛЁТА
-const ROWS = [0.2, -0.75, -1.7, -2.65, -3.6];
-const SEAT_X = [-1.12, -0.6, 0.6, 1.12];
-const Seat: React.FC<{ x: number; z: number; c?: string }> = ({ x, z, c = "#2f4f8f" }) => (<>
-  <Box p={[x, 0.45, z]} s={[0.48, 0.12, 0.46]} c={c} />
-  <Box p={[x, 0.86, z - 0.25]} s={[0.48, 0.82, 0.1]} c={c} />
-  <Box p={[x, 1.17, z - 0.19]} s={[0.36, 0.16, 0.02]} c="#f4f1ea" line={false} />
-  <Box p={[x - 0.26, 0.6, z]} s={[0.04, 0.06, 0.42]} c="#8d939b" line={false} />
-  <Box p={[x, 0.2, z]} s={[0.4, 0.4, 0.4]} c="#3a3f4a" line={false} />
-</>);
-
-type WinState = "day" | "closed" | "fire" | "water";
-const WIN: Record<WinState, string> = { day: "#bfe3ff", closed: "#e6dccb", fire: "#ff7a1a", water: "#2a7fd6" };
-const Window: React.FC<{ side: 1 | -1; z: number; st: WinState; scale?: number }> = ({ side, z, st, scale = 1 }) => (
-  <group position={[side * 1.6, 1.18, z]} scale={[1, scale, scale]}>
-    <Box p={[0, 0, 0]} s={[0.04, 0.44, 0.34]} c="#cfd3d8" r={0.5} />
-    <mesh position={[-side * 0.025, 0, 0]} rotation={[0, -side * Math.PI / 2, 0]}>
-      <planeGeometry args={[0.24, 0.34]} />
-      <meshBasicMaterial color={new THREE.Color(WIN[st]).multiplyScalar(st === "closed" ? 0.9 : 1.25)} toneMapped={false} />
-    </mesh>
-    {st !== "closed" ? <mesh position={[-side * 0.027, 0.14, 0]} rotation={[0, -side * Math.PI / 2, 0]}><planeGeometry args={[0.24, 0.06]} /><meshStandardMaterial color="#e6dccb" /></mesh> : null}
-    {st === "fire" ? <mesh position={[-side * 0.028, -0.06, 0]} rotation={[0, -side * Math.PI / 2, 0]}><planeGeometry args={[0.2, 0.14]} /><meshBasicMaterial color={[2.4, 1.2, 0.2]} toneMapped={false} /></mesh> : null}
-    {st === "water" ? <mesh position={[-side * 0.028, -0.07, 0]} rotation={[0, -side * Math.PI / 2, 0]}><planeGeometry args={[0.24, 0.12]} /><meshBasicMaterial color="#0f3f8a" /></mesh> : null}
+// ===================================================================== реквизит
+const Jar: React.FC<{ p: V3; scale?: number; coins?: number; label?: boolean }> = ({ p, scale = 1, coins = 5, label = true }) => (
+  <group position={p} scale={[scale, scale, scale]}>
+    <mesh position={[0, 0.12, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.24, 24]} />
+      <meshStandardMaterial color="#cdeeff" transparent opacity={0.55} roughness={0.15} emissive="#bfe8ff" emissiveIntensity={0.15} /></mesh>
+    <Box p={[0, 0.255, 0]} s={[0.17, 0.035, 0.17]} c="#d64545" />
+    {Array.from({ length: coins }, (_, i) => (
+      <Box key={i} p={[((i * 37) % 7 - 3) * 0.018, 0.015 + Math.floor(i / 3) * 0.02, ((i * 53) % 5 - 2) * 0.018]} s={[0.05, 0.012, 0.05]} c="#f2c230" metal={0.6} r={0.35} line={false} />
+    ))}
+    {label ? <Sign p={[0, 0.13, 0.102]} w={0.14} h={0.07} text="GTA" bg="#f6f3ea" fg="#d64545" glow={0.3} /> : null}
   </group>
 );
+const Sneakers: React.FC<{ p: V3; k: number; c: string; scale?: number }> = ({ p, k, c, scale = 1 }) => (
+  <group position={p} scale={[k * scale, k * scale, k * scale]}>
+    {[-1, 1].map((s) => (<group key={s} position={[s * 0.08, 0, 0]}>
+      <Box p={[0, 0.02, 0]} s={[0.12, 0.04, 0.28]} c="#f6f3ea" />
+      <Box p={[0, 0.08, -0.03]} s={[0.11, 0.08, 0.2]} c={c} />
+      <Box p={[0, 0.125, -0.1]} s={[0.1, 0.03, 0.06]} c={c} line={false} />
+    </group>))}
+  </group>
+);
+const Coin: React.FC<{ p: V3 }> = ({ p }) => <Box p={p} s={[0.06, 0.012, 0.06]} c="#f2c230" metal={0.6} r={0.35} line={false} />;
+const Rug: React.FC<{ p: V3; s: [number, number]; c: string }> = ({ p, s, c }) => <Box p={p} s={[s[0], 0.01, s[1]]} c={c} line={false} />;
 
-const Cabin: React.FC<{ lit: (s: number) => boolean; win?: (s: number) => WinState; heroWinScale?: number; poster?: number; strips?: (s: number) => boolean }> =
-  ({ lit, win = () => "day", heroWinScale = 1, poster = 999, strips = () => false }) => {
-    const sec = useSec();
-    const on = lit(sec), w = win(sec), st = strips(sec);
-    return (<>
-      <Box p={[0, -0.05, -0.3]} s={[3.4, 0.1, 8.4]} c="#4a4f7a" line={false} r={0.9} />
-      <Box p={[0, 0.006, -0.3]} s={[0.5, 0.01, 8.4]} c="#a83b3b" line={false} />
-      {[-1, 1].map((s) => <Box key={s} p={[s * 1.7, 1.2, -0.3]} s={[0.1, 2.4, 8.4]} c="#e8e4dc" r={0.85} />)}
-      <Box p={[0, 2.42, -0.3]} s={[3.4, 0.1, 8.4]} c="#f1eee8" e="#f1eee8" ei={0.3} />
-      {[-1, 1].map((s) => <Box key={s} p={[s * 1.28, 1.98, -0.3]} s={[0.74, 0.4, 8.4]} c="#f6f3ec" r={0.6} />)}
-      {[-1, 1].map((s) => <Box key={"b" + s} p={[s * 1.28, 1.77, -0.3]} s={[0.74, 0.02, 8.4]} c="#9aa3ad" line={false} />)}
-      <mesh position={[0, 2.36, -0.9]}><boxGeometry args={[0.22, 0.03, 6.8]} />
-        <meshBasicMaterial color={on ? [1.05, 1.0, 0.92] : [0.08, 0.09, 0.14]} toneMapped={false} /></mesh>
-      {[-1, 1].map((s) => <mesh key={"st" + s} position={[s * 0.3, 0.012, -0.9]}><boxGeometry args={[0.03, 0.01, 7]} />
-        <meshBasicMaterial color={st ? [0.5, 2.0, 0.8] : [0.25, 0.5, 0.3]} toneMapped={false} /></mesh>)}
-      <Box p={[0, 1.2, -4.5]} s={[3.4, 2.4, 0.1]} c="#e8e4dc" />
-      <Box p={[0, 1.0, -4.43]} s={[0.9, 2.0, 0.05]} c="#b9c0c8" r={0.35} metal={0.4} />
-      <Box p={[0.3, 1.0, -4.39]} s={[0.2, 0.05, 0.05]} c="#d64545" />
-      <group position={[0, 2.18, -4.42]} scale={bonkAt(sec, 44.9, 0.25)}><Sign p={[0, 0, 0]} w={0.72} h={0.22} text="EXIT" bg="#1f9d55" fg="#ffffff" glow={0.9} /></group>
-      <group position={[-1.05, 1.45, -4.43]} scale={sec < poster ? 0.0001 : bonkAt(sec, poster, 0.4)}>
-        <Sign p={[0, 0, 0]} w={0.75} h={0.5} text="90 SEC" bg="#f2c230" fg="#1d1f23" glow={0.35} sz={120} /></group>
-      <Sign p={[1.05, 1.5, -4.43]} w={0.45} h={0.3} text="WC" bg="#20354f" fg="#ffffff" glow={0.3} />
-      {ROWS.map((z, ri) => SEAT_X.map((x) => <Seat key={ri + "_" + x} x={x} z={z} c={ri === 0 && x > 0 ? "#2f6fd6" : "#2f4f8f"} />))}
-      {ROWS.map((z, ri) => [-1, 1].map((s) => <Window key={ri + "w" + s} side={s as 1 | -1} z={z + 0.05} st={ri === 0 && s === 1 ? w : (w === "closed" ? "closed" : "day")} scale={ri === 0 && s === 1 ? heroWinScale : 1} />))}
-      <Box p={[0.92, 0.45, 0.85]} s={[1.4, 0.9, 0.06]} c="#d9d4c8" />
-      <group position={[1.12, 0.66, 0.89]} scale={bonkAt(sec, 6.1, 0.3)}><Box p={[0, 0, 0]} s={[0.42, 0.3, 0.025]} c="#9aa3ad" r={0.5} /></group>
-      <group position={[0.58, 0.72, 0.885]} scale={bonkAt(sec, 5.2, 0.45)}><Sign p={[0, 0, 0]} w={0.3} h={0.15} text="23C" bg="#f6f3ea" fg="#20354f" glow={0.25} /></group>
-    </>);
-  };
+// ---------- спальня Тимми
+const Bedroom: React.FC<{ jar?: React.ReactNode; cal?: React.ReactNode; tree?: boolean }> = ({ jar, cal, tree }) => (<>
+  <Room wall="#5b7fc9" floor="#8a5a3c" wain="#3f5f9f" ceil="#8f897d" sky="#bfe0ff" />
+  <Rug p={[0.2, 0.006, -0.3]} s={[2.0, 1.3]} c="#2f9e9a" />
+  {/* кровать справа */}
+  <Box p={[2.1, 0.22, -1.0]} s={[1.2, 0.44, 1.9]} c="#e8e4dc" />
+  <Box p={[2.1, 0.5, -0.8]} s={[1.24, 0.12, 1.4]} c="#d64545" />
+  <Box p={[2.1, 0.55, -1.7]} s={[0.75, 0.15, 0.35]} c="#ffffff" />
+  <Box p={[2.1, 0.7, -1.98]} s={[1.32, 1.0, 0.06]} c="#7a4a2c" />
+  {/* стол с монитором слева */}
+  <Desk p={[-1.25, 0, -1.6]} w={1.3} />
+  <Monitor p={[-1.3, 0.775, -1.65]} screen="#e46b2b" />
+  <Box p={[-0.85, 0.79, -1.5]} s={[0.36, 0.02, 0.14]} c="#2a2d33" />
+  <Chair p={[-1.1, 0, -0.95]} rotY={Math.PI} c="#e46b2b" />
+  {/* полка для банки */}
+  <Box p={[0.55, 1.32, -1.86]} s={[0.9, 0.04, 0.26]} c="#7a4a2c" />
+  <Box p={[0.85, 1.42, -1.86]} s={[0.1, 0.16, 0.12]} c="#3f8a4b" />
+  {jar}
+  {/* постеры и часы */}
+  <Sign p={[-1.0, 2.25, -1.97]} w={0.7} h={0.5} text="LEVEL UP" bg="#f2c230" fg="#1d1f23" glow={0.2} sz={70} />
+  <Sign p={[1.45, 2.1, -1.97]} w={0.5} h={0.66} text="GAMER" bg="#20354f" fg="#2fe0c8" glow={0.25} sz={80} />
+  <Clock p={[-2.2, 2.3, -1.98]} hh={7} mm={40} />
+  {cal}
+  <Shelf p={[-2.55, 0, -1.2]} rotY={Math.PI / 2} w={0.9} h={1.5} />
+  <Plant p={[2.75, 0, 0.2]} h={0.6} />
+  <Box p={[0.9, 0.12, 0.2]} s={[0.45, 0.24, 0.35]} c="#2f6fd6" />
+  <Box p={[0.9, 0.26, 0.2]} s={[0.25, 0.04, 0.18]} c="#1d1f23" />
+  {tree ? <XmasTree /> : null}
+</>);
 
-// ===================================================================== ЖУРНАЛ (3D-модель: две половинки-обложки со страницами)
-const coverTex = () => canvasTex(256, 340, (g) => {
-  const gr = g.createLinearGradient(0, 0, 0, 340); gr.addColorStop(0, "#2f6fd6"); gr.addColorStop(1, "#8fd3ff");
-  g.fillStyle = gr; g.fillRect(0, 0, 256, 340);
-  g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(180, 95, 42, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#ffffff"; [[40, 150, 70], [120, 190, 55], [30, 230, 45]].forEach(([x, y, r]) => { g.beginPath(); g.ellipse(x, y, r, r * 0.35, 0, 0, Math.PI * 2); g.fill(); });
-  g.fillStyle = "#3f8a4b"; g.beginPath(); g.moveTo(0, 340); g.lineTo(0, 270); g.lineTo(90, 225); g.lineTo(170, 280); g.lineTo(256, 240); g.lineTo(256, 340); g.fill();
-  g.fillStyle = "#d64545"; g.fillRect(0, 0, 256, 34);
-  g.fillStyle = "#ffffff"; g.fillRect(16, 12, 120, 10);
-});
-const pageTex = () => canvasTex(256, 340, (g) => {
-  g.fillStyle = "#fbf8f0"; g.fillRect(0, 0, 256, 340);
-  g.fillStyle = "#f2c230"; g.fillRect(20, 24, 216, 110);
-  g.fillStyle = "#b9b4aa"; for (let y = 152; y < 320; y += 14) g.fillRect(20, y, 150 + ((y * 37) % 66), 6);
-});
-type MagKey = [number, V3, V3, number];   // [секунда, позиция, поворот, раскрытие 0..1]
-const MAG: MagKey[] = [
-  [0, [0.98, 0.925, 0.8], [Math.PI / 2, 0, 0.3], 1], [9.0, [0.98, 0.925, 0.8], [Math.PI / 2, 0, 0.3], 1],
-  [9.35, [1.12, 0.93, 0.5], [-0.15, 0, 0], 0.55], [11.0, [1.12, 0.93, 0.5], [-0.15, 0, 0], 0.55],
-  [11.15, [1.08, 1.25, 0.6], [0.8, 0.6, 0.4], 0.3], [11.5, [1.0, 0.925, 0.78], [Math.PI / 2, 0, -0.35], 1],
-];
-const Magazine: React.FC = () => {
+const XmasTree: React.FC = () => {
   const sec = useSec();
-  const tex = React.useMemo(() => ({ c: coverTex(), p: pageTex() }), []);
-  let i = 0; while (i < MAG.length - 1 && sec >= MAG[i + 1][0]) i++;
-  const a = MAG[i], b = MAG[Math.min(i + 1, MAG.length - 1)];
-  const k = b === a ? 0 : Math.min(1, Math.max(0, (sec - a[0]) / (b[0] - a[0])));
-  const e = k * k * (3 - 2 * k);
-  const L = (x: V3, y: V3): V3 => [x[0] + (y[0] - x[0]) * e, x[1] + (y[1] - x[1]) * e, x[2] + (y[2] - x[2]) * e];
-  const open = a[3] + (b[3] - a[3]) * e, ang = (1 - open) * (Math.PI / 2) * 0.9;
-  const W = 0.2, H = 0.27;
-  const half = (side: 1 | -1) => (
-    <group rotation={[0, side * ang, 0]}>
-      <Box p={[side * W / 2, 0, 0.004]} s={[W, H, 0.006]} c="#ffffff" map={tex.c} r={0.5} />
-      <Box p={[side * (W / 2 - 0.004), 0, -0.006]} s={[W - 0.01, H - 0.01, 0.012]} c="#ffffff" map={tex.p} r={0.9} line={false} />
-    </group>);
-  return <group position={L(a[1], b[1])} rotation={L(a[2], b[2])}>{half(-1)}{half(1)}</group>;
+  const on = sec >= 35.8;
+  const s = bonkAt(sec, 35.8, 0.25);
+  const cols = ["#ff4d4d", "#ffd23f", "#4dd2ff", "#7dff7a", "#ff8fe0"];
+  return (<group position={[-1.9, 0, -1.25]} scale={[s, s, s]}>
+    <Box p={[0, 0.12, 0]} s={[0.16, 0.24, 0.16]} c="#7a4a2c" />
+    {[0, 1, 2].map((i) => <mesh key={i} position={[0, 0.55 + i * 0.42, 0]} castShadow>
+      <coneGeometry args={[0.62 - i * 0.16, 0.7, 10]} /><meshStandardMaterial color="#2f7a3f" roughness={0.8} /></mesh>)}
+    <mesh position={[0, 1.66, 0]}><octahedronGeometry args={[0.1]} /><meshBasicMaterial color={on ? [2.2, 1.8, 0.4] : [0.8, 0.7, 0.2]} toneMapped={false} /></mesh>
+    {Array.from({ length: 16 }, (_, i) => {
+      const lvl = i % 3, a = i * 2.4, r = 0.5 - lvl * 0.15;
+      const c = new THREE.Color(cols[i % 5]).multiplyScalar(on ? (1.6 + 0.6 * Math.sin(sec * 6 + i)) : 0.4);
+      return <mesh key={i} position={[Math.cos(a) * r, 0.35 + lvl * 0.42 + 0.1, Math.sin(a) * r]}>
+        <sphereGeometry args={[0.035, 10, 10]} /><meshBasicMaterial color={c} toneMapped={false} /></mesh>;
+    })}
+    <Box p={[0.55, 0.12, 0.35]} s={[0.26, 0.24, 0.26]} c="#d64545" /><Box p={[0.55, 0.12, 0.35]} s={[0.05, 0.25, 0.27]} c="#ffd23f" line={false} />
+    <Box p={[-0.5, 0.1, 0.45]} s={[0.3, 0.2, 0.22]} c="#2f6fd6" /><Box p={[-0.5, 0.1, 0.45]} s={[0.31, 0.21, 0.05]} c="#f6f3ea" line={false} />
+  </group>);
 };
 
-// ===================================================================== СПАЛЬНЯ (ночь)
-const Bedroom: React.FC = () => {
+const Snow: React.FC = () => {
   const sec = useSec();
-  const mm = Math.round(interpolate(sec, [29.0, 32.1], [2, 22], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  return (<>{Array.from({ length: 36 }, (_, i) => {
+    const y = 2.6 - ((sec * 0.35 + i * 0.173) % 2.2);
+    return <mesh key={i} position={[-3.25 - (i % 6) * 0.22, y, -0.65 + ((i * 0.37) % 1.7)]}>
+      <sphereGeometry args={[0.025, 8, 8]} /><meshBasicMaterial color={[1.3, 1.3, 1.4]} toneMapped={false} /></mesh>;
+  })}</>);
+};
+
+// ---------- кухня
+const Kitchen: React.FC<{ jarCoins?: number; coinAt?: number; jarBonk?: number[] }> = ({ jarCoins = 6, coinAt, jarBonk = [] }) => {
+  const sec = useSec();
+  const plus = sec >= 16.7;
+  const coinY = coinAt === undefined ? -1 : interpolate(sec, [coinAt, coinAt + 0.75], [1.45, 0.86], clamp);
+  const jb = jarBonk.reduce((m, t) => m * bonkAt(sec, t, 0.3), 1);
   return (<>
-    <Room wall="#3d4f8f" floor="#7a5a3c" wain="#2f3d70" ceil="#c9c4b8" sky="#1b2a55" />
-    <Box p={[1.25, 0.24, -1.05]} s={[1.3, 0.46, 1.9]} c="#e8e4dc" />
-    <Box p={[1.25, 0.52, -0.85]} s={[1.34, 0.12, 1.4]} c="#d64545" />
-    <Box p={[1.25, 0.56, -1.75]} s={[0.8, 0.16, 0.35]} c="#ffffff" />
-    <Box p={[1.25, 0.7, -1.98]} s={[1.44, 1.0, 0.06]} c="#7a4a2c" />
-    <Box p={[2.3, 0.3, -1.7]} s={[0.45, 0.6, 0.45]} c="#b8784a" />
-    <Box p={[2.3, 0.85, -1.7]} s={[0.3, 0.26, 0.3]} c="#f2c230" />
-    <Box p={[2.3, 0.66, -1.7]} s={[0.05, 0.14, 0.05]} c="#2a2d33" line={false} />
-    <Box p={[-0.75, 1.25, -1.96]} s={[0.12, 0.18, 0.03]} c="#f6f3ea" />
-    <Box p={[-0.75, 1.28, -1.94]} s={[0.04, 0.06, 0.02]} c="#c9ccd1" line={false} />
-    <Shelf p={[-2.1, 0, -1.78]} w={1.0} h={1.8} />
-    <Plant p={[-2.65, 0, -1.2]} h={0.7} />
-    <Box p={[0.25, 0.006, -0.45]} s={[1.7, 0.01, 1.1]} c="#2f9e9a" line={false} />
-    <group position={[0.45, 0, -0.1]} scale={bonkAt(sec, 25.9, 0.6)}>
-      <Box p={[-0.09, 0.04, 0]} s={[0.12, 0.07, 0.26]} c="#ff8fb1" /><Box p={[0.09, 0.04, 0.03]} s={[0.12, 0.07, 0.26]} c="#ff8fb1" />
-    </group>
-    <Box p={[-1.25, 1.7, -1.97]} s={[0.62, 0.82, 0.03]} c="#ffffff" />
-    <Sign p={[-1.25, 1.88, -1.95]} w={0.5} h={0.26} text="E" bg="#ffffff" fg="#1d1f23" glow={0.2} />
-    <Sign p={[-1.25, 1.58, -1.95]} w={0.5} h={0.18} text="F P" bg="#ffffff" fg="#1d1f23" glow={0.2} />
-    <Sign p={[-1.25, 1.42, -1.95]} w={0.5} h={0.12} text="T O Z" bg="#ffffff" fg="#1d1f23" glow={0.2} />
-    <Clock p={[0.35, 2.3, -1.98]} hh={1} mm={mm} scale={bonkAt(sec, 32.1, 0.35)} />
+    <Room wall="#f2b36b" floor="#c9c4b8" wain="#e08a4a" ceil="#8f897d" sky="#cfe9ff" />
+    <Box p={[-1.95, 0.9, -1.55]} s={[0.8, 1.8, 0.7]} c="#f6f3ea" r={0.4} />
+    <Box p={[-1.95, 1.25, -1.19]} s={[0.78, 0.02, 0.02]} c="#9aa3ad" line={false} />
+    <Box p={[-1.65, 1.55, -1.18]} s={[0.04, 0.35, 0.04]} c="#9aa3ad" line={false} />
+    <group position={[-1.95, 0.85, -1.18]} scale={plus ? bonkAt(sec, 16.7, 0.5) : 0.0001}>
+      <Sign p={[0, 0, 0]} w={0.5} h={0.4} text="18+" bg="#d64545" fg="#ffffff" glow={0.5} sz={150} /></group>
+    <Box p={[0.6, 0.45, -1.7]} s={[3.0, 0.9, 0.6]} c="#3f8a4b" />
+    <Box p={[0.6, 0.92, -1.7]} s={[3.04, 0.05, 0.64]} c="#efe6d2" />
+    <Box p={[0.6, 2.05, -1.82]} s={[3.0, 0.6, 0.35]} c="#3f8a4b" />
+    <Box p={[1.4, 0.96, -1.7]} s={[0.6, 0.03, 0.5]} c="#2a2d33" />
+    <Box p={[-0.2, 1.05, -1.75]} s={[0.22, 0.22, 0.22]} c="#d64545" />
+    <Box p={[0.3, 1.02, -1.8]} s={[0.12, 0.16, 0.12]} c="#2f6fd6" />
+    <Clock p={[0.6, 2.6, -1.98]} hh={8} mm={15} />
+    <Plant p={[2.6, 0, -1.6]} h={0.7} />
+    {/* стол с банкой */}
+    <Box p={[0.05, 0.75, -0.6]} s={[1.0, 0.05, 0.7]} c="#b8784a" r={0.6} />
+    {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <Box key={sx + "" + sz} p={[0.05 + sx * 0.44, 0.37, -0.6 + sz * 0.29]} s={[0.05, 0.74, 0.05]} c="#7a4a2c" />))}
+    <Box p={[-0.25, 0.79, -0.45]} s={[0.22, 0.02, 0.22]} c="#f6f3ea" line={false} />
+    <Jar p={[0.1, 0.775, -0.6]} coins={jarCoins + (coinAt !== undefined && sec >= coinAt + 0.75 ? 1 : 0)} scale={jb} />
+    {coinAt !== undefined && sec >= coinAt - 0.3 && coinY > 0.87 ? <Coin p={[0.1, coinY, -0.6]} /> : null}
   </>);
 };
 
-// ===================================================================== ГЕРОИ
-const LOOK_HERO = { body: "#e46b2b", hair: "spiky" as const };
-const LOOK_NB = { body: "#6aa84f", hair: "bowl" as const };
-const LOOK_ST = { body: "#1f3f7a", hair: "long" as const, tie: "#d64545" };
-const SIT_Y = 0.4;
-const heroSeat: V3 = [1.12, SIT_Y, 0.25], nbSeat: V3 = [0.6, SIT_Y, 0.25];
-type K3 = [number, number, number];
-const lin = (t0: number, t1: number, x: number, z0: number, z1: number): K3[] => { const r: K3[] = []; for (let i = 0; i <= 20; i++) r.push([t0 + (t1 - t0) * i / 20, x, z0 + (z1 - z0) * i / 20]); return r; };
-const snore = (t0: number, t1: number): [number, string][] => { const r: [number, string][] = []; for (let t = t0; t < t1; t += 1.6) r.push([t, "sleep"]); return r; };
-const cyc = (t0: number, t1: number, list: string[], step = 1.7, off = 0): [number, string][] => { const r: [number, string][] = []; let i = off; for (let t = t0; t < t1; t += step) r.push([t, list[i++ % list.length]]); return r; };
-const pax = (x: number, z: number, seed: number, body: string, hair: any, expr: [number, string][], hidden?: [number, number][]): Actor =>
-  ({ pos: [x, SIT_Y, z + 0.05], seed, look: { body, hair }, expr, hidden });
-const EYE_Z = HEAD_Z + 0.06;
-const eyeKeys = (t: number, hold: number, side: "f" | "b"): K3[] => {
-  const rest = side === "f" ? REST_F : REST_B, x = side === "f" ? -0.36 : 0.36;
-  return [[t - 0.3, ...rest], [t, x, EYE_Z], [t + hold, x, EYE_Z], [t + hold + 0.25, ...rest]];
+// ---------- магазин
+const Store: React.FC<{ boxOnCounter?: boolean; badge?: number }> = ({ boxOnCounter = true, badge = 999 }) => {
+  const sec = useSec();
+  const cols = ["#d64545", "#2f6fd6", "#f2c230", "#3f8a4b", "#8e6bd6", "#e46b2b", "#2f9e9a"];
+  return (<>
+    <Room wall="#2f3d70" floor="#e8e4dc" wain="#20294f" ceil="#5a5f73" window={false} />
+    <Sign p={[0, 2.45, -1.96]} w={1.5} h={0.3} text="GAME STORE" bg="#1d1f23" fg="#ffd23f" glow={0.9} sz={62} />
+    {[0, 1, 2, 3].map((row) => (<group key={row}>
+      <Box p={[0, 0.5 + row * 0.45, -1.85]} s={[5.4, 0.04, 0.3]} c="#7a4a2c" />
+      {Array.from({ length: 22 }, (_, i) => <Box key={i} p={[-2.55 + i * 0.24, 0.62 + row * 0.45, -1.85]} s={[0.17, 0.22, 0.04]} c={cols[(i + row * 3) % 7]} line={i % 2 === 0} />)}
+    </group>))}
+    <Sign p={[2.2, 2.55, -1.96]} w={0.6} h={0.3} text="NEW!" bg="#d64545" fg="#ffffff" glow={0.6} sz={110} />
+    {/* прилавок */}
+    <Box p={[-0.45, 0.37, -0.9]} s={[2.0, 0.74, 0.6]} c="#d64545" />
+    <Box p={[-0.45, 0.76, -0.9]} s={[2.04, 0.04, 0.64]} c="#efe6d2" />
+    <Box p={[-1.1, 0.88, -0.95]} s={[0.36, 0.2, 0.3]} c="#2a2d33" />
+    <Box p={[-1.1, 1.04, -1.0]} s={[0.3, 0.14, 0.04]} c="#3d7bd6" e="#3d7bd6" ei={0.6} />
+    <Plant p={[2.6, 0, -1.4]} h={0.8} />
+    <Box p={[1.9, 0.4, -1.2]} s={[0.6, 0.8, 0.5]} c="#f2c230" />
+    {[0, 1, 2].map((i) => <Box key={i} p={[1.9 + (i - 1) * 0.17, 0.92, -1.2]} s={[0.15, 0.2, 0.04]} c="#1d1f23" />)}
+    {boxOnCounter ? <GameBox p={[0.15, 0.93, -0.85]} badge={badge} /> : null}
+  </>);
 };
-const HOLD_Z = 0.53;   // кисти на краях журнала
+const GameBox: React.FC<{ p: V3; badge?: number; scale?: number }> = ({ p, badge = 999, scale = 1 }) => {
+  const sec = useSec();
+  return (<group position={p} scale={[scale, scale, scale]}>
+    <Box p={[0, 0, 0]} s={[0.24, 0.3, 0.05]} c="#1d1f23" />
+    <Sign p={[0, 0.04, 0.027]} w={0.21} h={0.16} text="GTA VI" bg="#ff5fa2" fg="#ffffff" glow={0.4} sz={70} />
+    <group position={[0.07, -0.1, 0.028]} scale={sec >= badge ? bonkAt(sec, badge, 0.8) : 1}>
+      <Sign p={[0, 0, 0]} w={0.08} h={0.07} text="18+" bg="#ffffff" fg="#d64545" glow={0.4} sz={90} /></group>
+  </group>);
+};
 
-// ---------- сцена A: салон (история 0–19.9)
-const A_hero: Actor = { pos: heroSeat, seed: 1, look: LOOK_HERO,
-  expr: [[0, "grin"], [0.9, "smug"], [1.7, "shock"], [2.4, "realize"], [3.1, "nervous"],
-    [3.6, "grin"], [4.6, "smug"], [5.2, "proud"], [6.1, "grin"], [7.1, "proud"], [8.2, "nervous"], [8.8, "stern"],
-    [9.4, "smug"], [10.2, "shock"], [11.0, "stern"], [12.0, "shock"],
-    [12.7, "stern"], [14.0, "nervous"], [16.0, "shock"], [16.8, "nervous"], [17.5, "realize"], [18.3, "blank"], [19.3, "nervous"]],
-  talk: [[11.0, 12.6]],
-  handF: [[3.6, ...REST_F], ...pointKeys(6.1, -0.05, -0.55, 0.7, "f"), [8.9, ...REST_F], [9.3, -0.19, HOLD_Z], [11.0, -0.19, HOLD_Z],
-    [11.2, -0.42, HEAD_Z + 0.2], [12.3, -0.42, HEAD_Z + 0.2], [12.6, ...REST_F]],
-  handB: [...pointKeys(7.1, 0.75, 0.75, 0.9, "b"), [8.9, ...REST_B], [9.3, 0.19, HOLD_Z], [11.0, 0.19, HOLD_Z],
-    [11.2, 0.42, HEAD_Z + 0.2], [12.3, 0.42, HEAD_Z + 0.2], [12.6, ...REST_B]] };
-const A_nb: Actor = { pos: nbSeat, seed: 2, look: LOOK_NB,
-  expr: [[0, "neutral"], [0.8, "blank"], [1.7, "realize"], [2.6, "nervous"], [3.6, "blank"], [5.0, "sleep"], ...snore(6.6, 20)] };
-const A_st: Actor = { pos: [0.1, 0, -4.0], seed: 7, look: LOOK_ST, hidden: [[0, 12.5]],
-  walk: lin(12.7, 15.6, 0.12, -4.0, 0.75),
-  expr: [[12.7, "neutral"], [14.0, "smug"], [15.4, "stern"], [16.6, "smug"], [17.5, "proud"], [18.9, "grin"]],
-  handB: pointKeys(16.0, 0.9, 0.6, 1.4, "b") };
-const A_pax: Actor[] = [
-  pax(-0.6, ROWS[1], 3, "#d65a7a", "slick", [[0, "smug"], [1.7, "shock"], [2.8, "blank"], ...cyc(3.6, 10.2, ["smug", "grin", "neutral"]), [10.2, "shock"], ...cyc(11.0, 20, ["nervous", "blank", "stern"])]),
-  pax(-1.12, ROWS[2], 4, "#8e6bd6", "long", [[0, "grin"], [1.7, "nervous"], ...cyc(3.6, 10.2, ["grin", "proud", "smug"], 1.9), [10.2, "realize"], ...cyc(11.2, 20, ["blank", "nervous"], 1.9)]),
-  pax(0.6, ROWS[2], 5, "#2f9e9a", "spiky", [[0, "proud"], [1.8, "realize"], ...cyc(3.6, 10.2, ["neutral", "smug", "grin"], 1.6), [10.2, "shock"], ...cyc(11.0, 20, ["stern", "nervous", "blank"], 1.6)]),
-];
-
-// ---------- сцена B: спальня (история 19.9–33.0)
-const B_hero: Actor = { pos: [-0.25, 0, -1.3], seed: 1, look: LOOK_HERO,
-  walk: [[26.85, -0.25, -1.3], [27.0, -0.25, -1.3], [27.45, 0.15, -0.55]],
-  expr: [[19.9, "grin"], [20.8, "smug"], [21.7, "blank"], [22.7, "shock"], [23.8, "nervous"], [25.1, "realize"], [25.9, "grin"], [26.5, "proud"],
-    [27.0, "realize"], [27.7, "proud"], [28.6, "smug"], [29.3, "stern"], [29.9, "nervous"], [31.1, "blank"], [32.1, "shock"]],
-  handF: [[19.9, ...REST_F], [21.0, ...REST_F], [21.3, -0.45, HEAD_Z + 0.12], [21.9, -0.45, HEAD_Z + 0.12], [22.2, ...REST_F], ...eyeKeys(27.6, 0.9, "f")],
-  handB: [...pointKeys(25.95, 0.5, -0.6, 0.9, "b"), ...eyeKeys(27.6, 0.9, "b")] };
-
-// ---------- сцена C1: взлёт/посадка и эвакуация (история 33.0–47.5)
-const C1: Actor[] = [
-  { pos: heroSeat, seed: 1, look: LOOK_HERO, hidden: [[40.0, 99]],
-    expr: [[33.0, "grin"], [34.4, "nervous"], [35.5, "realize"], [36.5, "nervous"], [37.9, "stern"], [38.6, "shock"], [39.5, "nervous"]] },
-  { pos: [0, 0, 0], seed: 1, look: LOOK_HERO, hidden: [[0, 40.0]], walk: lin(40.0, 47.5, -0.05, 1.5, 0.3),
-    expr: [[40.0, "nervous"], [41.1, "realize"], [42.1, "shock"], [43.3, "stern"], [44.3, "nervous"], [45.7, "realize"], [46.9, "grin"]] },
-  { pos: nbSeat, seed: 2, look: LOOK_NB, expr: snore(33.0, 48) },
-  pax(-0.6, ROWS[0], 3, "#d65a7a", "slick", [[33.0, "smug"], [34.9, "nervous"], [36.5, "realize"], [38.6, "shock"]], [[40.0, 99]]),
-  { pos: [0, 0, 0], seed: 3, look: { body: "#d65a7a", hair: "slick" }, hidden: [[0, 40.0]], walk: lin(40.0, 47.5, 0.0, -0.6, -3.3),
-    expr: [[40.0, "shock"], [42.0, "nervous"], [44.0, "stern"], [46.0, "grin"]] },
-  pax(-1.12, ROWS[1], 4, "#8e6bd6", "long", [[33.0, "grin"], [35.5, "realize"], [37.0, "nervous"], [38.6, "shock"], ...cyc(40.2, 48, ["nervous", "realize", "stern"], 1.8)]),
-  pax(0.6, ROWS[1], 5, "#2f9e9a", "spiky", [[33.0, "proud"], [34.5, "smug"], [36.5, "nervous"], [38.8, "shock"], ...cyc(40.5, 48, ["nervous", "shock", "realize"], 1.7)]),
-  { pos: [-0.85, 0, -3.95], seed: 7, look: LOOK_ST, hidden: [[0, 39.9]], expr: [[40.0, "stern"], [42.1, "proud"], [44.0, "smug"], [46.2, "grin"]],
-    handB: pointKeys(41.0, 0.8, 0.3, 5.5, "b"), talk: [[40.5, 43.0]] },
-];
-
-// ---------- сцена C2: шторка, финал (история 47.5–60.4)
-const C2: Actor[] = [
-  { pos: heroSeat, seed: 1, look: LOOK_HERO,
-    expr: [[47.5, "smug"], [48.2, "proud"], [49.5, "realize"], [50.4, "shock"], [51.1, "nervous"], [52.0, "realize"], [52.4, "stern"],
-      [53.0, "smug"], [53.8, "proud"], [55.5, "grin"], [56.4, "proud"], [57.6, "stern"], [58.2, "holdlaugh"], [59.0, "laugh"]],
-    handB: [...pointKeys(48.2, 0.75, 0.7, 1.0, "b"), ...eyeKeys(55.5, 1.4, "b")],
-    handF: [...pointKeys(52.4, -0.9, 0.4, 0.5, "f"), ...pointKeys(58.2, -0.6, 0.15, 1.8, "f")] },
-  { pos: nbSeat, seed: 2, look: LOOK_NB, expr: snore(47.5, 61) },
-  pax(-0.6, ROWS[1], 3, "#d65a7a", "slick", cyc(47.5, 61, ["smug", "blank", "grin", "neutral"], 1.8)),
-  pax(-1.12, ROWS[2], 4, "#8e6bd6", "long", cyc(47.5, 61, ["grin", "proud", "smug"], 1.9)),
-];
-
+// ===================================================================== герои
+const LOOK_T = { body: "#e46b2b", hair: "spiky" as const };
+const LOOK_MOM = { body: "#d65a7a", hair: "long" as const };
+const LOOK_C = { body: "#3f8a4b", hair: "slick" as const, tie: "#1d1f23", lanyard: true };
 const D = (as: Actor[]) => as.map((a, i) => <Doodle key={i} a={a} />);
-
-// ===================================================================== КАМЕРА: ракурсы внутри сцены + пролёты между ними
-type Sub = { t0: number; t1: number; a: [V3, V3, number]; b: [V3, V3, number]; f: V3 };
-const TR = 0.55;   // длительность пролёта между ракурсами (сек истории)
-const camChain = (subs: Sub[], whipIn: boolean, whipOut: boolean): CamKey[] => {
-  const keys: CamKey[] = [];
-  subs.forEach((s, i) => {
-    const st = i === 0 ? s.t0 + (whipIn ? 0.3 : 0) : s.t0 + TR / 2;
-    const en = i === subs.length - 1 ? s.t1 - (whipOut ? 0.3 : 0) : s.t1 - TR / 2;
-    keys.push([st, s.a[0], s.a[1], s.a[2]], [en, s.b[0], s.b[1], s.b[2]]);
-  });
-  if (whipIn) { const k = keys[0]; keys.unshift([subs[0].t0, k[1], [k[2][0] - 2.6, k[2][1], k[2][2] + 0.6], k[3]]); }
-  if (whipOut) { const k = keys[keys.length - 1]; keys.push([subs[subs.length - 1].t1, k[1], [k[2][0] + 2.6, k[2][1], k[2][2] + 0.6], k[3]]); }
-  return keys;
-};
-const focusChain = (subs: Sub[]) => (t: number): V3 => {
-  for (let i = 0; i < subs.length; i++) {
-    const s = subs[i];
-    if (t < s.t1 - TR / 2 || i === subs.length - 1) {
-      if (i > 0 && t < s.t0 + TR / 2) {
-        const p = subs[i - 1].f, k = Math.max(0, Math.min(1, (t - (s.t0 - TR / 2)) / TR));
-        return [p[0] + (s.f[0] - p[0]) * k, p[1] + (s.f[1] - p[1]) * k, p[2] + (s.f[2] - p[2]) * k];
-      }
-      return s.f;
-    }
-  }
-  return subs[subs.length - 1].f;
+const cyc = (t0: number, t1: number, list: string[], step = 1.5): [number, string][] => { const r: [number, string][] = []; let i = 0; for (let t = t0; t < t1; t += step) r.push([t, list[i++ % list.length]]); return r; };
+const up = (t0: number, t1: number, side: "f" | "b", x = 0.4, z = HEAD_Z + 0.3): K3[] => {
+  const rest = side === "f" ? REST_F : REST_B, sx = side === "f" ? -x : x;
+  return [[t0 - 0.2, ...rest], [t0, sx, z], [t1, sx, z], [t1 + 0.25, ...rest]];
 };
 
-const SUB_A: Sub[] = [
-  { t0: 0, t1: 1.8, a: [[-0.15, 1.4, 3.0], [0.35, 1.05, -1.2], 76], b: [[-0.1, 1.38, 2.8], [0.4, 1.05, -1.2], 76], f: [0.8, 1.1, 0.25] },
-  { t0: 1.8, t1: 3.6, a: [[0.15, 1.35, 2.5], [0.9, 1.05, 0.1], 72], b: [[0.2, 1.33, 2.25], [0.9, 1.05, 0.1], 72], f: heroSeat },
-  { t0: 3.6, t1: 6.6, a: [[-0.1, 1.38, 2.75], [0.85, 1.0, 0.0], 74], b: [[0.1, 1.35, 2.5], [0.85, 1.0, 0.0], 74], f: [0.95, 1.1, 0.3] },
-  { t0: 6.6, t1: 9.4, a: [[-0.3, 1.4, 1.95], [1.25, 1.05, 0.0], 72], b: [[-0.2, 1.38, 1.8], [1.25, 1.05, 0.0], 72], f: [0.9, 1.15, 0.25] },
-  { t0: 9.4, t1: 12.7, a: [[0.1, 1.33, 2.45], [0.95, 1.0, 0.2], 72], b: [[0.25, 1.31, 2.2], [0.95, 1.0, 0.2], 72], f: heroSeat },
-  { t0: 12.7, t1: 16.0, a: [[-0.35, 1.4, 2.9], [0.35, 1.1, -1.2], 74], b: [[-0.3, 1.38, 2.7], [0.6, 1.1, -0.3], 74], f: [0.3, 1.2, -0.3] },
-  { t0: 16.0, t1: 19.9, a: [[-0.3, 1.45, 1.95], [1.0, 1.05, 0.1], 72], b: [[-0.2, 1.42, 1.75], [1.0, 1.05, 0.1], 72], f: [0.6, 1.2, 0.5] },
-];
-const SUB_B: Sub[] = [
-  { t0: 19.9, t1: 22.7, a: [[0.9, 1.3, 1.6], [-0.4, 1.0, -1.4], 74], b: [[0.95, 1.29, 1.45], [-0.4, 1.0, -1.4], 74], f: [-0.25, 1.0, -1.3] },
-  { t0: 22.7, t1: 27.0, a: [[1.1, 1.25, 1.3], [-0.1, 0.8, -1.0], 74], b: [[1.15, 1.22, 1.1], [0.0, 0.7, -0.8], 74], f: [0.2, 0.6, -0.6] },
-  { t0: 27.0, t1: 29.9, a: [[-0.9, 1.3, 1.6], [0.3, 1.15, -1.0], 72], b: [[-0.8, 1.29, 1.4], [0.3, 1.15, -1.0], 72], f: [0.15, 1.1, -0.55] },
-  { t0: 29.9, t1: 33.0, a: [[-0.35, 1.4, 1.3], [0.3, 1.55, -1.4], 74], b: [[-0.25, 1.38, 1.1], [0.3, 1.6, -1.4], 74], f: [0.2, 1.4, -1.0] },
-];
-const SUB_C1: Sub[] = [
-  { t0: 33.0, t1: 36.5, a: [[-0.3, 1.38, 3.0], [0.4, 1.05, -1.0], 76], b: [[-0.2, 1.37, 2.8], [0.45, 1.05, -0.8], 76], f: [0.8, 1.1, 0.25] },
-  { t0: 36.5, t1: 40.0, a: [[0.15, 1.34, 2.4], [0.85, 1.05, 0.1], 72], b: [[0.2, 1.33, 2.2], [0.85, 1.05, 0.1], 72], f: heroSeat },
-  { t0: 40.0, t1: 43.6, a: [[-0.15, 1.42, 3.0], [0.0, 1.1, -2.5], 74], b: [[-0.12, 1.41, 2.8], [0.0, 1.1, -2.6], 74], f: [-0.03, 1.1, 0.8] },
-  { t0: 43.6, t1: 47.5, a: [[0.3, 0.95, 2.5], [0.0, 1.35, -1.5], 76], b: [[0.25, 0.95, 2.3], [0.0, 1.4, -1.8], 76], f: [-0.03, 1.0, 0.5] },
-];
-const SUB_C2: Sub[] = [
-  { t0: 47.5, t1: 50.4, a: [[-0.2, 1.34, 2.0], [1.25, 1.1, 0.0], 72], b: [[-0.1, 1.33, 1.85], [1.25, 1.1, 0.0], 72], f: [1.12, 1.15, 0.25] },
-  { t0: 50.4, t1: 53.0, a: [[0.3, 1.3, 1.55], [1.45, 1.15, 0.15], 72], b: [[0.38, 1.28, 1.4], [1.45, 1.15, 0.15], 72], f: [1.3, 1.15, 0.25] },
-  { t0: 53.0, t1: 57.6, a: [[0.2, 1.33, 2.5], [0.85, 1.05, 0.1], 72], b: [[0.35, 1.31, 2.25], [0.85, 1.05, 0.1], 72], f: heroSeat },
-  { t0: 57.6, t1: 60.4, a: [[0.05, 1.3, 2.2], [0.75, 1.0, 0.1], 72], b: [[0.15, 1.28, 2.0], [0.75, 1.0, 0.1], 72], f: nbSeat },
-];
+// ===================================================================== шоты
+type Shot = { t0: number; t1: number; cam: CamKey[]; focus: V3; light?: LightPreset; bg?: string; body: React.ReactNode };
 
-const winC2 = (s: number): WinState => (s >= 50.4 && s < 51.1 ? "fire" : s >= 51.1 && s < 52.4 ? "water" : "day");
+// 1. хук: три пары кроссовок
+const S1Props: React.FC = () => { const s = useSec(); return (<>
+  <Sneakers p={[-1.25, 0, 0.15]} k={0.75} c="#2f6fd6" scale={bonkAt(s, 3.2, 0.5)} />
+  <Sneakers p={[-0.85, 0, 0.2]} k={1.0} c="#3f8a4b" scale={bonkAt(s, 3.5, 0.5)} />
+  <Sneakers p={[-0.38, 0, 0.25]} k={1.3} c="#d64545" scale={bonkAt(s, 3.9, 0.5)} />
+</>); };
+const S1_T: Actor = { pos: [0.35, 0, -0.35], seed: 1, look: LOOK_T,
+  expr: [[0, "grin"], [0.9, "proud"], [1.8, "smug"], [2.5, "realize"], [3.2, "shock"], [3.9, "grin"]],
+  handF: pointKeys(3.3, -0.8, -0.55, 1.1, "f") };
 
-type Scene = { t0: number; t1: number; subs: Sub[]; body: React.ReactNode; dark: [number, number][] };
-const SCENES: Scene[] = [
-  { t0: 0, t1: 19.9, subs: SUB_A, dark: [[0, 0], [1.65, 0], [1.75, 0.45], [3.5, 0.4], [3.6, 0], [10.15, 0], [10.25, 0.55], [12.6, 0.5], [12.7, 0.45], [19.9, 0.42]],
-    body: <><Cabin lit={(s) => s < 1.7 || (s >= 3.6 && s < 10.2)} /><Magazine />{D([A_hero, A_nb, A_st, ...A_pax])}</> },
-  { t0: 19.9, t1: 33.0, subs: SUB_B, dark: [[19.9, 0], [21.6, 0], [21.8, 0.9], [23.3, 0.9], [25.1, 0.62], [25.9, 0.42], [27.0, 0.4], [33.0, 0.3]],
-    body: <><Bedroom />{D([B_hero])}</> },
-  { t0: 33.0, t1: 47.5, subs: SUB_C1, dark: [[33.0, 0], [38.5, 0], [38.65, 0.72], [40.0, 0.6], [47.5, 0.42]],
-    body: <><Cabin lit={(s) => s < 38.6} poster={42.1} strips={(s) => s >= 38.6} />{D(C1)}</> },
-  { t0: 47.5, t1: 60.4, subs: SUB_C2, dark: [[47.5, 0.3], [60.4, 0.3]],
-    body: <><Cabin lit={() => false} win={winC2} heroWinScale={1.5} />{D(C2)}</> },
-];
-
-// Темнота поверх сцены (время истории).
-const Dark: React.FC<{ t0: number; keys: [number, number][] }> = ({ t0, keys }) => {
-  const f = useCurrentFrame();
-  const t = M(t0 + f / VFPS);
-  const op = interpolate(t, keys.map((k) => k[0]), keys.map((k) => k[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  if (op <= 0.001) return null;
-  return <AbsoluteFill style={{ background: "radial-gradient(ellipse at 55% 45%, rgba(6,10,32,0.8) 0%, rgba(3,5,18,1) 100%)", opacity: op }} />;
+// 2. ночь, трейлер 40 раз
+const TrailerCount: React.FC = () => {
+  const s = useSec();
+  const n = Math.max(1, Math.round(interpolate(s, [8.9, 10.2], [1, 40], clamp)));
+  return (<>
+    <group position={[-1.3, 1.62, -1.6]} scale={bonkAt(s, 10.2, 0.4)}><Sign p={[0, 0, 0]} w={0.42} h={0.2} text={`x${n}`} bg="#1d1f23" fg="#ffd23f" glow={0.9} sz={120} /></group>
+    <Sign p={[-1.3, 1.1, -1.6]} w={0.44} h={0.12} text="TRAILER" bg="#e46b2b" fg="#ffffff" glow={0.8} sz={90} />
+  </>);
 };
-// Размытие на «вжухе» между локациями (реальные секунды).
-const Whip: React.FC<{ r0: number; r1: number; first: boolean; last: boolean; children: React.ReactNode }> = ({ r0, r1, first, last, children }) => {
-  const f = useCurrentFrame();
-  const r = r0 + f / VFPS, W = 0.22;
-  let b = 0;
-  if (!first && r - r0 < W) b = 1 - (r - r0) / W;
-  if (!last && r1 - r < W) b = Math.max(b, 1 - (r1 - r) / W);
-  return <AbsoluteFill style={{ filter: b > 0.01 ? `blur(${(b * 9).toFixed(1)}px)` : undefined }}>{children}</AbsoluteFill>;
+const CalSign: React.FC<{ p: V3; text: string | ((s: number) => [string, string, string]); at?: number[]; w?: number; h?: number }> = ({ p, text, at = [], w = 0.6, h = 0.42 }) => {
+  const s = useSec();
+  const [t, bg, fg] = typeof text === "function" ? text(s) : [text, "#f6f3ea", "#20354f"];
+  const sc = at.reduce((m, x) => m * bonkAt(s, x, 0.35), 1);
+  return (<group position={p} scale={[sc, sc, 1]}>
+    <Box p={[0, 0, -0.02]} s={[w + 0.06, h + 0.1, 0.02]} c="#d64545" />
+    <Sign p={[0, -0.03, 0]} w={w} h={h} text={t} bg={bg} fg={fg} glow={0.35} sz={Math.round(400 * h / w * 0.55 / Math.max(1, t.length / 6))} />
+  </group>);
 };
+const S2_T: Actor = { pos: [-0.35, 0, -0.85], seed: 1, look: LOOK_T,
+  expr: [[4.8, "grin"], [5.9, "realize"], [6.9, "smug"], [7.8, "proud"], [8.6, "shock"], [9.4, "laugh"], [10.2, "grin"], [10.6, "shock"]],
+  handF: pointKeys(9.0, -0.8, 0.5, 1.3, "f") };
+const ShelfJar: React.FC<{ p: V3; appear: number; labelAt: number; grow?: [number, number, number, number]; bonks?: number[]; smash?: number }> = ({ p, appear, labelAt, grow, bonks = [], smash }) => {
+  const s = useSec();
+  if (smash !== undefined && s >= smash) return null;
+  const g = grow ? interpolate(s, [grow[0], grow[1]], [grow[2], grow[3]], clamp) : 1;
+  const sc = (s >= appear ? bonkAt(s, appear, 0.5) : 0.0001) * g * bonks.reduce((m, x) => m * bonkAt(s, x, 0.3), 1);
+  const coins = grow ? Math.round(interpolate(s, [grow[0], grow[1]], [3, 14], clamp)) : 3;
+  return <Jar p={p} scale={sc} coins={coins} label={s >= labelAt} />;
+};
+const S2b_T: Actor = { pos: [0.0, 0, -1.0], seed: 1, look: LOOK_T,
+  expr: [[11.0, "grin"], [11.6, "proud"], [12.3, "smug"], [13.2, "proud"]],
+  handB: pointKeys(11.3, 0.7, 0.9, 1.6, "b") };
+
+// 3. кухня: мама и «18+»
+const S3_MOM: Actor = { pos: [-0.95, 0, -0.95], seed: 4, look: LOOK_MOM,
+  expr: [[13.9, "laugh"], [14.9, "smug"], [15.6, "grin"], [16.7, "laugh"], [17.7, "smug"], [18.3, "holdlaugh"]],
+  talk: [[14.9, 17.3]], handF: pointKeys(16.6, -0.9, 0.35, 1.3, "f") };
+const S3_T: Actor = { pos: [0.4, 0, -0.1], seed: 1, look: LOOK_T,
+  expr: [[13.9, "neutral"], [14.9, "nervous"], [15.9, "stern"], [16.7, "shock"], [17.5, "stern"], [18.2, "smug"]] };
+const S3b_T: Actor = { pos: [0.55, 0, -0.2], seed: 1, look: LOOK_T,
+  expr: [[18.6, "stern"], [19.1, "smug"], [20.0, "realize"], [20.5, "proud"]],
+  handF: [[18.7, ...REST_F], [19.0, -0.45, HIP + 0.62], [19.4, -0.45, HIP + 0.62], [19.7, ...REST_F]] };
+const S3b_MOM: Actor = { pos: [-0.85, 0, -1.3], seed: 4, look: LOOK_MOM, expr: cyc(18.6, 21.4, ["holdlaugh", "laugh", "smug"], 0.9) };
+
+// 4. календарь переносов
+const calText = (s: number): [string, string, string] =>
+  s < 23.8 ? ["FALL 2025", "#f6f3ea", "#20354f"] : s < 25.0 ? ["DELAYED", "#d64545", "#ffffff"] : s < 26.5 ? ["MAY 2026", "#f6f3ea", "#20354f"] : ["DELAYED", "#d64545", "#ffffff"];
+const S4_T: Actor = { pos: [0.75, 0, -1.0], seed: 1, look: LOOK_T,
+  expr: [[21.3, "grin"], [22.2, "proud"], [23.0, "smug"], [23.8, "shock"], [24.4, "nervous"], [25.0, "grin"], [25.8, "proud"], [26.5, "shock"], [27.1, "stern"]],
+  handF: [...pointKeys(22.2, -0.85, 0.85, 1.1, "f"), ...up(26.6, 27.4, "f")], handB: up(23.85, 24.4, "b") };
+
+// 5. крик в подушку, банка тяжелеет
+const S5_T: Actor = { pos: [1.3, 0, -0.55], seed: 1, look: LOOK_T,
+  expr: [[27.6, "shock"], [28.4, "stern"], [28.8, "shock"], [29.6, "nervous"], [30.6, "realize"]],
+  talk: [[27.8, 29.2]],
+  handF: [[27.6, -0.24, HIP + 0.5], [29.3, -0.24, HIP + 0.5], [29.6, ...REST_F]], handB: [[27.6, 0.24, HIP + 0.5], [29.3, 0.24, HIP + 0.5], [29.6, ...REST_B]] };
+const Pillow: React.FC = () => { const s = useSec(); return s < 29.4 ? <Box p={[1.3, 0.95, -0.38]} s={[0.55, 0.3, 0.16]} c="#ffffff" rot={[0, 0, Math.sin(s * 9) * 0.06]} /> : <Box p={[2.1, 0.62, -1.4]} s={[0.55, 0.14, 0.3]} c="#ffffff" />; };
+
+// 6. «как Новый год»: снег за окном и ёлка
+const S6_T: Actor = { pos: [-1.65, 0, 0.15], seed: 1, look: LOOK_T,
+  expr: [[31.2, "blank"], [32.3, "nervous"], [33.4, "realize"], [34.4, "neutral"]] };
+const S6b_T: Actor = { pos: [-0.7, 0, -0.55], seed: 1, look: LOOK_T,
+  expr: [[35.0, "neutral"], [35.8, "grin"], [36.7, "proud"], [37.8, "smug"], [38.5, "laugh"]],
+  handF: pointKeys(35.8, -0.9, 0.45, 1.2, "f") };
+
+// 7. 19 ноября: банку вдребезги, бегом в магазин
+const Burst: React.FC<{ at: number; p: V3 }> = ({ at, p }) => {
+  const s = useSec();
+  if (s < at) return null;
+  const k = Math.min(1, (s - at) / 0.6);
+  return (<>{Array.from({ length: 16 }, (_, i) => {
+    const a = i * 2.39, r = 0.2 + (i % 4) * 0.12;
+    const x = p[0] + Math.cos(a) * r * k, z = p[2] + Math.sin(a) * r * k * 0.7;
+    const y = Math.max(0.01, p[1] + 0.35 * Math.sin(Math.PI * k) * (0.6 + (i % 3) * 0.3) - p[1] * k);
+    return <Coin key={i} p={[x, y, z]} />;
+  })}</>);
+};
+const S7_T: Actor = { pos: [-0.45, 0, -0.85], seed: 1, look: LOOK_T,
+  walk: [[43.3, -0.45, -0.85], [44.0, 2.0, -1.4]],
+  expr: [[39.0, "realize"], [39.9, "shock"], [40.6, "grin"], [41.6, "laugh"], [42.5, "stern"], [42.8, "grin"], [43.4, "proud"]],
+  handB: [[42.3, ...REST_B], [42.55, 0.35, HEAD_Z + 0.35], [42.8, 0.45, HIP + 0.3], [43.1, ...REST_B]],
+  handF: up(41.6, 42.2, "f") };
+const S7b_T: Actor = { pos: [2.2, 0, 0.3], seed: 1, look: LOOK_T,
+  walk: [[44.0, 2.4, 0.4], [44.8, 0.6, -0.3]],
+  expr: [[44.0, "grin"], [44.8, "proud"], [45.3, "shock"], [45.8, "laugh"]],
+  handF: up(45.3, 46.3, "f"), handB: up(45.3, 46.3, "b") };
+const RaisedBox: React.FC = () => { const s = useSec(); return s >= 45.3 ? <GameBox p={[0.6, 1.62, -0.2]} scale={bonkAt(s, 45.3, 0.4) * 1.3} /> : <GameBox p={[-0.2, 0.93, -0.85]} />; };
+
+// 8–9. касса: «сколько тебе лет?»
+const S8_C: Actor = { pos: [-0.4, 0, -1.4], seed: 6, look: LOOK_C,
+  expr: [[46.3, "neutral"], [47.3, "stern"], [47.8, "realize"], [48.4, "stern"], [49.1, "smug"], [50.3, "realize"], [51.0, "stern"]],
+  talk: [[49.1, 50.1]], handB: pointKeys(47.7, 0.85, 0.15, 1.1, "b") };
+const S8_T: Actor = { pos: [0.6, 0, -0.2], seed: 1, look: LOOK_T,
+  expr: [[46.3, "proud"], [47.4, "grin"], [48.4, "nervous"], [49.3, "neutral"], [50.3, "proud"]],
+  talk: [[50.3, 51.0]], handF: up(50.3, 51.2, "f", 0.32) };
+const S9_C: Actor = { pos: [-0.4, 0, -1.4], seed: 6, look: LOOK_C,
+  expr: [[51.5, "smug"], [52.5, "stern"], [53.3, "smug"], [54.4, "holdlaugh"]], talk: [[51.5, 52.2]] };
+const S9_T: Actor = { pos: [0.5, 0, -0.15], seed: 1, look: LOOK_T,
+  expr: [[51.5, "shock"], [52.2, "blank"], [52.8, "nervous"], [53.3, "realize"], [53.8, "smug"], [54.5, "proud"]] };
+
+const SHOTS: Shot[] = [
+  { t0: 0.0, t1: 4.8, focus: [0.0, 0.9, -0.2],
+    cam: [[0, [0.55, 1.3, 2.4], [-0.25, 0.75, -0.5], 74], [4.8, [0.3, 1.25, 2.1], [-0.25, 0.75, -0.5], 74]],
+    body: <><Bedroom /><S1Props />{D([S1_T])}</> },
+  { t0: 4.8, t1: 11.0, focus: [-0.6, 1.1, -1.1], light: "night", bg: "#101a3a",
+    cam: [[4.8, [0.95, 1.3, 1.6], [-0.75, 1.05, -1.3], 72], [11.0, [0.7, 1.26, 1.35], [-0.75, 1.05, -1.3], 72]],
+    body: <><Bedroom cal={<CalSign p={[0.55, 2.0, -1.95]} text="DEC 2023" at={[5.9]} />} /><TrailerCount />{D([S2_T])}</> },
+  { t0: 11.0, t1: 13.9, focus: [0.3, 1.2, -1.4], light: "night", bg: "#101a3a",
+    cam: [[11.0, [-0.75, 1.3, 1.3], [0.45, 1.2, -1.5], 72], [13.9, [-0.55, 1.3, 1.1], [0.45, 1.25, -1.5], 72]],
+    body: <><Bedroom jar={<ShelfJar p={[0.4, 1.34, -1.86]} appear={11.3} labelAt={12.3} />} />{D([S2b_T])}</> },
+  { t0: 13.9, t1: 18.6, focus: [-0.3, 1.1, -0.8],
+    cam: [[13.9, [0.1, 1.32, 2.2], [-0.5, 1.05, -1.0], 74], [18.6, [-0.05, 1.3, 1.95], [-0.5, 1.05, -1.0], 74]],
+    body: <><Kitchen />{D([S3_MOM, S3_T])}</> },
+  { t0: 18.6, t1: 21.3, focus: [0.3, 0.95, -0.5],
+    cam: [[18.6, [0.45, 1.24, 1.55], [0.05, 0.98, -0.6], 72], [21.3, [0.35, 1.22, 1.35], [0.05, 0.98, -0.6], 72]],
+    body: <><Kitchen coinAt={19.25} jarBonk={[20.0, 20.5]} />{D([S3b_MOM, S3b_T])}</> },
+  { t0: 21.3, t1: 27.6, focus: [0.3, 1.4, -1.3],
+    cam: [[21.3, [0.15, 1.35, 2.3], [0.25, 1.35, -1.6], 74], [27.6, [0.3, 1.33, 1.95], [0.25, 1.35, -1.6], 74]],
+    body: <><Bedroom cal={<CalSign p={[-0.05, 1.75, -1.94]} w={0.95} h={0.55} text={calText} at={[22.2, 23.8, 25.0, 26.5]} />} />{D([S4_T])}</> },
+  { t0: 27.6, t1: 31.2, focus: [0.8, 1.1, -0.8], light: "night", bg: "#101a3a",
+    cam: [[27.6, [0.0, 1.3, 1.9], [0.75, 1.1, -1.1], 74], [31.2, [0.15, 1.28, 1.65], [0.75, 1.15, -1.1], 74]],
+    body: <><Bedroom jar={<ShelfJar p={[0.35, 1.34, -1.86]} appear={-1} labelAt={-1} grow={[29.3, 30.9, 1.0, 1.8]} bonks={[29.6, 30.6]} />} /><Pillow />{D([S5_T])}</> },
+  { t0: 31.2, t1: 35.0, focus: [-1.8, 1.1, 0.1], light: "night", bg: "#101a3a",
+    cam: [[31.2, [0.35, 1.3, 1.4], [-2.4, 1.2, -0.1], 72], [35.0, [0.15, 1.3, 1.25], [-2.4, 1.2, -0.1], 72]],
+    body: <><Room wall="#5b7fc9" floor="#8a5a3c" wain="#3f5f9f" ceil="#d9d4c8" sky="#1b2a55" /><Snow /><Plant p={[-2.6, 0, 1.3]} h={0.6} />
+      <Box p={[-2.7, 0.97, 0.2]} s={[0.3, 0.05, 1.9]} c="#f6f3ea" /><Clock p={[-0.5, 2.3, -1.98]} hh={6} mm={30} />
+      <CalSign p={[0.6, 1.9, -1.95]} text="DEC" />
+      <Sign p={[1.6, 2.0, -1.97]} w={0.5} h={0.66} text="GAMER" bg="#20354f" fg="#2fe0c8" glow={0.25} sz={80} />
+      <Rug p={[-0.6, 0.006, 0.0]} s={[2.0, 1.4]} c="#2f9e9a" />{D([S6_T])}</> },
+  { t0: 35.0, t1: 39.0, focus: [-1.2, 1.0, -0.8], light: "night", bg: "#101a3a",
+    cam: [[35.0, [0.55, 1.3, 1.75], [-1.3, 1.0, -1.1], 74], [39.0, [0.35, 1.28, 1.5], [-1.3, 1.05, -1.1], 74]],
+    body: <><Bedroom tree jar={<Jar p={[0.35, 1.34, -1.86]} scale={1.8} coins={14} />} /><Snow />{D([S6b_T])}</> },
+  { t0: 39.0, t1: 44.0, focus: [0.0, 1.0, -1.0],
+    cam: [[39.0, [0.1, 1.32, 2.35], [0.2, 1.1, -1.3], 74], [44.0, [0.35, 1.3, 2.1], [0.5, 1.05, -1.3], 74]],
+    body: <><Bedroom cal={<CalSign p={[-0.05, 1.75, -1.94]} w={0.95} h={0.55} text={(s) => s < 39.9 ? ["NOV", "#f6f3ea", "#20354f"] : ["NOV 19 2026", "#3f8a4b", "#ffffff"]} at={[39.9]} />} />
+      <Box p={[0.35, 0.22, -0.95]} s={[0.35, 0.44, 0.35]} c="#b8784a" />
+      <ShelfJar p={[0.35, 0.44, -0.95]} appear={-1} labelAt={-1} grow={[0, 1, 1.8, 1.8]} smash={42.8} /><Burst at={42.8} p={[0.35, 0.6, -0.95]} />
+      <Door p={[2.3, 0, -1.94]} c="#e46b2b" />{D([S7_T])}</> },
+  { t0: 44.0, t1: 46.3, focus: [0.5, 1.1, -0.4],
+    cam: [[44.0, [0.6, 1.32, 2.4], [0.0, 1.1, -1.0], 74], [46.3, [0.5, 1.3, 2.1], [0.2, 1.15, -0.8], 74]],
+    body: <><Store boxOnCounter={false} /><RaisedBox />{D([S7b_T])}</> },
+  { t0: 46.3, t1: 51.5, focus: [0.1, 1.15, -0.9],
+    cam: [[46.3, [0.45, 1.3, 2.3], [0.1, 1.05, -1.0], 74], [51.5, [0.35, 1.28, 2.05], [0.1, 1.05, -1.0], 74]],
+    body: <><Store badge={47.8} />{D([S8_C, S8_T])}</> },
+  { t0: 51.5, t1: 55.8, focus: [0.4, 1.1, -0.3],
+    cam: [[51.5, [0.55, 1.27, 1.85], [0.2, 1.05, -0.8], 72], [55.8, [0.45, 1.25, 1.6], [0.2, 1.05, -0.8], 72]],
+    body: <><Store badge={999} />{D([S9_C, S9_T])}</> },
+];
 
 // ===================================================================== субтитры
 const Caption: React.FC = () => {
   const f = useCurrentFrame() * (FPS / VFPS);
-  const fps = FPS;
   const g = plan.groups.find((x) => f >= x.start && f < Math.max(x.end, x.start + 6));
   if (!g) return null;
-  const s = spring({ frame: f - g.start, fps, config: { damping: 11, stiffness: 240, mass: 0.55 } });
+  const s = spring({ frame: f - g.start, fps: FPS, config: { damping: 11, stiffness: 240, mass: 0.55 } });
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 600 }}>
       <div style={{ fontFamily, fontWeight: 900, fontSize: 92, lineHeight: 1.05, color: "white", textAlign: "center", maxWidth: 920,
@@ -332,24 +350,19 @@ const Caption: React.FC = () => {
   );
 };
 
-const RF = (story: number) => Math.round(N(story) * VFPS);   // кадр рендера для секунды истории
-export const TOTAL = RF(SCENES[SCENES.length - 1].t1);
-export const Video: React.FC = () => {
-  return (
-    <AbsoluteFill style={{ backgroundColor: "black" }}>
-      {SCENES.map((s, i) => {
-        const from = RF(s.t0), to = RF(s.t1), r0 = from / VFPS;
-        return (
-          <Sequence key={i} from={from} durationInFrames={to - from}>
-            <Whip r0={r0} r1={to / VFPS} first={i === 0} last={i === SCENES.length - 1}>
-              <Scene3D t0={r0} cam={camChain(s.subs, i > 0, i < SCENES.length - 1)} focus={focusChain(s.subs)}>{s.body}</Scene3D>
-            </Whip>
-            <Dark t0={r0} keys={s.dark} />
-          </Sequence>
-        );
-      })}
-      {/* голос и музыка сводятся отдельно (ffmpeg в .github/workflows/render.yml) — рендер видео без звука */}
-      <Caption />
-    </AbsoluteFill>
-  );
-};
+const RF = (t: number) => Math.round(t * VFPS);
+export const TOTAL = RF(SHOTS[SHOTS.length - 1].t1);
+export const Video: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    {SHOTS.map((s, i) => {
+      const from = RF(s.t0), to = RF(s.t1);
+      return (
+        <Sequence key={i} from={from} durationInFrames={to - from}>
+          <Scene3D t0={from / VFPS} cam={s.cam} focus={s.focus} light={s.light} bg={s.bg}>{s.body}</Scene3D>
+        </Sequence>
+      );
+    })}
+    {/* голос и музыка сводятся отдельно (ffmpeg в .github/workflows/render.yml) — рендер видео без звука */}
+    <Caption />
+  </AbsoluteFill>
+);

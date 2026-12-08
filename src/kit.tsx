@@ -260,7 +260,7 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
     <directionalLight position={[windowX - 3, 4.5, 1.5]} intensity={2.6} color="#ffd9a8" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}
       shadow-radius={8} shadow-bias={-0.0005} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} />
     <directionalLight position={[3, 2.5, 5]} intensity={0.7} color="#cfe0ff" />
-    <pointLight position={[0.4, 2.75, -0.3]} intensity={5} decay={1.4} color="#fff0d8" />
+    <pointLight position={[0.4, 2.3, -0.3]} intensity={4} decay={1.5} color="#fff0d8" />
   </>) : preset === "night" ? (<>
     <hemisphereLight args={["#5a6fb0", "#0c1430", 0.5]} />
     <directionalLight position={[windowX - 3, 4, 1]} intensity={1.4} color="#7d95ff" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-radius={8}
