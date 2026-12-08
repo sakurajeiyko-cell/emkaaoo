@@ -6,7 +6,7 @@ import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFram
 import { loadFont } from "@remotion/fonts";
 import plan from "./plan.json";
 import { FPS, VFPS, Scene3D, Room, Box, Sign, Clock, Shelf, Plant, Desk, Chair, Monitor, Door, Doodle, Actor, CamKey,
-  pointKeys, bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset } from "./kit";
+  pointKeys, bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset, canvasTex } from "./kit";
 
 const fontFamily = "Montserrat";
 loadFont({ family: fontFamily, url: staticFile("fonts/montserrat-latin-900-normal.woff2"), weight: "900" });
@@ -99,56 +99,222 @@ const Snow: React.FC = () => {
   })}</>);
 };
 
-// ---------- кухня
+// ---------- кухня (много продуктов)
+const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; e?: string; rough?: number }> = ({ p, r, h, c, e, rough = 0.6 }) => (
+  <mesh position={p} castShadow receiveShadow><cylinderGeometry args={[r, r, h, 20]} />
+    <meshStandardMaterial color={c} roughness={rough} emissive={e ?? "#000"} emissiveIntensity={e ? 0.4 : 0} /></mesh>);
+const Ball: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => (
+  <mesh position={p} castShadow><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color={c} roughness={0.5} /></mesh>);
+const Pack: React.FC<{ p: V3; s: V3; c: string; text: string; fg?: string; bg?: string; sz?: number }> = ({ p, s, c, text, fg = "#1d1f23", bg = "#f6f3ea", sz }) => (
+  <group position={p}><Box p={[0, 0, 0]} s={s} c={c} />
+    <Sign p={[0, s[1] * 0.08, s[2] / 2 + 0.002]} w={s[0] * 0.86} h={s[1] * 0.42} text={text} bg={bg} fg={fg} glow={0.2} sz={sz} /></group>);
+const FruitBowl: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.03, 0]} r={0.15} h={0.06} c="#2f6fd6" />
+    <Ball p={[-0.06, 0.09, 0.02]} r={0.045} c="#d64545" /><Ball p={[0.05, 0.09, 0.04]} r={0.045} c="#e46b2b" />
+    <Ball p={[0.0, 0.1, -0.05]} r={0.045} c="#7cc243" /><Ball p={[0.02, 0.15, 0.0]} r={0.042} c="#d64545" />
+    <Box p={[0.06, 0.14, -0.03]} s={[0.17, 0.035, 0.04]} c="#f2d23a" rot={[0, 0.4, 0.5]} line={false} />
+  </group>);
 const Kitchen: React.FC<{ jarCoins?: number; coinAt?: number; jarBonk?: number[] }> = ({ jarCoins = 6, coinAt, jarBonk = [] }) => {
   const sec = useSec();
   const plus = sec >= 16.7;
   const coinY = coinAt === undefined ? -1 : interpolate(sec, [coinAt, coinAt + 0.75], [1.45, 0.86], clamp);
   const jb = jarBonk.reduce((m, t) => m * bonkAt(sec, t, 0.3), 1);
+  const steam = (sec * 0.5) % 1;
   return (<>
     <Room wall="#f2b36b" floor="#c9c4b8" wain="#e08a4a" ceil="#8f897d" sky="#cfe9ff" />
+    {/* плитка-фартук */}
+    {Array.from({ length: 12 }, (_, i) => <Box key={"t" + i} p={[-0.85 + i * 0.25, 1.2, -1.975]} s={[0.24, 0.5, 0.01]} c={i % 2 ? "#f6f3ea" : "#cfe3f2"} line={false} />)}
+    {/* холодильник с магнитами и рисунком */}
     <Box p={[-1.95, 0.9, -1.55]} s={[0.8, 1.8, 0.7]} c="#f6f3ea" r={0.4} />
     <Box p={[-1.95, 1.25, -1.19]} s={[0.78, 0.02, 0.02]} c="#9aa3ad" line={false} />
     <Box p={[-1.65, 1.55, -1.18]} s={[0.04, 0.35, 0.04]} c="#9aa3ad" line={false} />
+    <Sign p={[-2.1, 1.55, -1.195]} w={0.26} h={0.3} text=":)" bg="#fff6c9" fg="#2f6fd6" glow={0.15} sz={160} />
+    {[["#d64545", -2.25, 1.72], ["#2f6fd6", -1.85, 1.68], ["#3f8a4b", -1.8, 1.42], ["#f2c230", -2.2, 1.38]].map(([c, x, y], i) =>
+      <Box key={"m" + i} p={[x as number, y as number, -1.19]} s={[0.06, 0.06, 0.02]} c={c as string} line={false} />)}
     <group position={[-1.95, 0.85, -1.18]} scale={plus ? bonkAt(sec, 16.7, 0.5) : 0.0001}>
       <Sign p={[0, 0, 0]} w={0.5} h={0.4} text="18+" bg="#d64545" fg="#ffffff" glow={0.5} sz={150} /></group>
+    {/* нижние шкафы и столешница */}
     <Box p={[0.6, 0.45, -1.7]} s={[3.0, 0.9, 0.6]} c="#3f8a4b" />
+    {[-0.5, 0.25, 1.0, 1.75].map((x) => <Box key={"h" + x} p={[x, 0.75, -1.39]} s={[0.16, 0.03, 0.03]} c="#c9ccd1" metal={0.8} r={0.3} line={false} />)}
     <Box p={[0.6, 0.92, -1.7]} s={[3.04, 0.05, 0.64]} c="#efe6d2" />
-    <Box p={[0.6, 2.05, -1.82]} s={[3.0, 0.6, 0.35]} c="#3f8a4b" />
-    <Box p={[1.4, 0.96, -1.7]} s={[0.6, 0.03, 0.5]} c="#2a2d33" />
-    <Box p={[-0.2, 1.05, -1.75]} s={[0.22, 0.22, 0.22]} c="#d64545" />
-    <Box p={[0.3, 1.02, -1.8]} s={[0.12, 0.16, 0.12]} c="#2f6fd6" />
-    <Clock p={[0.6, 2.6, -1.98]} hh={8} mm={15} />
+    {/* плита: кастрюля с паром, чайник */}
+    <Box p={[1.45, 0.96, -1.7]} s={[0.6, 0.03, 0.5]} c="#2a2d33" />
+    <Cyl p={[1.32, 1.04, -1.7]} r={0.12} h={0.14} c="#9aa3ad" rough={0.3} />
+    <Cyl p={[1.32, 1.12, -1.7]} r={0.125} h={0.02} c="#5a5f73" />
+    <Ball p={[1.32, 1.25 + steam * 0.25, -1.7]} r={0.05 + steam * 0.04} c="#ffffff" />
+    <Cyl p={[1.6, 1.06, -1.65]} r={0.08} h={0.16} c="#d64545" />
+    <Box p={[1.69, 1.08, -1.65]} s={[0.08, 0.03, 0.03]} c="#d64545" line={false} />
+    {/* продукты на столешнице */}
+    <Pack p={[-0.55, 1.1, -1.78]} s={[0.2, 0.32, 0.08]} c="#f2c230" text="CEREAL" fg="#d64545" sz={120} />
+    <Pack p={[-0.28, 1.06, -1.72]} s={[0.11, 0.24, 0.11]} c="#ffffff" text="MILK" fg="#2f6fd6" sz={140} />
+    <Box p={[-0.28, 1.2, -1.72]} s={[0.08, 0.04, 0.08]} c="#2f6fd6" line={false} />
+    <Box p={[0.02, 0.99, -1.7]} s={[0.32, 0.12, 0.14]} c="#c98a4a" r={0.8} />
+    <Box p={[0.02, 1.05, -1.7]} s={[0.28, 0.03, 0.12]} c="#a8692f" line={false} />
+    <Box p={[0.45, 0.955, -1.6]} s={[0.36, 0.02, 0.22]} c="#d9a66a" />
+    {[0, 1, 2].map((i) => <Ball key={"tm" + i} p={[0.36 + i * 0.09, 0.995, -1.6]} r={0.035} c="#e0402f" />)}
+    <Box p={[0.5, 0.98, -1.53]} s={[0.15, 0.03, 0.03]} c="#ef7d22" rot={[0, 0.3, 0]} line={false} />
+    <Ball p={[0.82, 1.05, -1.75]} r={0.11} c="#3f8a4b" />
+    <Cyl p={[1.0, 1.05, -1.8]} r={0.05} h={0.2} c="#e46b2b" />
+    <Box p={[2.0, 1.04, -1.75]} s={[0.22, 0.2, 0.16]} c="#c9ccd1" metal={0.5} r={0.35} />
+    <Box p={[2.0, 1.15, -1.75]} s={[0.14, 0.02, 0.04]} c="#2a2d33" line={false} />
+    {/* открытая полка с банками и специями */}
+    <Box p={[0.1, 1.62, -1.86]} s={[1.6, 0.04, 0.26]} c="#7a4a2c" />
+    {["#e46b2b", "#f2c230", "#d64545", "#7cc243", "#8e6bd6", "#2f9e9a", "#f6f3ea"].map((c, i) =>
+      <group key={"j" + i}><Cyl p={[-0.6 + i * 0.22, 1.73, -1.86]} r={0.055} h={0.18} c={c} />
+        <Cyl p={[-0.6 + i * 0.22, 1.83, -1.86]} r={0.058} h={0.03} c="#2a2d33" /></group>)}
+    <Box p={[0.6, 2.15, -1.82]} s={[3.0, 0.5, 0.35]} c="#3f8a4b" />
+    {/* сковородки на крючках */}
+    <Cyl p={[1.9, 1.55, -1.95]} r={0.15} h={0.02} c="#2a2d33" />
+    <Cyl p={[2.25, 1.5, -1.95]} r={0.12} h={0.02} c="#5a5f73" />
+    <Clock p={[-0.9, 2.55, -1.98]} hh={8} mm={15} />
     <Plant p={[2.6, 0, -1.6]} h={0.7} />
-    {/* стол с банкой */}
+    <Box p={[2.6, 0.22, -0.6]} s={[0.4, 0.44, 0.3]} c="#c98a4a" />
+    {[0, 1, 2].map((i) => <Ball key={"ap" + i} p={[2.5 + i * 0.1, 0.48, -0.6]} r={0.05} c={i === 1 ? "#7cc243" : "#d64545"} />)}
+    {/* стол */}
     <Box p={[0.05, 0.75, -0.6]} s={[1.0, 0.05, 0.7]} c="#b8784a" r={0.6} />
+    <Box p={[0.05, 0.776, -0.6]} s={[0.95, 0.004, 0.18]} c="#d64545" line={false} />
     {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <Box key={sx + "" + sz} p={[0.05 + sx * 0.44, 0.37, -0.6 + sz * 0.29]} s={[0.05, 0.74, 0.05]} c="#7a4a2c" />))}
-    <Box p={[-0.25, 0.79, -0.45]} s={[0.22, 0.02, 0.22]} c="#f6f3ea" line={false} />
+    <FruitBowl p={[-0.28, 0.775, -0.45]} />
+    <Cyl p={[0.38, 0.825, -0.42]} r={0.035} h={0.1} c="#ffa62b" e="#ff8a00" rough={0.2} />
+    <Cyl p={[0.32, 0.78, -0.75]} r={0.11} h={0.015} c="#f6f3ea" />
+    {[0, 1, 2].map((i) => <Cyl key={"ck" + i} p={[0.28 + i * 0.05, 0.795, -0.75 + (i % 2) * 0.04]} r={0.03} h={0.012} c="#b9763a" />)}
     <Jar p={[0.1, 0.775, -0.6]} coins={jarCoins + (coinAt !== undefined && sec >= coinAt + 0.75 ? 1 : 0)} scale={jb} />
     {coinAt !== undefined && sec >= coinAt - 0.3 && coinY > 0.87 ? <Coin p={[0.1, coinY, -0.6]} /> : null}
   </>);
 };
 
-// ---------- магазин
+// ---------- игровой магазин (неон, приставка, аркада, геймерское кресло)
+const Neon: React.FC<{ p: V3; s: V3; c: string; k?: number }> = ({ p, s, c, k = 2.2 }) => (
+  <mesh position={p}><boxGeometry args={s} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(k)} toneMapped={false} /></mesh>);
+const ArtTex = (kind: "race" | "space" | "knight") => canvasTex(256, 360, (g) => {
+  if (kind === "race") {
+    const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, "#ff7a1a"); gr.addColorStop(0.55, "#ff3d8b"); gr.addColorStop(1, "#2a1050");
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 360);
+    g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(128, 170, 60, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#1a0b33"; g.beginPath(); g.moveTo(0, 360); g.lineTo(110, 200); g.lineTo(146, 200); g.lineTo(256, 360); g.fill();
+    g.strokeStyle = "#ffffff"; g.lineWidth = 6; g.setLineDash([18, 14]); g.beginPath(); g.moveTo(128, 210); g.lineTo(128, 360); g.stroke();
+    g.fillStyle = "#2fe0c8"; g.fillRect(84, 290, 88, 34); g.fillStyle = "#1d1f23"; g.fillRect(96, 278, 64, 18);
+  } else if (kind === "space") {
+    g.fillStyle = "#0b1033"; g.fillRect(0, 0, 256, 360);
+    for (let i = 0; i < 60; i++) { g.fillStyle = "#ffffff"; g.fillRect((i * 97) % 256, (i * 53) % 360, 3, 3); }
+    g.fillStyle = "#8e6bd6"; g.beginPath(); g.arc(190, 80, 44, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#e8e4dc"; g.beginPath(); g.moveTo(128, 120); g.lineTo(160, 250); g.lineTo(96, 250); g.fill();
+    g.fillStyle = "#d64545"; g.fillRect(104, 250, 48, 20); g.fillStyle = "#ffd23f"; g.beginPath(); g.moveTo(108, 270); g.lineTo(128, 330); g.lineTo(148, 270); g.fill();
+  } else {
+    const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, "#2f9e9a"); gr.addColorStop(1, "#103b3a");
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 360);
+    g.fillStyle = "#1d1f23"; g.beginPath(); g.moveTo(0, 360); g.lineTo(60, 240); g.lineTo(120, 300); g.lineTo(190, 200); g.lineTo(256, 280); g.lineTo(256, 360); g.fill();
+    g.fillStyle = "#e8e4dc"; g.fillRect(122, 60, 12, 170); g.fillStyle = "#f2c230"; g.fillRect(100, 220, 56, 12); g.fillRect(122, 232, 12, 40);
+  }
+});
+const Poster: React.FC<{ p: V3; kind: "race" | "space" | "knight"; w?: number; title: string }> = ({ p, kind, w = 0.5, title }) => {
+  const tex = React.useMemo(() => ArtTex(kind), [kind]);
+  const h = w * 1.4;
+  return (<group position={p}>
+    <Box p={[0, 0, -0.01]} s={[w + 0.05, h + 0.05, 0.02]} c="#1d1f23" />
+    <mesh position={[0, 0, 0.002]}><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.45} /></mesh>
+    <Sign p={[0, -h / 2 + 0.07, 0.004]} w={w * 0.9} h={0.1} text={title} bg="#1d1f23" fg="#ffffff" glow={0.5} sz={60} />
+  </group>);
+};
+const TvScreen: React.FC<{ p: V3 }> = ({ p }) => {
+  const sec = useSec();
+  const tex = React.useMemo(() => {
+    const cv = document.createElement("canvas"); cv.width = 320; cv.height = 180;
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return { cv, t };
+  }, []);
+  const g = tex.cv.getContext("2d")!;
+  const gr = g.createLinearGradient(0, 0, 0, 180); gr.addColorStop(0, "#3d1a78"); gr.addColorStop(0.6, "#ff3d8b"); gr.addColorStop(1, "#ff9f43");
+  g.fillStyle = gr; g.fillRect(0, 0, 320, 180);
+  g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(160, 110, 34, 0, Math.PI * 2); g.fill();
+  const off = (sec * 120) % 80;
+  g.fillStyle = "#1a0b33"; for (let i = -1; i < 6; i++) { const x = i * 80 - off; g.fillRect(x, 70 + (i % 3) * 12, 46, 110); }
+  g.fillStyle = "#24113f"; g.fillRect(0, 140, 320, 40);
+  g.fillStyle = "#2fe0c8"; g.fillRect(130 + Math.sin(sec * 3) * 20, 142, 60, 18);
+  tex.t.needsUpdate = true;
+  return (<group position={p}>
+    <Box p={[0, 0, -0.02]} s={[1.12, 0.66, 0.05]} c="#111216" />
+    <mesh position={[0, 0, 0.008]}><planeGeometry args={[1.04, 0.585]} /><meshBasicMaterial map={tex.t} toneMapped={false} /></mesh>
+  </group>);
+};
+// Своя приставка (не копия реальной): чёрный корпус, голубая подсветка, геймпад рядом.
+const Console: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <Box p={[0, 0.17, 0]} s={[0.12, 0.34, 0.3]} c="#17181c" r={0.3} />
+    <Neon p={[0.062, 0.17, 0]} s={[0.004, 0.3, 0.02]} c="#2fe0c8" />
+    <Box p={[0, 0.02, 0]} s={[0.2, 0.04, 0.2]} c="#2a2d33" />
+    <group position={[0.24, 0.025, 0.05]}>
+      <Box p={[0, 0, 0]} s={[0.16, 0.035, 0.08]} c="#17181c" />
+      {[-1, 1].map((s) => <Box key={s} p={[s * 0.07, 0, 0.035]} s={[0.05, 0.035, 0.07]} c="#17181c" line={false} />)}
+      <Neon p={[0, 0.019, -0.01]} s={[0.05, 0.003, 0.012]} c="#2fe0c8" />
+    </group>
+  </group>);
+const Arcade: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <Box p={[0, 0.85, 0]} s={[0.6, 1.7, 0.6]} c="#8e6bd6" />
+    <Box p={[0, 1.3, 0.25]} s={[0.5, 0.42, 0.12]} c="#111216" />
+    <mesh position={[0, 1.3, 0.315]}><planeGeometry args={[0.44, 0.34]} /><meshBasicMaterial color={[0.3, 1.6, 1.4]} toneMapped={false} /></mesh>
+    <Box p={[0, 0.98, 0.3]} s={[0.56, 0.06, 0.2]} c="#1d1f23" />
+    <Ball p={[-0.12, 1.04, 0.32]} r={0.03} c="#d64545" /><Ball p={[0.06, 1.03, 0.33]} r={0.025} c="#f2c230" /><Ball p={[0.14, 1.03, 0.33]} r={0.025} c="#2fe0c8" />
+    <Neon p={[0, 1.66, 0.31]} s={[0.5, 0.06, 0.01]} c="#ff5fa2" />
+  </group>);
+const GamerChair: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => (
+  <group position={p} rotation={[0, rotY, 0]}>
+    <Box p={[0, 0.48, 0]} s={[0.5, 0.1, 0.48]} c="#1d1f23" />
+    <Box p={[0, 0.95, -0.22]} s={[0.46, 0.85, 0.1]} c="#1d1f23" />
+    <Box p={[0, 0.95, -0.16]} s={[0.14, 0.8, 0.02]} c="#d64545" line={false} />
+    <Box p={[0, 0.24, 0]} s={[0.07, 0.44, 0.07]} c="#2a2d33" /><Box p={[0, 0.03, 0]} s={[0.55, 0.05, 0.55]} c="#2a2d33" />
+  </group>);
+
 const Store: React.FC<{ boxOnCounter?: boolean; badge?: number }> = ({ boxOnCounter = true, badge = 999 }) => {
   const sec = useSec();
-  const cols = ["#d64545", "#2f6fd6", "#f2c230", "#3f8a4b", "#8e6bd6", "#e46b2b", "#2f9e9a"];
+  const cols = ["#ff5fa2", "#2f6fd6", "#f2c230", "#2fe0c8", "#8e6bd6", "#e46b2b", "#7cc243"];
+  const pulse = 1.8 + 0.5 * Math.sin(sec * 4);
   return (<>
-    <Room wall="#2f3d70" floor="#e8e4dc" wain="#20294f" ceil="#5a5f73" window={false} />
-    <Sign p={[0, 2.45, -1.96]} w={1.5} h={0.3} text="GAME STORE" bg="#1d1f23" fg="#ffd23f" glow={0.9} sz={62} />
-    {[0, 1, 2, 3].map((row) => (<group key={row}>
-      <Box p={[0, 0.5 + row * 0.45, -1.85]} s={[5.4, 0.04, 0.3]} c="#7a4a2c" />
-      {Array.from({ length: 22 }, (_, i) => <Box key={i} p={[-2.55 + i * 0.24, 0.62 + row * 0.45, -1.85]} s={[0.17, 0.22, 0.04]} c={cols[(i + row * 3) % 7]} line={i % 2 === 0} />)}
-    </group>))}
-    <Sign p={[2.2, 2.55, -1.96]} w={0.6} h={0.3} text="NEW!" bg="#d64545" fg="#ffffff" glow={0.6} sz={110} />
+    <Room wall="#2c2260" floor="#34374a" wain="#151030" ceil="#14121f" window={false} />
+    {/* неоновые полосы по стенам и потолку */}
+    <Neon p={[0, 2.96, -1.95]} s={[6, 0.03, 0.03]} c="#ff5fa2" k={pulse} />
+    <Neon p={[0, 0.03, -1.95]} s={[6, 0.03, 0.03]} c="#2fe0c8" />
+    <Neon p={[2.94, 2.96, 0]} s={[0.03, 0.03, 4]} c="#ff5fa2" k={pulse} />
+    <Box p={[0, 0.006, -0.3]} s={[2.4, 0.01, 1.6]} c="#3a2f6b" line={false} />
+    {Array.from({ length: 8 }, (_, i) => <Box key={"fl" + i} p={[-1.05 + i * 0.3, 0.012, -0.3]} s={[0.15, 0.004, 1.6]} c="#4a3d85" line={false} />)}
+    {/* вывеска */}
+    <Box p={[0, 2.55, -1.97]} s={[1.9, 0.42, 0.03]} c="#0d0b1a" />
+    <Sign p={[0, 2.55, -1.95]} w={1.8} h={0.34} text="GAME ZONE" bg="#0d0b1a" fg="#2fe0c8" glow={1.1} sz={80} />
+    <Neon p={[0, 2.35, -1.95]} s={[1.8, 0.02, 0.01]} c="#ff5fa2" k={pulse} />
+    {/* экран с геймплеем над прилавком */}
+    <TvScreen p={[-0.45, 1.75, -1.93]} />
+    {/* стеллажи с играми по бокам */}
+    {[-1, 1].map((side) => [0, 1, 2, 3].map((row) => (<group key={side + "_" + row}>
+      <Box p={[side * 1.95, 0.45 + row * 0.42, -1.85]} s={[1.6, 0.03, 0.28]} c="#2a2d33" />
+      <Neon p={[side * 1.95, 0.465 + row * 0.42, -1.705]} s={[1.6, 0.012, 0.01]} c={row % 2 ? "#2fe0c8" : "#ff5fa2"} />
+      {Array.from({ length: 8 }, (_, i) => <Box key={i} p={[side * 1.95 - 0.7 + i * 0.2, 0.585 + row * 0.42, -1.85]} s={[0.15, 0.22, 0.035]} c={cols[(i + row * 3 + (side > 0 ? 2 : 0)) % 7]} line={i % 2 === 0} />)}
+    </group>)))}
+    {/* постеры (свои) */}
+    <Poster p={[-2.7, 1.75, -1.0]} kind="race" title="TURBO 9" />
+    <Sign p={[-2.94, 2.45, -0.2]} w={0.8} h={0.25} text="NEW GAMES" bg="#ff5fa2" fg="#ffffff" glow={0.9} rotY={Math.PI / 2} sz={80} />
+    <Poster p={[1.15, 2.38, -1.95]} kind="space" w={0.36} title="STAR RUSH" />
+    <Poster p={[-2.05, 2.38, -1.95]} kind="knight" w={0.36} title="IRON OATH" />
+    {/* витрина с приставкой справа */}
+    <Box p={[1.3, 0.4, -1.3]} s={[0.7, 0.8, 0.5]} c="#0d0b1a" />
+    <Neon p={[1.3, 0.81, -1.05]} s={[0.7, 0.015, 0.01]} c="#2fe0c8" />
+    <mesh position={[1.3, 1.05, -1.3]}><boxGeometry args={[0.68, 0.48, 0.48]} />
+      <meshStandardMaterial color="#cfeeff" transparent opacity={0.18} roughness={0.05} /></mesh>
+    <Console p={[1.22, 0.8, -1.3]} rotY={-0.3} />
+    <Sign p={[1.3, 1.36, -1.05]} w={0.66} h={0.12} text="NEXT-GEN CONSOLE" bg="#0d0b1a" fg="#ffd23f" glow={0.8} sz={50} />
+    <Arcade p={[2.55, 0, -0.1]} rotY={-Math.PI / 2} />
+    <GamerChair p={[-2.3, 0, 0.3]} rotY={0.6} />
     {/* прилавок */}
-    <Box p={[-0.45, 0.37, -0.9]} s={[2.0, 0.74, 0.6]} c="#d64545" />
-    <Box p={[-0.45, 0.76, -0.9]} s={[2.04, 0.04, 0.64]} c="#efe6d2" />
-    <Box p={[-1.1, 0.88, -0.95]} s={[0.36, 0.2, 0.3]} c="#2a2d33" />
+    <Box p={[-0.45, 0.37, -0.9]} s={[2.0, 0.74, 0.6]} c="#151030" />
+    <Neon p={[-0.45, 0.06, -0.595]} s={[2.0, 0.02, 0.01]} c="#ff5fa2" k={pulse} />
+    <Neon p={[-0.45, 0.72, -0.595]} s={[2.0, 0.02, 0.01]} c="#2fe0c8" />
+    <Sign p={[-0.45, 0.4, -0.597]} w={0.9} h={0.18} text="PRE-ORDER" bg="#151030" fg="#ff5fa2" glow={1.0} sz={70} />
+    <Box p={[-0.45, 0.76, -0.9]} s={[2.04, 0.04, 0.64]} c="#2a2d33" />
+    <Box p={[-1.1, 0.88, -0.95]} s={[0.36, 0.2, 0.3]} c="#111216" />
     <Box p={[-1.1, 1.04, -1.0]} s={[0.3, 0.14, 0.04]} c="#3d7bd6" e="#3d7bd6" ei={0.6} />
-    <Plant p={[2.6, 0, -1.4]} h={0.8} />
-    <Box p={[1.9, 0.4, -1.2]} s={[0.6, 0.8, 0.5]} c="#f2c230" />
-    {[0, 1, 2].map((i) => <Box key={i} p={[1.9 + (i - 1) * 0.17, 0.92, -1.2]} s={[0.15, 0.2, 0.04]} c="#1d1f23" />)}
+    <Console p={[-0.75, 0.78, -1.0]} rotY={0.4} />
+    {[0, 1, 2].map((i) => <Box key={"gb" + i} p={[0.45 + i * 0.04, 0.8 + i * 0.03, -1.05 + i * 0.02]} s={[0.24, 0.03, 0.3]} c={cols[i * 2]} rot={[0, 0.1 * i, 0]} />)}
+    <Plant p={[2.65, 0, -1.6]} h={0.8} />
     {boxOnCounter ? <GameBox p={[0.15, 0.93, -0.85]} badge={badge} /> : null}
   </>);
 };
