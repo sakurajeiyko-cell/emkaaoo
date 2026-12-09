@@ -65,7 +65,7 @@ export const label = (txt: string, bg: string, fg: string, w = 512, h = 176, sz 
 // Плоская табличка/вывеска/постер на стене (смотрит на камеру, +z). glow — подсветка.
 export const Sign: React.FC<{ p: V3; w: number; h: number; text: string; bg: string; fg: string; glow?: number; rotY?: number; sz?: number }> =
   ({ p, w, h, text, bg, fg, glow = 0.25, rotY = 0, sz }) => {
-    const tex = useMemo(() => label(text, bg, fg, 512, Math.round((512 * h) / w), sz ?? Math.min(110, Math.round(((512 * h) / w) * 0.6))), [text, bg, fg, w, h]);
+    const tex = useMemo(() => label(text, bg, fg, 1024, Math.round((1024 * h) / w), 2 * (sz ?? Math.min(110, Math.round(((512 * h) / w) * 0.6)))), [text, bg, fg, w, h, sz]);
     return <mesh position={p} rotation={[0, rotY, 0]}><planeGeometry args={[w, h]} />
       <meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={glow} /></mesh>;
   };
@@ -291,7 +291,7 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
 
 // Сцена-шот: камера по ключам (в секундах голоса), свет-пресет, постобработка (размытие фона, свечение, виньетка).
 export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: number) => V3); light?: LightPreset; bg?: string; windowX?: number; blur?: number; children: React.ReactNode }> =
-  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, blur = 3.5, children }) => {
+  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, blur = 0, children }) => {
     const frame = useCurrentFrame();
     const { width, height } = useVideoConfig();
     const t = MAP(t0 + frame / VFPS);
@@ -306,8 +306,8 @@ export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: num
             <CamRig pos={pos} look={new THREE.Vector3(...l)} fov={fov ?? 74} />
             <Lights preset={light} windowX={windowX} />
             {children}
-            <EffectComposer multisampling={0}>
-              <DepthOfField target={typeof focus === "function" ? focus(t) : focus} focalLength={0.012} bokehScale={blur} height={Math.round(height / 4)} />
+            <EffectComposer multisampling={4}>
+              {blur > 0 ? <DepthOfField target={typeof focus === "function" ? focus(t) : focus} focalLength={0.012} bokehScale={blur} height={height} /> : <></>}
               <Vignette eskil={false} offset={0.25} darkness={0.45} />
             </EffectComposer>
           </ShotCtx.Provider>
