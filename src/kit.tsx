@@ -12,7 +12,7 @@ import { Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import { CH, CW, PLANE_H, PLANE_W, drawDoodle, Look, Pose } from "./doodle";
 
 export const FPS = 30;          // единица анимационного времени (кадры по 1/30 с)
-export const VFPS = Number(process.env.REMOTION_VFPS || 15);   // частота рендера: 15 — быстрое превью, 30 — финал (GitHub)
+export const VFPS = Number(process.env.REMOTION_VFPS || 15);   // GitHub-финал: 60   // частота рендера: 15 — быстрое превью, 30 — финал (GitHub)
 export const LINE = "#20180f";
 type V3 = [number, number, number];
 
@@ -206,8 +206,8 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
     const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { canvas: cv, tex: t };
   }, []);
-  const f2 = Math.floor(sec * FPS / 2) * 2;                              // по двойкам
-  const t = f2 / FPS;
+  const f2 = Math.floor(sec * FPS / 2) * 2;                              // для моргания и дрожи (15 р/с)
+  const t = sec;                                                         // плавная анимация на каждом кадре (60 к/с)
   if (a.hidden?.some(([s, e]) => t >= s && t < e)) return null;
   let ex = a.expr[0][1], tc = -10;
   for (const [tt, e] of a.expr) if (t >= tt) { ex = e; tc = tt; }

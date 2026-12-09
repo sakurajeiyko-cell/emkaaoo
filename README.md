@@ -1,6 +1,6 @@
 # Short: 13 years for one game — GTA 6 (doodles in 3D, Remotion)
 
-Рендер на GitHub: вкладка **Actions → Render short → Run workflow** (по умолчанию 1080×1920, 30 к/с, 20 параллельных машин).
+Рендер на GitHub: вкладка **Actions → Render short → Run workflow** (по умолчанию 1080×1920, 60 к/с, 20 параллельных машин).
 Пуш в `main` с правками в `src/` или `public/` запускает рендер сам; готовое видео — в **Releases** (и в артефакте **final-video**).
 
 Локально: `npm ci`, затем `REMOTION_VFPS=15 npx remotion render src/index.ts Video out/preview.mp4 --scale=0.5`.
