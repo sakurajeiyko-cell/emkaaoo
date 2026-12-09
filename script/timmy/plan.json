@@ -1,0 +1,1178 @@
+{
+ "fps": 30,
+ "total": 1668,
+ "video": "video.mp4",
+ "voice": "voice.mp3",
+ "music": "music.wav",
+ "mix": {
+  "voice": 1,
+  "music": 0.11
+ },
+ "caption": {
+  "size": 92,
+  "stroke": 16,
+  "bottom": 600,
+  "highlight": null
+ },
+ "groups": [
+  {
+   "text": "Timmy waited for",
+   "start": 0,
+   "end": 31,
+   "words": [
+    {
+     "text": "Timmy",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "text": "waited",
+     "start": 11,
+     "end": 20
+    },
+    {
+     "text": "for",
+     "start": 20,
+     "end": 31
+    }
+   ]
+  },
+  {
+   "text": "GTA 6 so",
+   "start": 31,
+   "end": 61,
+   "words": [
+    {
+     "text": "GTA",
+     "start": 31,
+     "end": 42
+    },
+    {
+     "text": "6",
+     "start": 42,
+     "end": 53
+    },
+    {
+     "text": "so",
+     "start": 53,
+     "end": 61
+    }
+   ]
+  },
+  {
+   "text": "long,",
+   "start": 61,
+   "end": 74,
+   "words": [
+    {
+     "text": "long,",
+     "start": 61,
+     "end": 74
+    }
+   ]
+  },
+  {
+   "text": "he outgrew three",
+   "start": 74,
+   "end": 104,
+   "words": [
+    {
+     "text": "he",
+     "start": 74,
+     "end": 82
+    },
+    {
+     "text": "outgrew",
+     "start": 82,
+     "end": 97
+    },
+    {
+     "text": "three",
+     "start": 97,
+     "end": 104
+    }
+   ]
+  },
+  {
+   "text": "pairs of sneakers.",
+   "start": 104,
+   "end": 144,
+   "words": [
+    {
+     "text": "pairs",
+     "start": 104,
+     "end": 114
+    },
+    {
+     "text": "of",
+     "start": 114,
+     "end": 118
+    },
+    {
+     "text": "sneakers.",
+     "start": 118,
+     "end": 144
+    }
+   ]
+  },
+  {
+   "text": "Picture this:",
+   "start": 144,
+   "end": 178,
+   "words": [
+    {
+     "text": "Picture",
+     "start": 144,
+     "end": 163
+    },
+    {
+     "text": "this:",
+     "start": 163,
+     "end": 178
+    }
+   ]
+  },
+  {
+   "text": "December 2023,",
+   "start": 178,
+   "end": 233,
+   "words": [
+    {
+     "text": "December",
+     "start": 178,
+     "end": 205
+    },
+    {
+     "text": "2023,",
+     "start": 205,
+     "end": 233
+    }
+   ]
+  },
+  {
+   "text": "you're ten.",
+   "start": 233,
+   "end": 257,
+   "words": [
+    {
+     "text": "you're",
+     "start": 233,
+     "end": 242
+    },
+    {
+     "text": "ten.",
+     "start": 242,
+     "end": 257
+    }
+   ]
+  },
+  {
+   "text": "You watch the",
+   "start": 257,
+   "end": 282,
+   "words": [
+    {
+     "text": "You",
+     "start": 257,
+     "end": 266
+    },
+    {
+     "text": "watch",
+     "start": 266,
+     "end": 277
+    },
+    {
+     "text": "the",
+     "start": 277,
+     "end": 282
+    }
+   ]
+  },
+  {
+   "text": "trailer forty times",
+   "start": 282,
+   "end": 312,
+   "words": [
+    {
+     "text": "trailer",
+     "start": 282,
+     "end": 295
+    },
+    {
+     "text": "forty",
+     "start": 295,
+     "end": 305
+    },
+    {
+     "text": "times",
+     "start": 305,
+     "end": 312
+    }
+   ]
+  },
+  {
+   "text": "in a row",
+   "start": 312,
+   "end": 326,
+   "words": [
+    {
+     "text": "in",
+     "start": 312,
+     "end": 316
+    },
+    {
+     "text": "a",
+     "start": 316,
+     "end": 319
+    },
+    {
+     "text": "row",
+     "start": 319,
+     "end": 326
+    }
+   ]
+  },
+  {
+   "text": "and put a",
+   "start": 326,
+   "end": 340,
+   "words": [
+    {
+     "text": "and",
+     "start": 326,
+     "end": 331
+    },
+    {
+     "text": "put",
+     "start": 331,
+     "end": 336
+    },
+    {
+     "text": "a",
+     "start": 336,
+     "end": 340
+    }
+   ]
+  },
+  {
+   "text": "jar labeled GTA",
+   "start": 340,
+   "end": 384,
+   "words": [
+    {
+     "text": "jar",
+     "start": 340,
+     "end": 349
+    },
+    {
+     "text": "labeled",
+     "start": 349,
+     "end": 367
+    },
+    {
+     "text": "GTA",
+     "start": 367,
+     "end": 384
+    }
+   ]
+  },
+  {
+   "text": "on your shelf.",
+   "start": 384,
+   "end": 418,
+   "words": [
+    {
+     "text": "on",
+     "start": 384,
+     "end": 390
+    },
+    {
+     "text": "your",
+     "start": 390,
+     "end": 396
+    },
+    {
+     "text": "shelf.",
+     "start": 396,
+     "end": 418
+    }
+   ]
+  },
+  {
+   "text": "Mom laughs:",
+   "start": 418,
+   "end": 446,
+   "words": [
+    {
+     "text": "Mom",
+     "start": 418,
+     "end": 430
+    },
+    {
+     "text": "laughs:",
+     "start": 430,
+     "end": 446
+    }
+   ]
+  },
+  {
+   "text": "You can't even",
+   "start": 446,
+   "end": 469,
+   "words": [
+    {
+     "text": "You",
+     "start": 446,
+     "end": 454
+    },
+    {
+     "text": "can't",
+     "start": 454,
+     "end": 462
+    },
+    {
+     "text": "even",
+     "start": 462,
+     "end": 469
+    }
+   ]
+  },
+  {
+   "text": "play it,",
+   "start": 469,
+   "end": 482,
+   "words": [
+    {
+     "text": "play",
+     "start": 469,
+     "end": 478
+    },
+    {
+     "text": "it,",
+     "start": 478,
+     "end": 482
+    }
+   ]
+  },
+  {
+   "text": "it's rated 18+!",
+   "start": 482,
+   "end": 530,
+   "words": [
+    {
+     "text": "it's",
+     "start": 482,
+     "end": 490
+    },
+    {
+     "text": "rated",
+     "start": 490,
+     "end": 510
+    },
+    {
+     "text": "18+!",
+     "start": 510,
+     "end": 530
+    }
+   ]
+  },
+  {
+   "text": "You don't listen.",
+   "start": 530,
+   "end": 563,
+   "words": [
+    {
+     "text": "You",
+     "start": 530,
+     "end": 540
+    },
+    {
+     "text": "don't",
+     "start": 540,
+     "end": 550
+    },
+    {
+     "text": "listen.",
+     "start": 550,
+     "end": 563
+    }
+   ]
+  },
+  {
+   "text": "A coin hits",
+   "start": 563,
+   "end": 594,
+   "words": [
+    {
+     "text": "A",
+     "start": 563,
+     "end": 572
+    },
+    {
+     "text": "coin",
+     "start": 572,
+     "end": 584
+    },
+    {
+     "text": "hits",
+     "start": 584,
+     "end": 594
+    }
+   ]
+  },
+  {
+   "text": "the jar.",
+   "start": 594,
+   "end": 616,
+   "words": [
+    {
+     "text": "the",
+     "start": 594,
+     "end": 599
+    },
+    {
+     "text": "jar.",
+     "start": 599,
+     "end": 616
+    }
+   ]
+  },
+  {
+   "text": "Clink.",
+   "start": 616,
+   "end": 640,
+   "words": [
+    {
+     "text": "Clink.",
+     "start": 616,
+     "end": 640
+    }
+   ]
+  },
+  {
+   "text": "They promised fall",
+   "start": 640,
+   "end": 689,
+   "words": [
+    {
+     "text": "They",
+     "start": 640,
+     "end": 649
+    },
+    {
+     "text": "promised",
+     "start": 649,
+     "end": 666
+    },
+    {
+     "text": "fall",
+     "start": 666,
+     "end": 689
+    }
+   ]
+  },
+  {
+   "text": "2025.",
+   "start": 689,
+   "end": 713,
+   "words": [
+    {
+     "text": "2025.",
+     "start": 689,
+     "end": 713
+    }
+   ]
+  },
+  {
+   "text": "Delayed.",
+   "start": 713,
+   "end": 737,
+   "words": [
+    {
+     "text": "Delayed.",
+     "start": 713,
+     "end": 737
+    }
+   ]
+  },
+  {
+   "text": "Then May 2026.",
+   "start": 737,
+   "end": 796,
+   "words": [
+    {
+     "text": "Then",
+     "start": 737,
+     "end": 750
+    },
+    {
+     "text": "May",
+     "start": 750,
+     "end": 773
+    },
+    {
+     "text": "2026.",
+     "start": 773,
+     "end": 796
+    }
+   ]
+  },
+  {
+   "text": "Delayed again.",
+   "start": 796,
+   "end": 829,
+   "words": [
+    {
+     "text": "Delayed",
+     "start": 796,
+     "end": 812
+    },
+    {
+     "text": "again.",
+     "start": 812,
+     "end": 829
+    }
+   ]
+  },
+  {
+   "text": "You scream into",
+   "start": 829,
+   "end": 859,
+   "words": [
+    {
+     "text": "You",
+     "start": 829,
+     "end": 839
+    },
+    {
+     "text": "scream",
+     "start": 839,
+     "end": 853
+    },
+    {
+     "text": "into",
+     "start": 853,
+     "end": 859
+    }
+   ]
+  },
+  {
+   "text": "your pillow,",
+   "start": 859,
+   "end": 880,
+   "words": [
+    {
+     "text": "your",
+     "start": 859,
+     "end": 865
+    },
+    {
+     "text": "pillow,",
+     "start": 865,
+     "end": 880
+    }
+   ]
+  },
+  {
+   "text": "and the jar",
+   "start": 880,
+   "end": 899,
+   "words": [
+    {
+     "text": "and",
+     "start": 880,
+     "end": 884
+    },
+    {
+     "text": "the",
+     "start": 884,
+     "end": 889
+    },
+    {
+     "text": "jar",
+     "start": 889,
+     "end": 899
+    }
+   ]
+  },
+  {
+   "text": "keeps getting heavier.",
+   "start": 899,
+   "end": 937,
+   "words": [
+    {
+     "text": "keeps",
+     "start": 899,
+     "end": 908
+    },
+    {
+     "text": "getting",
+     "start": 908,
+     "end": 918
+    },
+    {
+     "text": "heavier.",
+     "start": 918,
+     "end": 937
+    }
+   ]
+  },
+  {
+   "text": "How do you",
+   "start": 937,
+   "end": 955,
+   "words": [
+    {
+     "text": "How",
+     "start": 937,
+     "end": 944
+    },
+    {
+     "text": "do",
+     "start": 944,
+     "end": 949
+    },
+    {
+     "text": "you",
+     "start": 949,
+     "end": 955
+    }
+   ]
+  },
+  {
+   "text": "wait for one",
+   "start": 955,
+   "end": 976,
+   "words": [
+    {
+     "text": "wait",
+     "start": 955,
+     "end": 964
+    },
+    {
+     "text": "for",
+     "start": 964,
+     "end": 970
+    },
+    {
+     "text": "one",
+     "start": 970,
+     "end": 976
+    }
+   ]
+  },
+  {
+   "text": "game for almost",
+   "start": 976,
+   "end": 1003,
+   "words": [
+    {
+     "text": "game",
+     "start": 976,
+     "end": 986
+    },
+    {
+     "text": "for",
+     "start": 986,
+     "end": 992
+    },
+    {
+     "text": "almost",
+     "start": 992,
+     "end": 1003
+    }
+   ]
+  },
+  {
+   "text": "three years?",
+   "start": 1003,
+   "end": 1031,
+   "words": [
+    {
+     "text": "three",
+     "start": 1003,
+     "end": 1014
+    },
+    {
+     "text": "years?",
+     "start": 1014,
+     "end": 1031
+    }
+   ]
+  },
+  {
+   "text": "The same way",
+   "start": 1031,
+   "end": 1055,
+   "words": [
+    {
+     "text": "The",
+     "start": 1031,
+     "end": 1039
+    },
+    {
+     "text": "same",
+     "start": 1039,
+     "end": 1049
+    },
+    {
+     "text": "way",
+     "start": 1049,
+     "end": 1055
+    }
+   ]
+  },
+  {
+   "text": "you wait for",
+   "start": 1055,
+   "end": 1073,
+   "words": [
+    {
+     "text": "you",
+     "start": 1055,
+     "end": 1060
+    },
+    {
+     "text": "wait",
+     "start": 1060,
+     "end": 1067
+    },
+    {
+     "text": "for",
+     "start": 1067,
+     "end": 1073
+    }
+   ]
+  },
+  {
+   "text": "Christmas:",
+   "start": 1073,
+   "end": 1093,
+   "words": [
+    {
+     "text": "Christmas:",
+     "start": 1073,
+     "end": 1093
+    }
+   ]
+  },
+  {
+   "text": "the longer it",
+   "start": 1093,
+   "end": 1120,
+   "words": [
+    {
+     "text": "the",
+     "start": 1093,
+     "end": 1100
+    },
+    {
+     "text": "longer",
+     "start": 1100,
+     "end": 1114
+    },
+    {
+     "text": "it",
+     "start": 1114,
+     "end": 1120
+    }
+   ]
+  },
+  {
+   "text": "takes,",
+   "start": 1120,
+   "end": 1135,
+   "words": [
+    {
+     "text": "takes,",
+     "start": 1120,
+     "end": 1135
+    }
+   ]
+  },
+  {
+   "text": "the more you",
+   "start": 1135,
+   "end": 1154,
+   "words": [
+    {
+     "text": "the",
+     "start": 1135,
+     "end": 1139
+    },
+    {
+     "text": "more",
+     "start": 1139,
+     "end": 1147
+    },
+    {
+     "text": "you",
+     "start": 1147,
+     "end": 1154
+    }
+   ]
+  },
+  {
+   "text": "want it.",
+   "start": 1154,
+   "end": 1171,
+   "words": [
+    {
+     "text": "want",
+     "start": 1154,
+     "end": 1161
+    },
+    {
+     "text": "it.",
+     "start": 1161,
+     "end": 1171
+    }
+   ]
+  },
+  {
+   "text": "And then,",
+   "start": 1171,
+   "end": 1198,
+   "words": [
+    {
+     "text": "And",
+     "start": 1171,
+     "end": 1180
+    },
+    {
+     "text": "then,",
+     "start": 1180,
+     "end": 1198
+    }
+   ]
+  },
+  {
+   "text": "November 19th,",
+   "start": 1198,
+   "end": 1249,
+   "words": [
+    {
+     "text": "November",
+     "start": 1198,
+     "end": 1224
+    },
+    {
+     "text": "19th,",
+     "start": 1224,
+     "end": 1249
+    }
+   ]
+  },
+  {
+   "text": "2026.",
+   "start": 1249,
+   "end": 1275,
+   "words": [
+    {
+     "text": "2026.",
+     "start": 1249,
+     "end": 1275
+    }
+   ]
+  },
+  {
+   "text": "You smash the",
+   "start": 1275,
+   "end": 1305,
+   "words": [
+    {
+     "text": "You",
+     "start": 1275,
+     "end": 1285
+    },
+    {
+     "text": "smash",
+     "start": 1285,
+     "end": 1300
+    },
+    {
+     "text": "the",
+     "start": 1300,
+     "end": 1305
+    }
+   ]
+  },
+  {
+   "text": "jar,",
+   "start": 1305,
+   "end": 1321,
+   "words": [
+    {
+     "text": "jar,",
+     "start": 1305,
+     "end": 1321
+    }
+   ]
+  },
+  {
+   "text": "sprint to the",
+   "start": 1321,
+   "end": 1344,
+   "words": [
+    {
+     "text": "sprint",
+     "start": 1321,
+     "end": 1335
+    },
+    {
+     "text": "to",
+     "start": 1335,
+     "end": 1339
+    },
+    {
+     "text": "the",
+     "start": 1339,
+     "end": 1344
+    }
+   ]
+  },
+  {
+   "text": "store,",
+   "start": 1344,
+   "end": 1354,
+   "words": [
+    {
+     "text": "store,",
+     "start": 1344,
+     "end": 1354
+    }
+   ]
+  },
+  {
+   "text": "and grab the",
+   "start": 1354,
+   "end": 1375,
+   "words": [
+    {
+     "text": "and",
+     "start": 1354,
+     "end": 1360
+    },
+    {
+     "text": "grab",
+     "start": 1360,
+     "end": 1370
+    },
+    {
+     "text": "the",
+     "start": 1370,
+     "end": 1375
+    }
+   ]
+  },
+  {
+   "text": "box.",
+   "start": 1375,
+   "end": 1390,
+   "words": [
+    {
+     "text": "box.",
+     "start": 1375,
+     "end": 1390
+    }
+   ]
+  },
+  {
+   "text": "The cashier looks",
+   "start": 1390,
+   "end": 1425,
+   "words": [
+    {
+     "text": "The",
+     "start": 1390,
+     "end": 1399
+    },
+    {
+     "text": "cashier",
+     "start": 1399,
+     "end": 1418
+    },
+    {
+     "text": "looks",
+     "start": 1418,
+     "end": 1425
+    }
+   ]
+  },
+  {
+   "text": "at the box,",
+   "start": 1425,
+   "end": 1445,
+   "words": [
+    {
+     "text": "at",
+     "start": 1425,
+     "end": 1429
+    },
+    {
+     "text": "the",
+     "start": 1429,
+     "end": 1433
+    },
+    {
+     "text": "box,",
+     "start": 1433,
+     "end": 1445
+    }
+   ]
+  },
+  {
+   "text": "then at you.",
+   "start": 1445,
+   "end": 1472,
+   "words": [
+    {
+     "text": "then",
+     "start": 1445,
+     "end": 1453
+    },
+    {
+     "text": "at",
+     "start": 1453,
+     "end": 1458
+    },
+    {
+     "text": "you.",
+     "start": 1458,
+     "end": 1472
+    }
+   ]
+  },
+  {
+   "text": "How old are",
+   "start": 1472,
+   "end": 1496,
+   "words": [
+    {
+     "text": "How",
+     "start": 1472,
+     "end": 1483
+    },
+    {
+     "text": "old",
+     "start": 1483,
+     "end": 1491
+    },
+    {
+     "text": "are",
+     "start": 1491,
+     "end": 1496
+    }
+   ]
+  },
+  {
+   "text": "you?",
+   "start": 1496,
+   "end": 1509,
+   "words": [
+    {
+     "text": "you?",
+     "start": 1496,
+     "end": 1509
+    }
+   ]
+  },
+  {
+   "text": "Thirteen!",
+   "start": 1509,
+   "end": 1544,
+   "words": [
+    {
+     "text": "Thirteen!",
+     "start": 1509,
+     "end": 1544
+    }
+   ]
+  },
+  {
+   "text": "That's fine.",
+   "start": 1544,
+   "end": 1574,
+   "words": [
+    {
+     "text": "That's",
+     "start": 1544,
+     "end": 1559
+    },
+    {
+     "text": "fine.",
+     "start": 1559,
+     "end": 1574
+    }
+   ]
+  },
+  {
+   "text": "Just five more",
+   "start": 1574,
+   "end": 1600,
+   "words": [
+    {
+     "text": "Just",
+     "start": 1574,
+     "end": 1583
+    },
+    {
+     "text": "five",
+     "start": 1583,
+     "end": 1592
+    },
+    {
+     "text": "more",
+     "start": 1592,
+     "end": 1600
+    }
+   ]
+  },
+  {
+   "text": "years.",
+   "start": 1600,
+   "end": 1614,
+   "words": [
+    {
+     "text": "years.",
+     "start": 1600,
+     "end": 1614
+    }
+   ]
+  },
+  {
+   "text": "You're good at",
+   "start": 1614,
+   "end": 1635,
+   "words": [
+    {
+     "text": "You're",
+     "start": 1614,
+     "end": 1624
+    },
+    {
+     "text": "good",
+     "start": 1624,
+     "end": 1631
+    },
+    {
+     "text": "at",
+     "start": 1631,
+     "end": 1635
+    }
+   ]
+  },
+  {
+   "text": "waiting.",
+   "start": 1635,
+   "end": 1653,
+   "words": [
+    {
+     "text": "waiting.",
+     "start": 1635,
+     "end": 1653
+    }
+   ]
+  }
+ ]
+}
