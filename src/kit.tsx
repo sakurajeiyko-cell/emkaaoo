@@ -220,11 +220,21 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
     expr: ex, blink: (f2 + a.seed * 37) % 79 < 3, bonk, breathe: Math.sin(f2 / 14) * 0.012, lookX: dart,
     talk: talking ? 0.25 + 0.75 * Math.abs(Math.sin(t * FPS * Math.PI / 3.5)) : 0,
     handF: a.handF ? track(t, a.handF) : REST_F, handB: a.handB ? track(t, a.handB) : REST_B,
-    lean: a.lean ? track(t, a.lean)[0] : 0, tilt: Math.sin(t * 1.1 + a.seed) * 0.03,
+    lean: (a.lean ? track(t, a.lean)[0] : 0) + Math.sin(t * 1.4 + a.seed * 1.7) * 0.035, tilt: Math.sin(t * 1.1 + a.seed) * 0.05,
   };
   drawDoodle(canvas.getContext("2d")!, a.look, pose, rnd);
   tex.needsUpdate = true;
-  const pos = a.walk ? (() => { const [x, z] = track(t, a.walk!); return [x, a.pos[1], z] as V3; })() : a.pos;
+  // ходьба: ровная скорость (без «перелёта»), с подпрыгиванием шагов
+  const walkAt = (tt: number): [number, number] => {
+    const w = a.walk!; if (tt <= w[0][0]) return [w[0][1], w[0][2]];
+    for (let i = 1; i < w.length; i++) if (tt <= w[i][0]) { const p = w[i - 1], q = w[i], k0 = (tt - p[0]) / Math.max(1e-6, q[0] - p[0]);
+      const k = k0 * k0 * (3 - 2 * k0); return [p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]; }
+    const l = w[w.length - 1]; return [l[1], l[2]];
+  };
+  let bob = 0, pos: V3 = a.pos;
+  if (a.walk) { const [x, z] = walkAt(t), [x2, z2] = walkAt(t - 0.07); pos = [x, a.pos[1], z];
+    if (Math.hypot(x - x2, z - z2) > 0.004) bob = Math.abs(Math.sin(t * 11)) * 0.05; }
+  pos = [pos[0], pos[1] + bob + Math.max(0, Math.sin(t * 2.2 + a.seed)) * 0.008, pos[2]];
   const yaw = Math.atan2(cam.x - pos[0], cam.z - pos[2]);
   return (
     <mesh position={[pos[0], pos[1] + PLANE_H / 2, pos[2]]} rotation={[0, yaw, 0]} receiveShadow>
@@ -237,13 +247,19 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
 // ------------------------------------------------------------------ камера и сцена
 export type CamKey = [number, V3, V3, number?];   // [секунда, позиция, куда смотрит, fov]
 const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+// Плавная камера: сплайн Катмулла–Рома через ключи (без остановок на каждом ключе).
+const cr = (p0: number, p1: number, p2: number, p3: number, k: number) =>
+  0.5 * (2 * p1 + (-p0 + p2) * k + (2 * p0 - 5 * p1 + 4 * p2 - p3) * k * k + (-p0 + 3 * p1 - 3 * p2 + p3) * k * k * k);
+const cr3 = (a: V3, b: V3, c: V3, d: V3, k: number): V3 => [0, 1, 2].map((i) => cr(a[i], b[i], c[i], d[i], k)) as V3;
 const camAt = (t: number, keys: CamKey[]) => {
-  if (t <= keys[0][0]) return keys[0];
-  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
-    const a = keys[i - 1], b = keys[i], k = Easing.inOut(Easing.ease)((t - a[0]) / (b[0] - a[0]));
-    return [t, lerp3(a[1], b[1], k), lerp3(a[2], b[2], k), (a[3] ?? 74) + ((b[3] ?? 74) - (a[3] ?? 74)) * k] as CamKey;
-  }
-  return keys[keys.length - 1];
+  if (keys.length === 1 || t <= keys[0][0]) return keys[0];
+  const last = keys[keys.length - 1];
+  if (t >= last[0]) return last;
+  const tm = t;   // постоянная скорость: камера не «замирает» на ключах
+  let i = 1; while (i < keys.length - 1 && tm > keys[i][0]) i++;
+  const a = keys[i - 1], b = keys[i], p0 = keys[Math.max(0, i - 2)], p3 = keys[Math.min(keys.length - 1, i + 1)];
+  const k = (tm - a[0]) / Math.max(1e-6, b[0] - a[0]);
+  return [t, cr3(p0[1], a[1], b[1], p3[1], k), cr3(p0[2], a[2], b[2], p3[2], k), cr(p0[3] ?? 74, a[3] ?? 74, b[3] ?? 74, p3[3] ?? 74, k)] as CamKey;
 };
 const CamRig: React.FC<{ pos: THREE.Vector3; look: THREE.Vector3; fov: number }> = ({ pos, look, fov }) => {
   const { camera } = useThree();
@@ -260,7 +276,7 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
     <directionalLight position={[windowX - 3, 4.5, 1.5]} intensity={2.6} color="#ffd9a8" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}
       shadow-radius={8} shadow-bias={-0.0005} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} />
     <directionalLight position={[3, 2.5, 5]} intensity={0.7} color="#cfe0ff" />
-    <pointLight position={[0.4, 2.3, -0.3]} intensity={4} decay={1.5} color="#fff0d8" />
+    <pointLight position={[0.4, 2.3, -0.3]} intensity={2} decay={1.5} color="#fff0d8" />
   </>) : preset === "night" ? (<>
     <hemisphereLight args={["#5a6fb0", "#0c1430", 0.5]} />
     <directionalLight position={[windowX - 3, 4, 1]} intensity={1.4} color="#7d95ff" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-radius={8}
@@ -274,8 +290,8 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
 );
 
 // Сцена-шот: камера по ключам (в секундах голоса), свет-пресет, постобработка (размытие фона, свечение, виньетка).
-export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: number) => V3); light?: LightPreset; bg?: string; windowX?: number; children: React.ReactNode }> =
-  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, children }) => {
+export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: number) => V3); light?: LightPreset; bg?: string; windowX?: number; blur?: number; children: React.ReactNode }> =
+  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, blur = 3.5, children }) => {
     const frame = useCurrentFrame();
     const { width, height } = useVideoConfig();
     const t = MAP(t0 + frame / VFPS);
@@ -291,7 +307,7 @@ export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: num
             <Lights preset={light} windowX={windowX} />
             {children}
             <EffectComposer multisampling={0}>
-              <DepthOfField target={typeof focus === "function" ? focus(t) : focus} focalLength={0.012} bokehScale={5} height={Math.round(height / 4)} />
+              <DepthOfField target={typeof focus === "function" ? focus(t) : focus} focalLength={0.012} bokehScale={blur} height={Math.round(height / 4)} />
               <Vignette eskil={false} offset={0.25} darkness={0.45} />
             </EffectComposer>
           </ShotCtx.Provider>
