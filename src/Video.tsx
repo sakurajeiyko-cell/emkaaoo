@@ -132,6 +132,142 @@ const BigPhone: React.FC<{ p: V3; closes: [string, string, number][] }> = ({ p, 
   </group>);
 };
 
+const Laptop: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => {
+  const tex = React.useMemo(() => canvasTex(256, 160, (g) => {
+    g.fillStyle = "#14123a"; g.fillRect(0, 0, 256, 160);
+    const cs = ["#ff5fa2", "#2fe0c8", "#f2c230", "#8e6bd6", "#e46b2b", "#7cc243"];
+    for (let i = 0; i < 6; i++) { g.fillStyle = cs[i]; g.fillRect(16 + (i % 3) * 78, 30 + Math.floor(i / 3) * 62, 68, 52); }
+    g.fillStyle = "#ffffff"; g.fillRect(16, 10, 90, 10);
+  }), []);
+  return (<group position={p} rotation={[0, rotY, 0]}>
+    <Box p={[0, 0.01, 0]} s={[0.38, 0.02, 0.26]} c="#9aa3ad" metal={0.5} r={0.3} />
+    <Box p={[0, 0.022, 0.03]} s={[0.32, 0.004, 0.11]} c="#2a2d33" line={false} />
+    <group position={[0, 0.02, -0.13]} rotation={[-0.3, 0, 0]}>
+      <Box p={[0, 0.13, 0]} s={[0.38, 0.26, 0.015]} c="#9aa3ad" metal={0.5} r={0.3} />
+      <mesh position={[0, 0.13, 0.009]}><planeGeometry args={[0.34, 0.22]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
+    </group>
+  </group>);
+};
+const DeskLamp: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.01, 0]} r={0.07} h={0.02} c="#1d1f23" />
+    <Box p={[0, 0.2, 0]} s={[0.02, 0.38, 0.02]} c="#1d1f23" line={false} />
+    <mesh position={[0.06, 0.38, 0.04]} rotation={[0.5, 0, -0.6]}><coneGeometry args={[0.07, 0.12, 16, 1, true]} /><meshStandardMaterial color="#f2c230" side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0.08, 0.35, 0.06]}><sphereGeometry args={[0.025, 10, 10]} /><meshBasicMaterial color={[2.2, 2.0, 1.4]} toneMapped={false} /></mesh>
+  </group>);
+const Headphones: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.01, 0]} r={0.05} h={0.02} c="#1d1f23" />
+    <Box p={[0, 0.12, 0]} s={[0.015, 0.22, 0.015]} c="#1d1f23" line={false} />
+    <mesh position={[0, 0.24, 0]}><torusGeometry args={[0.08, 0.012, 8, 24, Math.PI]} /><meshStandardMaterial color="#d64545" /></mesh>
+    {[-1, 1].map((s) => <Cyl key={s} p={[s * 0.08, 0.22, 0]} r={0.04} h={0.035} c="#d64545" rot={[0, 0, Math.PI / 2]} />)}
+  </group>);
+const Speaker: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}><Box p={[0, 0.1, 0]} s={[0.12, 0.2, 0.12]} c="#1d1f23" />
+    <Cyl p={[0, 0.07, 0.061]} r={0.035} h={0.005} c="#5a5f73" rot={[Math.PI / 2, 0, 0]} />
+    <Cyl p={[0, 0.15, 0.061]} r={0.02} h={0.005} c="#5a5f73" rot={[Math.PI / 2, 0, 0]} /></group>);
+
+// ---------- мелочи для квартиры
+const Book: React.FC<{ p: V3; c: string; s?: V3; rot?: V3 }> = ({ p, c, s = [0.2, 0.04, 0.27], rot = [0, 0, 0] }) => <Box p={p} s={s} c={c} rot={rot} />;
+const BookStack: React.FC<{ p: V3; n?: number; rot?: number }> = ({ p, n = 4, rot = 0 }) => {
+  const cs = ["#d64545", "#2f6fd6", "#f2c230", "#3f8a4b", "#8e6bd6", "#e46b2b"];
+  return <group position={p} rotation={[0, rot, 0]}>{Array.from({ length: n }, (_, i) =>
+    <Book key={i} p={[((i * 37) % 5 - 2) * 0.008, 0.02 + i * 0.042, 0]} c={cs[(i * 2 + n) % 6]} s={[0.2 - (i % 3) * 0.02, 0.04, 0.27 - (i % 2) * 0.03]} rot={[0, (i % 3 - 1) * 0.15, 0]} />)}</group>;
+};
+const Can: React.FC<{ p: V3; c?: string; down?: boolean }> = ({ p, c = "#2fe0c8", down = false }) => (
+  <group position={p} rotation={down ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]}>
+    <Cyl p={[0, 0.06, 0]} r={0.032} h={0.12} c={c} rough={0.3} />
+    <Cyl p={[0, 0.06, 0]} r={0.033} h={0.03} c="#1d1f23" />
+    <Cyl p={[0, 0.122, 0]} r={0.028} h={0.005} c="#c9ccd1" />
+  </group>);
+const PizzaBox: React.FC<{ p: V3; rot?: number; open?: boolean }> = ({ p, rot = 0, open = false }) => (
+  <group position={p} rotation={[0, rot, 0]}>
+    <Box p={[0, 0.025, 0]} s={[0.42, 0.05, 0.42]} c="#d9b98a" />
+    {open ? <>
+      <mesh position={[0, 0.052, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.17, 24, 0, Math.PI * 1.5]} /><meshStandardMaterial color="#f2a83a" /></mesh>
+      {[[0.06, 0.05], [-0.07, 0.03], [0.02, -0.08]].map(([x, z], i) => <Cyl key={i} p={[x, 0.056, z]} r={0.025} h={0.006} c="#c0392b" />)}
+      <Box p={[0, 0.24, -0.21]} s={[0.42, 0.42, 0.02]} c="#d9b98a" rot={[-0.25, 0, 0]} />
+    </> : <Sign p={[0, 0.052, 0]} w={0.3} h={0.12} text="PIZZA" bg="#d64545" fg="#ffffff" glow={0.2} sz={90} rotY={0} />}
+  </group>);
+const FloorLamp: React.FC<{ p: V3; on?: boolean }> = ({ p, on = true }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.015, 0]} r={0.15} h={0.03} c="#1d1f23" />
+    <Cyl p={[0, 0.8, 0]} r={0.015} h={1.6} c="#1d1f23" />
+    <mesh position={[0, 1.65, 0]} castShadow><cylinderGeometry args={[0.13, 0.22, 0.26, 20, 1, true]} /><meshStandardMaterial color="#f6e3b0" side={THREE.DoubleSide} emissive="#ffd27a" emissiveIntensity={on ? 0.8 : 0} /></mesh>
+    {on ? <pointLight position={[0, 1.5, 0.1]} intensity={1.6} decay={1.6} color="#ffcf88" /> : null}
+  </group>);
+const StringLights: React.FC<{ y: number; z: number; x0: number; x1: number }> = ({ y, z, x0, x1 }) => {
+  const s = useSec(); const n = 16; const cs = ["#ffd23f", "#ff5fa2", "#2fe0c8", "#7cc243"];
+  return <>{Array.from({ length: n }, (_, i) => { const t = i / (n - 1); const x = x0 + (x1 - x0) * t; const yy = y - Math.sin(t * Math.PI * 3) ** 2 * 0.08;
+    const k = 1.4 + 0.8 * Math.sin(s * 3 + i);
+    return <mesh key={i} position={[x, yy, z]}><sphereGeometry args={[0.022, 8, 6]} /><meshBasicMaterial color={new THREE.Color(cs[i % 4]).multiplyScalar(k)} toneMapped={false} /></mesh>; })}</>;
+};
+const Sticky: React.FC<{ p: V3; c: string; text: string; rot?: number }> = ({ p, c, text, rot = 0 }) => (
+  <group position={p} rotation={[0, 0, rot]}><Sign p={[0, 0, 0]} w={0.16} h={0.16} text={text} bg={c} fg="#1d1f23" glow={0.15} sz={150} /></group>);
+const Basket: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.18, 0]} r={0.2} h={0.36} c="#c9a36b" />
+    <Box p={[0.02, 0.38, 0.02]} s={[0.26, 0.08, 0.22]} c="#2f6fd6" rot={[0.2, 0.4, 0.1]} />
+    <Box p={[-0.06, 0.4, -0.05]} s={[0.2, 0.06, 0.18]} c="#ff5fa2" rot={[-0.2, -0.3, 0.2]} />
+    <Box p={[0.12, 0.33, 0.12]} s={[0.05, 0.26, 0.1]} c="#f6f3ea" rot={[0, 0, -0.5]} />
+  </group>);
+const Backpack: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => (
+  <group position={p} rotation={[0, rot, 0]}>
+    <Box p={[0, 0.2, 0]} s={[0.3, 0.4, 0.16]} c="#8e6bd6" r={0.7} />
+    <Box p={[0, 0.13, 0.09]} s={[0.22, 0.16, 0.04]} c="#6a4fb0" />
+    <Box p={[0, 0.41, -0.02]} s={[0.12, 0.03, 0.06]} c="#1d1f23" line={false} />
+  </group>);
+const AlarmClock: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.07, 0]} r={0.06} h={0.04} c="#d64545" rot={[Math.PI / 2, 0, 0]} />
+    <Cyl p={[0, 0.07, 0.021]} r={0.048} h={0.004} c="#f6f3ea" rot={[Math.PI / 2, 0, 0]} />
+    {[-1, 1].map((k) => <Ball key={k} p={[k * 0.04, 0.13, 0]} r={0.02} c="#c9ccd1" />)}
+  </group>);
+const Pillow: React.FC<{ p: V3; c: string; rot?: V3 }> = ({ p, c, rot = [0, 0, 0] }) => <Box p={p} s={[0.3, 0.28, 0.1]} c={c} rot={rot} />;
+const WallShelf: React.FC<{ p: V3; w?: number; children?: React.ReactNode }> = ({ p, w = 0.9, children }) => (
+  <group position={p}><Box p={[0, 0, 0]} s={[w, 0.03, 0.22]} c="#b8784a" />
+    {[-1, 1].map((k) => <Box key={k} p={[k * (w / 2 - 0.08), -0.05, -0.06]} s={[0.03, 0.08, 0.08]} c="#1d1f23" line={false} />)}{children}</group>);
+const Frame: React.FC<{ p: V3; w: number; h: number; bg: string; fg: string; text: string; sz?: number }> = ({ p, w, h, bg, fg, text, sz }) => (
+  <group position={p}><Box p={[0, 0, -0.015]} s={[w + 0.05, h + 0.05, 0.02]} c="#1d1f23" /><Sign p={[0, 0, 0]} w={w} h={h} text={text} bg={bg} fg={fg} glow={0.25} sz={sz} /></group>);
+
+// ---------- мелочи для кухни
+const Microwave: React.FC<{ p: V3 }> = ({ p }) => {
+  const s = useSec();
+  return (<group position={p}>
+    <Box p={[0, 0.16, 0]} s={[0.52, 0.32, 0.36]} c="#e8ecf0" r={0.35} />
+    <Box p={[-0.06, 0.16, 0.181]} s={[0.34, 0.24, 0.01]} c="#1d1f23" line={false} />
+    <mesh position={[-0.06, 0.16, 0.187]}><planeGeometry args={[0.3, 0.2]} /><meshBasicMaterial color="#2a3a4a" /></mesh>
+    <Sign p={[0.18, 0.25, 0.186]} w={0.1} h={0.045} text={`${Math.floor(s) % 2 ? "12:00" : "12 00"}`} bg="#0d0b1a" fg="#7cc243" glow={1.0} sz={80} />
+    {[0.18, 0.13, 0.08].map((y) => <Box key={y} p={[0.18, y, 0.185]} s={[0.08, 0.025, 0.01]} c="#9aa3ad" line={false} />)}
+  </group>);
+};
+const Fruit: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <mesh position={[0, 0.04, 0]} scale={[1, 0.45, 1]}><sphereGeometry args={[0.15, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><meshStandardMaterial color="#f6f3ea" side={THREE.DoubleSide} /></mesh>
+    <Ball p={[-0.05, 0.07, 0.02]} r={0.05} c="#d64545" /><Ball p={[0.05, 0.07, -0.02]} r={0.05} c="#e46b2b" />
+    <Ball p={[0.0, 0.08, 0.06]} r={0.045} c="#7cc243" /><Ball p={[0.01, 0.13, -0.01]} r={0.045} c="#d64545" />
+    <mesh position={[0.02, 0.12, 0.04]} rotation={[0, 0, 1.2]}><torusGeometry args={[0.08, 0.02, 8, 16, 1.6]} /><meshStandardMaterial color="#ffd23f" /></mesh>
+  </group>);
+const Carton: React.FC<{ p: V3; c: string; text: string; s?: V3 }> = ({ p, c, text, s = [0.1, 0.22, 0.1] }) => (
+  <group position={p}><Box p={[0, s[1] / 2, 0]} s={s} c="#f6f3ea" />
+    <Sign p={[0, s[1] * 0.5, s[2] / 2 + 0.002]} w={s[0] * 0.95} h={s[1] * 0.4} text={text} bg={c} fg="#ffffff" glow={0.25} sz={80} /></group>);
+const Bottle: React.FC<{ p: V3; c: string; h?: number }> = ({ p, c, h = 0.26 }) => (
+  <group position={p}><Cyl p={[0, h * 0.35, 0]} r={0.04} h={h * 0.7} c={c} rough={0.2} /><Cyl p={[0, h * 0.8, 0]} r={0.018} h={h * 0.3} c={c} rough={0.2} />
+    <Cyl p={[0, h * 0.96, 0]} r={0.02} h={0.03} c="#1d1f23" /></group>);
+const Pan: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => (
+  <group position={p} rotation={[0, rot, 0]}><Cyl p={[0, 0.03, 0]} r={0.12} h={0.05} c="#2a2d33" /><Box p={[0.2, 0.045, 0]} s={[0.18, 0.02, 0.03]} c="#1d1f23" line={false} /></group>);
+const Pot: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}><Cyl p={[0, 0.08, 0]} r={0.1} h={0.16} c="#c9ccd1" rough={0.3} /><Cyl p={[0, 0.165, 0]} r={0.105} h={0.012} c="#9aa3ad" />
+    <Ball p={[0, 0.18, 0]} r={0.02} c="#1d1f23" /></group>);
+const CoffeeMaker: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}><Box p={[0, 0.18, -0.03]} s={[0.2, 0.36, 0.2]} c="#1d1f23" /><Box p={[0, 0.02, 0.05]} s={[0.2, 0.04, 0.14]} c="#1d1f23" />
+    <Cyl p={[0, 0.1, 0.06]} r={0.06} h={0.12} c="#a8d8ff" rough={0.1} /><Cyl p={[0, 0.07, 0.06]} r={0.058} h={0.06} c="#4a2f1e" /></group>);
+const Mug: React.FC<{ p: V3; c: string }> = ({ p, c }) => (
+  <group position={p}><Cyl p={[0, 0.045, 0]} r={0.035} h={0.09} c={c} /><mesh position={[0.04, 0.045, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.022, 0.007, 6, 12]} /><meshStandardMaterial color={c} /></mesh></group>);
+const Bread: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}><Box p={[0, 0.04, 0]} s={[0.4, 0.02, 0.22]} c="#b8784a" /><mesh position={[0, 0.1, 0]} scale={[1.6, 0.8, 0.9]}><sphereGeometry args={[0.08, 16, 10]} /><meshStandardMaterial color="#d99a4e" /></mesh></group>);
+const Magnet: React.FC<{ p: V3; c: string }> = ({ p, c }) => <Box p={p} s={[0.06, 0.06, 0.015]} c={c} line={false} />;
+
 // ---------- квартира: стол с монитором (слева), диван (центр), вешалка (угол справа)
 const Apartment: React.FC<{ night?: boolean; wall?: React.ReactNode; screen?: string }> = ({ night = true, wall, screen = "#3d7bd6" }) => (<>
   <Room wall={night ? "#4a5c8f" : "#94baf0"} floor="#8a5f3e" wain={night ? "#33446e" : "#5f8fd6"} ceil="#cfc6b4" sky={night ? "#0b1230" : "#cfeaff"} />
@@ -159,6 +295,35 @@ const Apartment: React.FC<{ night?: boolean; wall?: React.ReactNode; screen?: st
   <Plant p={[-2.7, 0, -0.3]} h={0.7} />
   <Sign p={[0.35, 2.2, -1.97]} w={0.9} h={0.5} text="CHILL" bg="#f2c230" fg="#1d1f23" glow={0.2} sz={110} />
   <Sign p={[-1.8, 2.1, -1.97]} w={0.5} h={0.66} text="GG" bg="#20354f" fg="#2fe0c8" glow={0.3} sz={160} />
+  {/* стол: ноутбук, книги, лампа, наушники, энергетики, стикеры */}
+  <Laptop p={[-1.35, 0.775, -1.5]} rotY={0.35} />
+  <DeskLamp p={[-2.25, 0.775, -1.78]} />
+  <Headphones p={[-1.15, 0.775, -1.8]} />
+  <BookStack p={[-2.2, 0.775, -1.45]} n={4} rot={0.3} />
+  <Can p={[-1.05, 0.775, -1.45]} c="#2fe0c8" /><Can p={[-1.0, 0.775, -1.58]} c="#7cc243" /><Can p={[-0.95, 0.8, -1.35]} c="#ff5fa2" down />
+  <AlarmClock p={[-1.55, 0.775, -1.8]} />
+  {[["#ffd23f", "!", -2.15, 1.25, 0.1], ["#ff8fe0", "?", -1.95, 1.3, -0.12], ["#7cc243", "Z", -1.75, 1.22, 0.05], ["#2fe0c8", "★", -1.55, 1.28, -0.08]].map(([c, t, x, y, r], i) =>
+    <Sticky key={i} p={[x as number, y as number, -1.965]} c={c as string} text={t as string} rot={r as number} />)}
+  <WallShelf p={[-1.75, 1.55, -1.88]} w={1.1}>
+    <BookStack p={[-0.35, 0.015, 0]} n={3} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <Box key={i} p={[-0.05 + i * 0.05, 0.13, 0]} s={[0.04, 0.22 + (i % 3) * 0.03, 0.17]} c={["#d64545", "#2f6fd6", "#f2c230", "#3f8a4b", "#8e6bd6", "#e46b2b"][i]} />)}
+    <Plant p={[0.38, 0.015, 0]} h={0.25} />
+  </WallShelf>
+  <Backpack p={[-0.95, 0, -1.2]} rot={-0.4} />
+  {/* диван: подушки, плед, торшер */}
+  <Pillow p={[-0.25, 0.62, -1.42]} c="#d64545" rot={[0.1, 0.2, 0.15]} />
+  <Box p={[0.85, 0.5, -1.35]} s={[0.55, 0.05, 0.6]} c="#8e6bd6" rot={[0, 0.25, 0.05]} />
+  <FloorLamp p={[-0.85, 0, -1.75]} on={night} />
+  <Frame p={[1.25, 1.95, -1.97]} w={0.4} h={0.5} bg="#ff5fa2" fg="#ffffff" text="♥" sz={200} />
+  <Frame p={[1.25, 1.35, -1.97]} w={0.4} h={0.3} bg="#3f8a4b" fg="#ffd23f" text="2026" sz={110} />
+  <StringLights y={2.75} z={-1.93} x0={-2.8} x1={2.8} />
+  {/* пол: пицца, книги, корзина с бельём, геймпад */}
+  <PizzaBox p={[0.95, 0.24, -0.72]} rot={0.3} open />
+  <BookStack p={[1.35, 0.0, -0.45]} n={5} rot={-0.4} />
+  <Basket p={[2.6, 0, -1.65]} />
+  <Box p={[-0.2, 0.02, -0.25]} s={[0.16, 0.035, 0.08]} c="#1d1f23" rot={[0, 0.6, 0]} />
+  <Can p={[0.65, 0.0, -0.25]} c="#2fe0c8" down />
+  <Plant p={[1.15, 0, -1.75]} h={0.9} />
   {wall}
 </>);
 const Kitchen: React.FC<{ open: number; wall?: React.ReactNode }> = ({ open, wall }) => {
@@ -182,18 +347,49 @@ const Kitchen: React.FC<{ open: number; wall?: React.ReactNode }> = ({ open, wal
     <group position={[1.5, 0, -1.27]} rotation={[0, a, 0]}>
       <Box p={[-0.4, 0.95, 0]} s={[0.8, 1.9, 0.06]} c="#dfe5ea" r={0.35} />
       <Box p={[-0.72, 1.05, 0.05]} s={[0.04, 0.5, 0.04]} c="#9aa3ad" metal={0.6} />
+      {[[-0.6, 1.65, "#d64545"], [-0.48, 1.55, "#ffd23f"], [-0.55, 1.25, "#2f6fd6"], [-0.2, 1.7, "#7cc243"]].map(([x, y, c], i) => <Magnet key={i} p={[x as number, y as number, 0.04]} c={c as string} />)}
       <Sign p={[-0.35, 1.45, 0.035]} w={0.2} h={0.14} text="MILK!" bg="#ffd23f" fg="#1d1f23" glow={0.2} sz={70} />
     </group>
     {/* столешница слева: плита, раковина, чайник, тостер */}
     <Box p={[-1.3, 0.45, -1.65]} s={[2.4, 0.9, 0.65]} c="#3f8a4b" />
     <Box p={[-1.3, 0.92, -1.65]} s={[2.45, 0.05, 0.7]} c="#f6f3ea" />
-    {[-0.3, 0.1].map((x) => [-1.75, -1.5].map((z) => <Cyl key={x + "" + z} p={[-2.0 + x, 0.95, z]} r={0.08} h={0.01} c="#1d1f23" />))}
-    <Box p={[-0.9, 0.93, -1.65]} s={[0.5, 0.02, 0.4]} c="#9aa3ad" metal={0.6} line={false} />
-    <Cyl p={[-0.9, 1.08, -1.85]} r={0.015} h={0.3} c="#9aa3ad" />
-    <Cyl p={[-0.45, 1.05, -1.7]} r={0.09} h={0.2} c="#d64545" />
-    <Box p={[-1.35, 1.02, -1.75]} s={[0.26, 0.16, 0.15]} c="#c9ccd1" metal={0.5} />
+    {[-0.3, 0.1].map((x) => [-1.75, -1.5].map((z) => <Cyl key={x + "" + z} p={[-1.4 + x, 0.95, z]} r={0.08} h={0.01} c="#1d1f23" />))}
+    <Box p={[-0.85, 0.93, -1.65]} s={[0.45, 0.02, 0.4]} c="#9aa3ad" metal={0.6} line={false} />
+    <Cyl p={[-0.85, 1.08, -1.85]} r={0.015} h={0.3} c="#9aa3ad" />
+    <Cyl p={[-0.47, 1.05, -1.82]} r={0.08} h={0.2} c="#d64545" />
     {[-2.1, -1.4, -0.7].map((x) => <Box key={x} p={[x, 2.0, -1.8]} s={[0.66, 0.6, 0.35]} c="#f6f3ea" />)}
     <Clock p={[0.1, 2.3, -1.98]} hh={8} mm={45} />
+    {/* столешница: микроволновка, кофеварка, хлеб, фрукты, бутылки, кружки */}
+    <Microwave p={[-2.25, 0.945, -1.72]} />
+    <CoffeeMaker p={[-0.25, 0.945, -1.78]} />
+    <Mug p={[-0.3, 0.945, -1.5]} c="#ff5fa2" /><Mug p={[-0.6, 0.945, -1.5]} c="#2f6fd6" />
+    <Bread p={[0.35, 0.42, -0.45]} />
+    <Bottle p={[-2.4, 0.945, -1.45]} c="#3f8a4b" /><Bottle p={[-2.05, 0.945, -1.45]} c="#e46b2b" h={0.2} />
+    <Pan p={[-1.3, 0.96, -1.5]} rot={0.4} /><Pot p={[-1.7, 0.95, -1.75]} />
+    {/* вытяжка, полка со специями, кружки на крючках, полотенце */}
+    <Box p={[-1.5, 1.6, -1.8]} s={[0.7, 0.12, 0.4]} c="#c9ccd1" metal={0.5} r={0.3} />
+    <Box p={[-1.5, 1.8, -1.88]} s={[0.25, 0.3, 0.2]} c="#c9ccd1" metal={0.5} r={0.3} />
+    <WallShelf p={[-0.55, 1.45, -1.88]} w={0.8}>
+      {[0, 1, 2, 3, 4].map((i) => <group key={i}><Cyl p={[-0.3 + i * 0.15, 0.07, 0]} r={0.035} h={0.11} c="#f6f3ea" /><Cyl p={[-0.3 + i * 0.15, 0.135, 0]} r={0.037} h={0.025} c={["#d64545", "#3f8a4b", "#f2c230", "#8e6bd6", "#e46b2b"][i]} /></group>)}
+    </WallShelf>
+    <Box p={[-1.1, 0.75, -1.31]} s={[0.25, 0.3, 0.015]} c="#d64545" line={false} />
+    <Box p={[-1.1, 0.85, -1.3]} s={[0.25, 0.02, 0.02]} c="#9aa3ad" line={false} />
+    {/* на холодильнике и в нём: магниты, коробки, продукты */}
+    <Carton p={[0.85, 1.9, -1.6]} c="#e46b2b" text="CEREAL" s={[0.2, 0.28, 0.08]} />
+    <Carton p={[1.2, 1.9, -1.6]} c="#8e6bd6" text="OATS" s={[0.16, 0.24, 0.08]} />
+    <Carton p={[0.82, 1.26, -1.55]} c="#2f6fd6" text="MILK" />
+    <Carton p={[1.38, 0.86, -1.55]} c="#e46b2b" text="JUICE" s={[0.09, 0.2, 0.09]} />
+    {[0, 1, 2, 3].map((i) => <Ball key={i} p={[0.85 + i * 0.06, 0.5, -1.62]} r={0.025} c="#f6e3b0" />)}
+    <Box p={[1.25, 0.49, -1.6]} s={[0.15, 0.06, 0.1]} c="#ffd23f" />
+    <Ball p={[0.9, 0.16, -1.55]} r={0.06} c="#7cc243" /><Ball p={[1.05, 0.16, -1.6]} r={0.05} c="#d64545" /><Ball p={[1.2, 0.15, -1.55]} r={0.045} c="#e46b2b" />
+    {/* обеденный стол: фрукты, табуреты; мусорка, растения, коврик */}
+    <Fruit p={[0.05, 0.42, -0.35]} />
+    <Mug p={[-0.5, 0.42, -0.2]} c="#f2c230" />
+    {[-0.75, 0.35].map((x) => <group key={x}><Cyl p={[x, 0.45, 0.05]} r={0.15} h={0.04} c="#d64545" /><Cyl p={[x, 0.22, 0.05]} r={0.02} h={0.44} c="#1d1f23" /></group>)}
+    <Cyl p={[1.75, 0.22, -1.6]} r={0.14} h={0.44} c="#9aa3ad" rough={0.3} />
+    <Plant p={[-2.7, 0.95, -0.9]} h={0.35} />
+    <Rug p={[-0.2, 0.006, -0.3]} s={[1.8, 1.1]} c="#ffd23f" />
+    <Sign p={[1.9, 1.7, -1.97]} w={0.5} h={0.66} text="EAT" bg="#d64545" fg="#ffffff" glow={0.2} sz={140} />
     {/* книга на столе и стол с табуретом */}
     <Box p={[-0.2, 0.4, -0.3]} s={[0.9, 0.04, 0.6]} c="#b8784a" />
     <Box p={[-0.2, 0.2, -0.3]} s={[0.06, 0.4, 0.06]} c="#7a4a2c" line={false} />
