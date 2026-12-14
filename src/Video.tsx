@@ -189,6 +189,18 @@ const CARDS: Record<string, { bg: string; title: string; user: string; draw: (g:
     rr(g, 76, cy - 120, 360, 220, 20, "#14123a"); g.fillStyle = "#7cc243"; g.fillRect(100, cy + 60, 120, 14); g.fillStyle = "#d64545"; for (let i = 0; i < 5; i++) ell(g, 140 + i * 60, cy - 40 + (i % 2) * 30, 18, 18, "#d64545", 3);
     rr(g, 146, cy + 130, 220, 70, 35, "#2a2d33"); for (const s of [-1, 1]) ell(g, 256 + s * 60, cy + 165, 14, 14, "#c9ccd1", 0); } },
 };
+const subCard = (done: boolean) => (g: CanvasRenderingContext2D, cy: number) => {
+  // большой палец вверх
+  g.save(); g.translate(256, cy - 90);
+  rr(g, -70, -10, 140, 120, 24, "#2f6fd6", 8); rr(g, -30, -110, 60, 120, 30, "#2f6fd6", 8); rr(g, -110, 0, 40, 110, 14, "#8fd3ff", 8);
+  g.restore();
+  rr(g, 66, cy + 80, 380, 110, 55, done ? "#5a5f73" : "#e62e2e", 8);
+  g.fillStyle = "#ffffff"; g.font = "900 54px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(done ? "SUBSCRIBED" : "SUBSCRIBE", 256, cy + 137);
+};
+CARDS.subscribe = { bg: "#14123a", title: "LIKE + SUBSCRIBE", user: "@yourchannel", draw: subCard(false) };
+CARDS.subscribed = { bg: "#14123a", title: "THANK YOU!", user: "@yourchannel", draw: subCard(true) };
+CARDS.raccoonsub = { bg: "#ffd23f", title: "SUBSCRIBED!", user: "@trashpanda", draw: (g, cy) => drawRaccoon(g, 256, cy - 40, 1.2) };
 const CARD_CANVAS: Record<string, HTMLCanvasElement> = {};
 const cardCanvas = (id: string) => {
   if (CARD_CANVAS[id]) return CARD_CANVAS[id];
@@ -636,6 +648,39 @@ const SHOTS: Shot[] = [
       <FeedPhone p={[1.05, 1.45, -0.55]} keys={[[39.6, "pasta"], [40.6, "frog"], [41.5, "dog"], [42.4, "raccoon47"]]} rotY={-0.3} scale={0.9} />
       {D([S9])}</> },
 ];
+
+// ===================================================================== концовка «like and subscribe» (отдельная композиция, доклеивается к ролику)
+export const OUTRO_DUR = 5.2;
+const SO: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, handF: [[0, ...HOLD_F]],
+  handB: [[0, ...HOLD_B], ...pointKeys(2.3, 0.9, 0.6, 1.4, "b"), [4.2, ...HOLD_B]] as K3[], lean: sway(0, 6, 0.05),
+  expr: [[0, "grin"], [1.1, "smug"], [2.24, "proud"], [2.9, "grin"], [3.36, "smug"], [4.1, "laugh"]], talk: [[2.24, 3.2]] };
+const OUTRO_CAPS: [number, number, string][] = [[0.0, 0.6, "So if you're"], [0.6, 1.12, "watching this"], [1.12, 2.2, "at 1 a.m..."], [2.24, 2.64, "like and"], [2.64, 3.36, "subscribe."], [3.36, 3.9, "The raccoon"], [3.9, 5.2, "would."]];
+const OutroCaption: React.FC = () => {
+  const f = useCurrentFrame(); const t = f / VFPS;
+  const g = OUTRO_CAPS.find(([a, b]) => t >= a && t < b);
+  if (!g) return null;
+  const s = spring({ frame: (t - g[0]) * FPS, fps: FPS, config: { damping: 11, stiffness: 240, mass: 0.55 } });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
+      <div style={{ fontFamily, fontWeight: 900, fontSize: 92, lineHeight: 1.05, color: "white", textAlign: "center", maxWidth: 920,
+        transform: `scale(${interpolate(s, [0, 1], [0.72, 1])})`, WebkitTextStroke: "16px black", paintOrder: "stroke fill",
+        textShadow: "0 6px 0 rgba(0,0,0,0.55)" }}>{g[2]}</div>
+    </AbsoluteFill>);
+};
+export const Outro: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <Scene3D t0={0} light="night" bg="#ffb27a" focus={[0.4, 1.25, -1.2]}
+      cam={[[0, [0.0, 1.42, 1.55], [0.62, 1.22, -1.1], 66], [2.6, [0.08, 1.41, 1.48], [0.6, 1.26, -1.1], 65], [OUTRO_DUR, [0.15, 1.4, 1.42], [0.58, 1.3, -1.1], 64]]}>
+      <Bedroom sky="#ffb27a" dawn clock={[[-1, "6:00 AM"]]} wall={<>
+        <Pop at={2.24} p={[0.05, 1.98, -1.0]} amt={0.6}><Sign p={[0, 0, 0]} w={0.42} h={0.2} text="LIKE" bg="#2f6fd6" fg="#ffffff" glow={0.9} sz={110} /></Pop>
+        <Pop at={2.64} p={[0.3, 1.74, -0.9]} amt={0.6}><Sign p={[0, 0, 0]} w={0.62} h={0.2} text="SUBSCRIBE" bg="#e62e2e" fg="#ffffff" glow={0.9} sz={70} /></Pop>
+      </>} /><PhoneProp p={phoneAt(0.3)} />
+      <FeedPhone p={[1.05, 1.45, -0.55]} keys={[[-1, "raccoon47"], [1.0, "subscribe"], [2.9, "subscribed"], [3.5, "raccoonsub"]]} rotY={-0.3} scale={0.9} />
+      {D([SO])}
+    </Scene3D>
+    <OutroCaption />
+  </AbsoluteFill>
+);
 
 // ===================================================================== субтитры
 const Caption: React.FC = () => {
