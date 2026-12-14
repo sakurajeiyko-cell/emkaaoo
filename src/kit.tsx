@@ -269,7 +269,7 @@ const CamRig: React.FC<{ pos: THREE.Vector3; look: THREE.Vector3; fov: number }>
   return null;
 };
 
-export type LightPreset = "day" | "night" | "studio";
+export type LightPreset = "day" | "night" | "studio" | "dark";
 const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, windowX }) => (
   preset === "day" ? (<>
     <hemisphereLight args={["#d6e6ff", "#3a3a5a", 0.9]} />
@@ -277,6 +277,11 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
       shadow-radius={8} shadow-bias={-0.0005} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} />
     <directionalLight position={[3, 2.5, 5]} intensity={0.7} color="#cfe0ff" />
     <pointLight position={[0.4, 2.3, -0.3]} intensity={2} decay={1.5} color="#fff0d8" />
+  </>) : preset === "dark" ? (<>
+    <hemisphereLight args={["#46559a", "#05081a", 0.32]} />
+    <directionalLight position={[windowX - 3, 4, 1]} intensity={0.9} color="#7d95ff" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-radius={8}
+      shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={5} shadow-camera-bottom={-5} />
+    <pointLight position={[0.5, 1.7, 0.6]} intensity={1.6} decay={1.4} color="#ffc477" />
   </>) : preset === "night" ? (<>
     <hemisphereLight args={["#5a6fb0", "#0c1430", 0.5]} />
     <directionalLight position={[windowX - 3, 4, 1]} intensity={1.4} color="#7d95ff" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-radius={8}
