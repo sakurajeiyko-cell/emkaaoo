@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1620,
+ "total": 1357,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -16,1139 +16,1006 @@
  },
  "groups": [
   {
-   "text": "$4.99 and $5",
+   "text": "It's 1 a.m.",
    "start": 0,
-   "end": 48,
+   "end": 30,
    "words": [
     {
-     "text": "$4.99",
-     "start": 13,
-     "end": 26
+     "text": "It's",
+     "start": 0,
+     "end": 10
     },
     {
-     "text": "and",
-     "start": 26,
-     "end": 37
+     "text": "1",
+     "start": 10,
+     "end": 20
     },
     {
-     "text": "$5",
-     "start": 37,
-     "end": 48
+     "text": "a.m.",
+     "start": 20,
+     "end": 30
     }
    ]
   },
   {
-   "text": "are basically the",
-   "start": 48,
-   "end": 71,
+   "text": "You're exhausted.",
+   "start": 30,
+   "end": 64,
    "words": [
     {
-     "text": "are",
-     "start": 48,
-     "end": 52
+     "text": "You're",
+     "start": 30,
+     "end": 41
     },
     {
-     "text": "basically",
-     "start": 52,
-     "end": 67
-    },
-    {
-     "text": "the",
-     "start": 67,
-     "end": 71
+     "text": "exhausted.",
+     "start": 41,
+     "end": 64
     }
    ]
   },
   {
-   "text": "same price.",
-   "start": 71,
-   "end": 96,
+   "text": "And you're watching",
+   "start": 64,
+   "end": 89,
    "words": [
     {
-     "text": "same",
-     "start": 71,
-     "end": 79
-    },
-    {
-     "text": "price.",
-     "start": 79,
-     "end": 96
-    }
-   ]
-  },
-  {
-   "text": "Your brain disagrees.",
-   "start": 96,
-   "end": 144,
-   "words": [
-    {
-     "text": "Your",
-     "start": 96,
-     "end": 103
-    },
-    {
-     "text": "brain",
-     "start": 103,
-     "end": 115
-    },
-    {
-     "text": "disagrees.",
-     "start": 115,
-     "end": 144
-    }
-   ]
-  },
-  {
-   "text": "Imagine you're 8,",
-   "start": 144,
-   "end": 180,
-   "words": [
-    {
-     "text": "Imagine",
-     "start": 144,
-     "end": 163
+     "text": "And",
+     "start": 64,
+     "end": 70
     },
     {
      "text": "you're",
-     "start": 163,
-     "end": 172
+     "start": 70,
+     "end": 78
     },
     {
-     "text": "8,",
-     "start": 172,
-     "end": 180
+     "text": "watching",
+     "start": 78,
+     "end": 89
     }
    ]
   },
   {
-   "text": "running a lemonade",
-   "start": 180,
-   "end": 211,
+   "text": "a raccoon steal",
+   "start": 89,
+   "end": 116,
    "words": [
     {
-     "text": "running",
-     "start": 180,
-     "end": 191
+     "text": "a",
+     "start": 89,
+     "end": 92
     },
     {
+     "text": "raccoon",
+     "start": 92,
+     "end": 108
+    },
+    {
+     "text": "steal",
+     "start": 108,
+     "end": 116
+    }
+   ]
+  },
+  {
+   "text": "a burrito.",
+   "start": 116,
+   "end": 143,
+   "words": [
+    {
      "text": "a",
-     "start": 191,
+     "start": 116,
+     "end": 130
+    },
+    {
+     "text": "burrito.",
+     "start": 130,
+     "end": 143
+    }
+   ]
+  },
+  {
+   "text": "Imagine:",
+   "start": 143,
+   "end": 166,
+   "words": [
+    {
+     "text": "Imagine:",
+     "start": 143,
+     "end": 166
+    }
+   ]
+  },
+  {
+   "text": "you got in",
+   "start": 166,
+   "end": 184,
+   "words": [
+    {
+     "text": "you",
+     "start": 166,
+     "end": 173
+    },
+    {
+     "text": "got",
+     "start": 173,
+     "end": 180
+    },
+    {
+     "text": "in",
+     "start": 180,
+     "end": 184
+    }
+   ]
+  },
+  {
+   "text": "bed at eleven.",
+   "start": 184,
+   "end": 214,
+   "words": [
+    {
+     "text": "bed",
+     "start": 184,
+     "end": 190
+    },
+    {
+     "text": "at",
+     "start": 190,
      "end": 194
     },
     {
-     "text": "lemonade",
+     "text": "eleven.",
      "start": 194,
-     "end": 211
+     "end": 214
     }
    ]
   },
   {
-   "text": "stand.",
-   "start": 211,
-   "end": 223,
+   "text": "Just one video.",
+   "start": 214,
+   "end": 252,
    "words": [
     {
-     "text": "stand.",
-     "start": 211,
-     "end": 223
-    }
-   ]
-  },
-  {
-   "text": "Your sign says",
-   "start": 223,
-   "end": 262,
-   "words": [
-    {
-     "text": "Your",
-     "start": 223,
-     "end": 236
+     "text": "Just",
+     "start": 214,
+     "end": 222
     },
     {
-     "text": "sign",
-     "start": 236,
-     "end": 249
+     "text": "one",
+     "start": 222,
+     "end": 237
     },
     {
-     "text": "says",
-     "start": 249,
-     "end": 262
+     "text": "video.",
+     "start": 237,
+     "end": 252
     }
    ]
   },
   {
-   "text": "$1.",
-   "start": 262,
-   "end": 275,
+   "text": "Then one more.",
+   "start": 252,
+   "end": 287,
    "words": [
     {
-     "text": "$1.",
-     "start": 262,
-     "end": 275
+     "text": "Then",
+     "start": 252,
+     "end": 264
+    },
+    {
+     "text": "one",
+     "start": 264,
+     "end": 274
+    },
+    {
+     "text": "more.",
+     "start": 274,
+     "end": 287
     }
    ]
   },
   {
-   "text": "A guy walks",
-   "start": 275,
-   "end": 302,
+   "text": "Then a guy",
+   "start": 287,
+   "end": 308,
    "words": [
     {
-     "text": "A",
-     "start": 275,
-     "end": 281
+     "text": "Then",
+     "start": 287,
+     "end": 294
+    },
+    {
+     "text": "a",
+     "start": 294,
+     "end": 299
     },
     {
      "text": "guy",
-     "start": 281,
-     "end": 292
+     "start": 299,
+     "end": 308
+    }
+   ]
+  },
+  {
+   "text": "fixing a sink",
+   "start": 308,
+   "end": 331,
+   "words": [
+    {
+     "text": "fixing",
+     "start": 308,
+     "end": 318
     },
     {
-     "text": "walks",
-     "start": 292,
-     "end": 302
-    }
-   ]
-  },
-  {
-   "text": "up,",
-   "start": 302,
-   "end": 313,
-   "words": [
-    {
-     "text": "up,",
-     "start": 302,
-     "end": 313
-    }
-   ]
-  },
-  {
-   "text": "looks...",
-   "start": 313,
-   "end": 328,
-   "words": [
-    {
-     "text": "looks...",
-     "start": 313,
-     "end": 328
-    }
-   ]
-  },
-  {
-   "text": "and keeps walking.",
-   "start": 328,
-   "end": 365,
-   "words": [
-    {
-     "text": "and",
-     "start": 328,
-     "end": 336
+     "text": "a",
+     "start": 318,
+     "end": 322
     },
     {
-     "text": "keeps",
-     "start": 336,
+     "text": "sink",
+     "start": 322,
+     "end": 331
+    }
+   ]
+  },
+  {
+   "text": "you'll never own.",
+   "start": 331,
+   "end": 362,
+   "words": [
+    {
+     "text": "you'll",
+     "start": 331,
+     "end": 338
+    },
+    {
+     "text": "never",
+     "start": 338,
      "end": 348
     },
     {
-     "text": "walking.",
+     "text": "own.",
      "start": 348,
-     "end": 365
+     "end": 362
     }
    ]
   },
   {
-   "text": "Across the street,",
-   "start": 365,
-   "end": 398,
+   "text": "Your eyes burn,",
+   "start": 362,
+   "end": 396,
    "words": [
     {
-     "text": "Across",
-     "start": 365,
-     "end": 382
+     "text": "Your",
+     "start": 362,
+     "end": 372
     },
     {
-     "text": "the",
-     "start": 382,
-     "end": 386
+     "text": "eyes",
+     "start": 372,
+     "end": 383
     },
     {
-     "text": "street,",
-     "start": 386,
-     "end": 398
+     "text": "burn,",
+     "start": 383,
+     "end": 396
     }
    ]
   },
   {
-   "text": "another kid sells",
-   "start": 398,
-   "end": 424,
+   "text": "your alarm is",
+   "start": 396,
+   "end": 418,
    "words": [
     {
-     "text": "another",
-     "start": 398,
-     "end": 408
+     "text": "your",
+     "start": 396,
+     "end": 402
     },
     {
-     "text": "kid",
-     "start": 408,
-     "end": 415
+     "text": "alarm",
+     "start": 402,
+     "end": 413
     },
     {
-     "text": "sells",
-     "start": 415,
-     "end": 424
+     "text": "is",
+     "start": 413,
+     "end": 418
     }
    ]
   },
   {
-   "text": "the exact same",
-   "start": 424,
+   "text": "set for seven...",
+   "start": 418,
    "end": 446,
    "words": [
     {
-     "text": "the",
-     "start": 424,
-     "end": 428
+     "text": "set",
+     "start": 418,
+     "end": 425
     },
     {
-     "text": "exact",
-     "start": 428,
-     "end": 440
+     "text": "for",
+     "start": 425,
+     "end": 431
     },
     {
-     "text": "same",
-     "start": 440,
+     "text": "seven...",
+     "start": 431,
      "end": 446
     }
    ]
   },
   {
-   "text": "lemonade for 99",
+   "text": "so why can't",
    "start": 446,
-   "end": 481,
+   "end": 472,
    "words": [
     {
-     "text": "lemonade",
+     "text": "so",
      "start": 446,
-     "end": 461
-    },
-    {
-     "text": "for",
-     "start": 461,
-     "end": 471
-    },
-    {
-     "text": "99",
-     "start": 471,
-     "end": 481
-    }
-   ]
-  },
-  {
-   "text": "cents.",
-   "start": 481,
-   "end": 492,
-   "words": [
-    {
-     "text": "cents.",
-     "start": 481,
-     "end": 492
-    }
-   ]
-  },
-  {
-   "text": "He has a",
-   "start": 492,
-   "end": 512,
-   "words": [
-    {
-     "text": "He",
-     "start": 492,
-     "end": 502
-    },
-    {
-     "text": "has",
-     "start": 502,
-     "end": 507
-    },
-    {
-     "text": "a",
-     "start": 507,
-     "end": 512
-    }
-   ]
-  },
-  {
-   "text": "line around the",
-   "start": 512,
-   "end": 534,
-   "words": [
-    {
-     "text": "line",
-     "start": 512,
-     "end": 521
-    },
-    {
-     "text": "around",
-     "start": 521,
-     "end": 530
-    },
-    {
-     "text": "the",
-     "start": 530,
-     "end": 534
-    }
-   ]
-  },
-  {
-   "text": "block.",
-   "start": 534,
-   "end": 548,
-   "words": [
-    {
-     "text": "block.",
-     "start": 534,
-     "end": 548
-    }
-   ]
-  },
-  {
-   "text": "It's one cent!",
-   "start": 548,
-   "end": 585,
-   "words": [
-    {
-     "text": "It's",
-     "start": 548,
-     "end": 561
-    },
-    {
-     "text": "one",
-     "start": 561,
-     "end": 572
-    },
-    {
-     "text": "cent!",
-     "start": 572,
-     "end": 585
-    }
-   ]
-  },
-  {
-   "text": "you yell.",
-   "start": 585,
-   "end": 609,
-   "words": [
-    {
-     "text": "you",
-     "start": 585,
-     "end": 593
-    },
-    {
-     "text": "yell.",
-     "start": 593,
-     "end": 609
-    }
-   ]
-  },
-  {
-   "text": "How is that",
-   "start": 609,
-   "end": 629,
-   "words": [
-    {
-     "text": "How",
-     "start": 609,
-     "end": 617
-    },
-    {
-     "text": "is",
-     "start": 617,
-     "end": 623
-    },
-    {
-     "text": "that",
-     "start": 623,
-     "end": 629
-    }
-   ]
-  },
-  {
-   "text": "even possible?",
-   "start": 629,
-   "end": 665,
-   "words": [
-    {
-     "text": "even",
-     "start": 629,
-     "end": 638
-    },
-    {
-     "text": "possible?",
-     "start": 638,
-     "end": 665
-    }
-   ]
-  },
-  {
-   "text": "Think about texts.",
-   "start": 665,
-   "end": 705,
-   "words": [
-    {
-     "text": "Think",
-     "start": 665,
-     "end": 674
-    },
-    {
-     "text": "about",
-     "start": 674,
-     "end": 682
-    },
-    {
-     "text": "texts.",
-     "start": 682,
-     "end": 705
-    }
-   ]
-  },
-  {
-   "text": "Mom writes We",
-   "start": 705,
-   "end": 735,
-   "words": [
-    {
-     "text": "Mom",
-     "start": 705,
-     "end": 714
-    },
-    {
-     "text": "writes",
-     "start": 714,
-     "end": 729
-    },
-    {
-     "text": "We",
-     "start": 729,
-     "end": 735
-    }
-   ]
-  },
-  {
-   "text": "need to talk,",
-   "start": 735,
-   "end": 760,
-   "words": [
-    {
-     "text": "need",
-     "start": 735,
-     "end": 742
-    },
-    {
-     "text": "to",
-     "start": 742,
-     "end": 748
-    },
-    {
-     "text": "talk,",
-     "start": 748,
-     "end": 760
-    }
-   ]
-  },
-  {
-   "text": "and your heart",
-   "start": 760,
-   "end": 780,
-   "words": [
-    {
-     "text": "and",
-     "start": 760,
-     "end": 766
-    },
-    {
-     "text": "your",
-     "start": 766,
-     "end": 773
-    },
-    {
-     "text": "heart",
-     "start": 773,
-     "end": 780
-    }
-   ]
-  },
-  {
-   "text": "drops before you",
-   "start": 780,
-   "end": 808,
-   "words": [
-    {
-     "text": "drops",
-     "start": 780,
-     "end": 795
-    },
-    {
-     "text": "before",
-     "start": 795,
-     "end": 802
-    },
-    {
-     "text": "you",
-     "start": 802,
-     "end": 808
-    }
-   ]
-  },
-  {
-   "text": "even see about",
-   "start": 808,
-   "end": 836,
-   "words": [
-    {
-     "text": "even",
-     "start": 808,
-     "end": 816
-    },
-    {
-     "text": "see",
-     "start": 816,
-     "end": 827
-    },
-    {
-     "text": "about",
-     "start": 827,
-     "end": 836
-    }
-   ]
-  },
-  {
-   "text": "pizza.",
-   "start": 836,
-   "end": 857,
-   "words": [
-    {
-     "text": "pizza.",
-     "start": 836,
-     "end": 857
-    }
-   ]
-  },
-  {
-   "text": "Your brain reads",
-   "start": 857,
-   "end": 888,
-   "words": [
-    {
-     "text": "Your",
-     "start": 857,
-     "end": 867
-    },
-    {
-     "text": "brain",
-     "start": 867,
-     "end": 878
-    },
-    {
-     "text": "reads",
-     "start": 878,
-     "end": 888
-    }
-   ]
-  },
-  {
-   "text": "prices the same",
-   "start": 888,
-   "end": 916,
-   "words": [
-    {
-     "text": "prices",
-     "start": 888,
-     "end": 902
-    },
-    {
-     "text": "the",
-     "start": 902,
-     "end": 906
-    },
-    {
-     "text": "same",
-     "start": 906,
-     "end": 916
-    }
-   ]
-  },
-  {
-   "text": "way.",
-   "start": 916,
-   "end": 928,
-   "words": [
-    {
-     "text": "way.",
-     "start": 916,
-     "end": 928
-    }
-   ]
-  },
-  {
-   "text": "Left to right,",
-   "start": 928,
-   "end": 952,
-   "words": [
-    {
-     "text": "Left",
-     "start": 928,
-     "end": 936
-    },
-    {
-     "text": "to",
-     "start": 936,
-     "end": 942
-    },
-    {
-     "text": "right,",
-     "start": 942,
-     "end": 952
-    }
-   ]
-  },
-  {
-   "text": "and it decides",
-   "start": 952,
-   "end": 978,
-   "words": [
-    {
-     "text": "and",
-     "start": 952,
-     "end": 959
-    },
-    {
-     "text": "it",
-     "start": 959,
-     "end": 964
-    },
-    {
-     "text": "decides",
-     "start": 964,
-     "end": 978
-    }
-   ]
-  },
-  {
-   "text": "on the very",
-   "start": 978,
-   "end": 995,
-   "words": [
-    {
-     "text": "on",
-     "start": 978,
-     "end": 982
-    },
-    {
-     "text": "the",
-     "start": 982,
-     "end": 987
-    },
-    {
-     "text": "very",
-     "start": 987,
-     "end": 995
-    }
-   ]
-  },
-  {
-   "text": "first digit.",
-   "start": 995,
-   "end": 1024,
-   "words": [
-    {
-     "text": "first",
-     "start": 995,
-     "end": 1004
-    },
-    {
-     "text": "digit.",
-     "start": 1004,
-     "end": 1024
-    }
-   ]
-  },
-  {
-   "text": "Four-something?",
-   "start": 1024,
-   "end": 1052,
-   "words": [
-    {
-     "text": "Four-something?",
-     "start": 1024,
-     "end": 1052
-    }
-   ]
-  },
-  {
-   "text": "Cheap.",
-   "start": 1052,
-   "end": 1076,
-   "words": [
-    {
-     "text": "Cheap.",
-     "start": 1052,
-     "end": 1076
-    }
-   ]
-  },
-  {
-   "text": "Five?",
-   "start": 1076,
-   "end": 1101,
-   "words": [
-    {
-     "text": "Five?",
-     "start": 1076,
-     "end": 1101
-    }
-   ]
-  },
-  {
-   "text": "Expensive.",
-   "start": 1101,
-   "end": 1136,
-   "words": [
-    {
-     "text": "Expensive.",
-     "start": 1101,
-     "end": 1136
-    }
-   ]
-  },
-  {
-   "text": "Researchers once",
-   "start": 1136,
-   "end": 1167,
-   "words": [
-    {
-     "text": "Researchers",
-     "start": 1136,
-     "end": 1160
-    },
-    {
-     "text": "once",
-     "start": 1160,
-     "end": 1167
-    }
-   ]
-  },
-  {
-   "text": "sold the same",
-   "start": 1167,
-   "end": 1186,
-   "words": [
-    {
-     "text": "sold",
-     "start": 1167,
-     "end": 1176
-    },
-    {
-     "text": "the",
-     "start": 1176,
-     "end": 1178
-    },
-    {
-     "text": "same",
-     "start": 1178,
-     "end": 1186
-    }
-   ]
-  },
-  {
-   "text": "dress for $34",
-   "start": 1186,
-   "end": 1225,
-   "words": [
-    {
-     "text": "dress",
-     "start": 1186,
-     "end": 1194
-    },
-    {
-     "text": "for",
-     "start": 1194,
-     "end": 1209
-    },
-    {
-     "text": "$34",
-     "start": 1209,
-     "end": 1225
-    }
-   ]
-  },
-  {
-   "text": "and for $39.",
-   "start": 1225,
-   "end": 1257,
-   "words": [
-    {
-     "text": "and",
-     "start": 1225,
-     "end": 1230
-    },
-    {
-     "text": "for",
-     "start": 1230,
-     "end": 1244
-    },
-    {
-     "text": "$39.",
-     "start": 1244,
-     "end": 1257
-    }
-   ]
-  },
-  {
-   "text": "The $39 dress",
-   "start": 1257,
-   "end": 1301,
-   "words": [
-    {
-     "text": "The",
-     "start": 1257,
-     "end": 1275
-    },
-    {
-     "text": "$39",
-     "start": 1275,
-     "end": 1292
-    },
-    {
-     "text": "dress",
-     "start": 1292,
-     "end": 1301
-    }
-   ]
-  },
-  {
-   "text": "sold more.",
-   "start": 1301,
-   "end": 1328,
-   "words": [
-    {
-     "text": "sold",
-     "start": 1301,
-     "end": 1313
-    },
-    {
-     "text": "more.",
-     "start": 1313,
-     "end": 1328
-    }
-   ]
-  },
-  {
-   "text": "More!",
-   "start": 1328,
-   "end": 1345,
-   "words": [
-    {
-     "text": "More!",
-     "start": 1328,
-     "end": 1345
-    }
-   ]
-  },
-  {
-   "text": "That's why stores",
-   "start": 1345,
-   "end": 1382,
-   "words": [
-    {
-     "text": "That's",
-     "start": 1345,
-     "end": 1359
+     "end": 456
     },
     {
      "text": "why",
-     "start": 1359,
-     "end": 1368
+     "start": 456,
+     "end": 463
     },
     {
-     "text": "stores",
-     "start": 1368,
-     "end": 1382
+     "text": "can't",
+     "start": 463,
+     "end": 472
     }
    ]
   },
   {
-   "text": "almost never use",
-   "start": 1382,
-   "end": 1409,
-   "words": [
-    {
-     "text": "almost",
-     "start": 1382,
-     "end": 1392
-    },
-    {
-     "text": "never",
-     "start": 1392,
-     "end": 1400
-    },
-    {
-     "text": "use",
-     "start": 1400,
-     "end": 1409
-    }
-   ]
-  },
-  {
-   "text": "round numbers.",
-   "start": 1409,
-   "end": 1434,
-   "words": [
-    {
-     "text": "round",
-     "start": 1409,
-     "end": 1417
-    },
-    {
-     "text": "numbers.",
-     "start": 1417,
-     "end": 1434
-    }
-   ]
-  },
-  {
-   "text": "So the next",
-   "start": 1434,
-   "end": 1455,
-   "words": [
-    {
-     "text": "So",
-     "start": 1434,
-     "end": 1440
-    },
-    {
-     "text": "the",
-     "start": 1440,
-     "end": 1445
-    },
-    {
-     "text": "next",
-     "start": 1445,
-     "end": 1455
-    }
-   ]
-  },
-  {
-   "text": "morning,",
-   "start": 1455,
-   "end": 1465,
-   "words": [
-    {
-     "text": "morning,",
-     "start": 1455,
-     "end": 1465
-    }
-   ]
-  },
-  {
-   "text": "you grab a",
-   "start": 1465,
-   "end": 1483,
+   "text": "you put it",
+   "start": 472,
+   "end": 490,
    "words": [
     {
      "text": "you",
-     "start": 1465,
-     "end": 1471
+     "start": 472,
+     "end": 476
     },
     {
-     "text": "grab",
-     "start": 1471,
-     "end": 1479
+     "text": "put",
+     "start": 476,
+     "end": 484
+    },
+    {
+     "text": "it",
+     "start": 484,
+     "end": 490
+    }
+   ]
+  },
+  {
+   "text": "down?",
+   "start": 490,
+   "end": 500,
+   "words": [
+    {
+     "text": "down?",
+     "start": 490,
+     "end": 500
+    }
+   ]
+  },
+  {
+   "text": "Think about your",
+   "start": 500,
+   "end": 531,
+   "words": [
+    {
+     "text": "Think",
+     "start": 500,
+     "end": 514
+    },
+    {
+     "text": "about",
+     "start": 514,
+     "end": 521
+    },
+    {
+     "text": "your",
+     "start": 521,
+     "end": 531
+    }
+   ]
+  },
+  {
+   "text": "day.",
+   "start": 531,
+   "end": 543,
+   "words": [
+    {
+     "text": "day.",
+     "start": 531,
+     "end": 543
+    }
+   ]
+  },
+  {
+   "text": "Boss at nine.",
+   "start": 543,
+   "end": 581,
+   "words": [
+    {
+     "text": "Boss",
+     "start": 543,
+     "end": 557
+    },
+    {
+     "text": "at",
+     "start": 557,
+     "end": 565
+    },
+    {
+     "text": "nine.",
+     "start": 565,
+     "end": 581
+    }
+   ]
+  },
+  {
+   "text": "Emails at ten.",
+   "start": 581,
+   "end": 617,
+   "words": [
+    {
+     "text": "Emails",
+     "start": 581,
+     "end": 597
+    },
+    {
+     "text": "at",
+     "start": 597,
+     "end": 604
+    },
+    {
+     "text": "ten.",
+     "start": 604,
+     "end": 617
+    }
+   ]
+  },
+  {
+   "text": "Dishes at eight.",
+   "start": 617,
+   "end": 653,
+   "words": [
+    {
+     "text": "Dishes",
+     "start": 617,
+     "end": 634
+    },
+    {
+     "text": "at",
+     "start": 634,
+     "end": 639
+    },
+    {
+     "text": "eight.",
+     "start": 639,
+     "end": 653
+    }
+   ]
+  },
+  {
+   "text": "Every single hour",
+   "start": 653,
+   "end": 687,
+   "words": [
+    {
+     "text": "Every",
+     "start": 653,
+     "end": 665
+    },
+    {
+     "text": "single",
+     "start": 665,
+     "end": 679
+    },
+    {
+     "text": "hour",
+     "start": 679,
+     "end": 687
+    }
+   ]
+  },
+  {
+   "text": "belonged to someone",
+   "start": 687,
+   "end": 713,
+   "words": [
+    {
+     "text": "belonged",
+     "start": 687,
+     "end": 698
+    },
+    {
+     "text": "to",
+     "start": 698,
+     "end": 701
+    },
+    {
+     "text": "someone",
+     "start": 701,
+     "end": 713
+    }
+   ]
+  },
+  {
+   "text": "else.",
+   "start": 713,
+   "end": 728,
+   "words": [
+    {
+     "text": "else.",
+     "start": 713,
+     "end": 728
+    }
+   ]
+  },
+  {
+   "text": "So at night,",
+   "start": 728,
+   "end": 754,
+   "words": [
+    {
+     "text": "So",
+     "start": 728,
+     "end": 736
+    },
+    {
+     "text": "at",
+     "start": 736,
+     "end": 743
+    },
+    {
+     "text": "night,",
+     "start": 743,
+     "end": 754
+    }
+   ]
+  },
+  {
+   "text": "your brain finally",
+   "start": 754,
+   "end": 788,
+   "words": [
+    {
+     "text": "your",
+     "start": 754,
+     "end": 761
+    },
+    {
+     "text": "brain",
+     "start": 761,
+     "end": 773
+    },
+    {
+     "text": "finally",
+     "start": 773,
+     "end": 788
+    }
+   ]
+  },
+  {
+   "text": "says:",
+   "start": 788,
+   "end": 801,
+   "words": [
+    {
+     "text": "says:",
+     "start": 788,
+     "end": 801
+    }
+   ]
+  },
+  {
+   "text": "Now it's MY",
+   "start": 801,
+   "end": 830,
+   "words": [
+    {
+     "text": "Now",
+     "start": 801,
+     "end": 809
+    },
+    {
+     "text": "it's",
+     "start": 809,
+     "end": 820
+    },
+    {
+     "text": "MY",
+     "start": 820,
+     "end": 830
+    }
+   ]
+  },
+  {
+   "text": "time.",
+   "start": 830,
+   "end": 842,
+   "words": [
+    {
+     "text": "time.",
+     "start": 830,
+     "end": 842
+    }
+   ]
+  },
+  {
+   "text": "And it won't",
+   "start": 842,
+   "end": 865,
+   "words": [
+    {
+     "text": "And",
+     "start": 842,
+     "end": 849
+    },
+    {
+     "text": "it",
+     "start": 849,
+     "end": 855
+    },
+    {
+     "text": "won't",
+     "start": 855,
+     "end": 865
+    }
+   ]
+  },
+  {
+   "text": "give it back.",
+   "start": 865,
+   "end": 889,
+   "words": [
+    {
+     "text": "give",
+     "start": 865,
+     "end": 872
+    },
+    {
+     "text": "it",
+     "start": 872,
+     "end": 877
+    },
+    {
+     "text": "back.",
+     "start": 877,
+     "end": 889
+    }
+   ]
+  },
+  {
+   "text": "Scientists even",
+   "start": 889,
+   "end": 919,
+   "words": [
+    {
+     "text": "Scientists",
+     "start": 889,
+     "end": 913
+    },
+    {
+     "text": "even",
+     "start": 913,
+     "end": 919
+    }
+   ]
+  },
+  {
+   "text": "have a name",
+   "start": 919,
+   "end": 934,
+   "words": [
+    {
+     "text": "have",
+     "start": 919,
+     "end": 923
     },
     {
      "text": "a",
-     "start": 1479,
-     "end": 1483
-    }
-   ]
-  },
-  {
-   "text": "marker.",
-   "start": 1483,
-   "end": 1500,
-   "words": [
-    {
-     "text": "marker.",
-     "start": 1483,
-     "end": 1500
-    }
-   ]
-  },
-  {
-   "text": "New sign:",
-   "start": 1500,
-   "end": 1530,
-   "words": [
-    {
-     "text": "New",
-     "start": 1500,
-     "end": 1511
+     "start": 923,
+     "end": 927
     },
     {
-     "text": "sign:",
-     "start": 1511,
-     "end": 1530
+     "text": "name",
+     "start": 927,
+     "end": 934
     }
    ]
   },
   {
-   "text": "99 cents.",
-   "start": 1530,
-   "end": 1566,
+   "text": "for it:",
+   "start": 934,
+   "end": 949,
    "words": [
     {
-     "text": "99",
-     "start": 1530,
-     "end": 1550
+     "text": "for",
+     "start": 934,
+     "end": 940
     },
     {
-     "text": "cents.",
-     "start": 1550,
-     "end": 1566
+     "text": "it:",
+     "start": 940,
+     "end": 949
     }
    ]
   },
   {
-   "text": "Line around the",
-   "start": 1566,
-   "end": 1591,
+   "text": "revenge bedtime",
+   "start": 949,
+   "end": 991,
    "words": [
     {
-     "text": "Line",
-     "start": 1566,
-     "end": 1577
+     "text": "revenge",
+     "start": 949,
+     "end": 968
     },
     {
-     "text": "around",
-     "start": 1577,
-     "end": 1586
+     "text": "bedtime",
+     "start": 968,
+     "end": 991
+    }
+   ]
+  },
+  {
+   "text": "procrastination.",
+   "start": 991,
+   "end": 1014,
+   "words": [
+    {
+     "text": "procrastination.",
+     "start": 991,
+     "end": 1014
+    }
+   ]
+  },
+  {
+   "text": "And the feed",
+   "start": 1014,
+   "end": 1043,
+   "words": [
+    {
+     "text": "And",
+     "start": 1014,
+     "end": 1022
     },
     {
      "text": "the",
-     "start": 1586,
-     "end": 1591
+     "start": 1022,
+     "end": 1028
+    },
+    {
+     "text": "feed",
+     "start": 1028,
+     "end": 1043
     }
    ]
   },
   {
-   "text": "block.",
-   "start": 1591,
-   "end": 1609,
+   "text": "never helps.",
+   "start": 1043,
+   "end": 1070,
    "words": [
     {
-     "text": "block.",
-     "start": 1591,
-     "end": 1609
+     "text": "never",
+     "start": 1043,
+     "end": 1052
+    },
+    {
+     "text": "helps.",
+     "start": 1052,
+     "end": 1070
+    }
+   ]
+  },
+  {
+   "text": "No last page.",
+   "start": 1070,
+   "end": 1108,
+   "words": [
+    {
+     "text": "No",
+     "start": 1070,
+     "end": 1081
+    },
+    {
+     "text": "last",
+     "start": 1081,
+     "end": 1091
+    },
+    {
+     "text": "page.",
+     "start": 1091,
+     "end": 1108
+    }
+   ]
+  },
+  {
+   "text": "No end of",
+   "start": 1108,
+   "end": 1129,
+   "words": [
+    {
+     "text": "No",
+     "start": 1108,
+     "end": 1117
+    },
+    {
+     "text": "end",
+     "start": 1117,
+     "end": 1124
+    },
+    {
+     "text": "of",
+     "start": 1124,
+     "end": 1129
+    }
+   ]
+  },
+  {
+   "text": "chapter.",
+   "start": 1129,
+   "end": 1150,
+   "words": [
+    {
+     "text": "chapter.",
+     "start": 1129,
+     "end": 1150
+    }
+   ]
+  },
+  {
+   "text": "Nothing ever says",
+   "start": 1150,
+   "end": 1184,
+   "words": [
+    {
+     "text": "Nothing",
+     "start": 1150,
+     "end": 1163
+    },
+    {
+     "text": "ever",
+     "start": 1163,
+     "end": 1172
+    },
+    {
+     "text": "says",
+     "start": 1172,
+     "end": 1184
+    }
+   ]
+  },
+  {
+   "text": "stop.",
+   "start": 1184,
+   "end": 1200,
+   "words": [
+    {
+     "text": "stop.",
+     "start": 1184,
+     "end": 1200
+    }
+   ]
+  },
+  {
+   "text": "You're not stealing",
+   "start": 1200,
+   "end": 1231,
+   "words": [
+    {
+     "text": "You're",
+     "start": 1200,
+     "end": 1211
+    },
+    {
+     "text": "not",
+     "start": 1211,
+     "end": 1217
+    },
+    {
+     "text": "stealing",
+     "start": 1217,
+     "end": 1231
+    }
+   ]
+  },
+  {
+   "text": "time from sleep.",
+   "start": 1231,
+   "end": 1258,
+   "words": [
+    {
+     "text": "time",
+     "start": 1231,
+     "end": 1238
+    },
+    {
+     "text": "from",
+     "start": 1238,
+     "end": 1244
+    },
+    {
+     "text": "sleep.",
+     "start": 1244,
+     "end": 1258
+    }
+   ]
+  },
+  {
+   "text": "You're stealing",
+   "start": 1258,
+   "end": 1279,
+   "words": [
+    {
+     "text": "You're",
+     "start": 1258,
+     "end": 1266
+    },
+    {
+     "text": "stealing",
+     "start": 1266,
+     "end": 1279
+    }
+   ]
+  },
+  {
+   "text": "it back.",
+   "start": 1279,
+   "end": 1298,
+   "words": [
+    {
+     "text": "it",
+     "start": 1279,
+     "end": 1285
+    },
+    {
+     "text": "back.",
+     "start": 1285,
+     "end": 1298
+    }
+   ]
+  },
+  {
+   "text": "Just like the",
+   "start": 1298,
+   "end": 1320,
+   "words": [
+    {
+     "text": "Just",
+     "start": 1298,
+     "end": 1308
+    },
+    {
+     "text": "like",
+     "start": 1308,
+     "end": 1314
+    },
+    {
+     "text": "the",
+     "start": 1314,
+     "end": 1320
+    }
+   ]
+  },
+  {
+   "text": "raccoon.",
+   "start": 1320,
+   "end": 1338,
+   "words": [
+    {
+     "text": "raccoon.",
+     "start": 1320,
+     "end": 1338
     }
    ]
   }
