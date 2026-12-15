@@ -192,6 +192,7 @@ export type Actor = {
   pos: V3; look: Look; seed: number;
   expr: [number, string][];                 // [[секунда, эмоция], ...] — бонк на каждой смене
   handF?: Key[]; handB?: Key[]; lean?: Key[]; talk?: [number, number][]; walk?: Key[]; hidden?: [number, number][];
+  mug?: string; shake?: [number, number][];   // кружка в руке; «мотает головой»
 };
 // Жест «указать» в сторону (dx, dz) от плеча: замах → выброс → удержание → возврат.
 export const pointKeys = (t: number, dx: number, dz: number, hold = 1.0, side: "f" | "b" = "f"): Key[] => {
@@ -220,7 +221,7 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
     expr: ex, blink: (f2 + a.seed * 37) % 79 < 3, bonk, breathe: Math.sin(f2 / 14) * 0.012, lookX: dart,
     talk: talking ? 0.25 + 0.75 * Math.abs(Math.sin(t * FPS * Math.PI / 3.5)) : 0,
     handF: a.handF ? track(t, a.handF) : REST_F, handB: a.handB ? track(t, a.handB) : REST_B,
-    lean: (a.lean ? track(t, a.lean)[0] : 0) + Math.sin(t * 1.4 + a.seed * 1.7) * 0.035, tilt: Math.sin(t * 1.1 + a.seed) * 0.05,
+    lean: (a.lean ? track(t, a.lean)[0] : 0) + Math.sin(t * 1.4 + a.seed * 1.7) * 0.035, tilt: Math.sin(t * 1.1 + a.seed) * 0.05 + (a.shake?.some(([s, e]) => t >= s && t < e) ? Math.sin(t * 15) * 0.2 : 0), mug: a.mug,
   };
   drawDoodle(canvas.getContext("2d")!, a.look, pose, rnd);
   tex.needsUpdate = true;

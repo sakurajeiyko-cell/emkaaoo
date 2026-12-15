@@ -1,686 +1,259 @@
-// РОЛИК «Why you can't put your phone down at night»: 9 шотов, плавная камера, лента из 14 разных роликов.
+// РОЛИК «Don't answer the knock»: ночь, дом, стук в дверь. Всё время — в секундах ГОЛОСА.
 // Голос и музыка сводятся в .github/workflows/render.yml — здесь только картинка и субтитры.
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import plan from "./plan.json";
-import { FPS, VFPS, Scene3D, Room, Box, Sign, Shelf, Plant, Desk, Chair, Monitor, Clock, Doodle, Actor, CamKey,
-  pointKeys, bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset, canvasTex } from "./kit";
+import { T } from "./timing";
+import { FPS, VFPS, Scene3D, Room, Box, Sign, Shelf, Plant, Bench, Clock, Mirror, Doodle, Actor, CamKey,
+  bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset, canvasTex } from "./kit";
 
 const fontFamily = "Montserrat";
 loadFont({ family: fontFamily, url: staticFile("fonts/montserrat-latin-900-normal.woff2"), weight: "900" });
 type V3 = [number, number, number];
 type K3 = [number, number, number];
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const NIGHT = "#070b1c";
+const INK = "#1d1f23", NIGHT = "#0a1230", SNOW = "#dfe9ff";
 
-// ===================================================================== общий реквизит
-const Cyl: React.FC<{ p: V3; r: number; h: number; c: string; rough?: number; rot?: V3 }> = ({ p, r, h, c, rough = 0.6, rot = [0, 0, 0] }) => (
-  <mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r, r, h, 24]} />
-    <meshStandardMaterial color={c} roughness={rough} /></mesh>);
-const Ball: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => (
-  <mesh position={p} castShadow><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color={c} roughness={0.5} /></mesh>);
-const Rug: React.FC<{ p: V3; s: [number, number]; c: string }> = ({ p, s, c }) => <Box p={p} s={[s[0], 0.01, s[1]]} c={c} line={false} />;
-// появление с «бонком»
-const Pop: React.FC<{ at: number; amt?: number; until?: number; p?: V3; children: React.ReactNode }> = ({ at, amt = 0.5, until = 1e9, p = [0, 0, 0], children }) => {
-  const s = useSec();
-  const k = s >= at && s < until ? bonkAt(s, at, amt) : 0.0001;
+// ===================================================================== реквизит
+const Cyl: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; rot?: V3; n?: number }> = ({ p, r, r2, h, c, rot = [0, 0, 0], n = 24 }) => (
+  <mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r2 ?? r, r, h, n]} /><meshStandardMaterial color={c} roughness={0.7} /></mesh>);
+const Ball: React.FC<{ p: V3; r: number; c: string; s?: V3 }> = ({ p, r, c, s = [1, 1, 1] }) => (
+  <mesh position={p} scale={s} castShadow receiveShadow><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color={c} roughness={0.85} /></mesh>);
+const Glow: React.FC<{ p: V3; s: V3; c: string; k?: number }> = ({ p, s, c, k = 1.4 }) => (
+  <mesh position={p}><boxGeometry args={s} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(k)} toneMapped={false} /></mesh>);
+const Pop: React.FC<{ at: number; p: V3; children: React.ReactNode }> = ({ at, p, children }) => {
+  const s = useSec(); const k = s >= at ? bonkAt(s, at, 0.5) : 0.0001;
   return <group position={p} scale={[k, k, k]}>{children}</group>;
 };
-// табличка, текст которой меняется по времени (каждая смена — «бонк»)
-const Flip: React.FC<{ p: V3; w: number; h: number; keys: [number, string, string, string][]; sz?: number; frame?: string; glow?: number }> = ({ p, w, h, keys, sz, frame = "#1d1f23", glow = 0.45 }) => {
-  const s = useSec();
-  let cur = keys[0], tc = -1;
-  for (const k of keys) if (s >= k[0]) { cur = k; tc = k[0]; }
-  if (s < keys[0][0]) return null;
-  const b = bonkAt(s, tc, 0.35);
-  return (<group position={p} scale={[b, b, 1]}>
-    <Box p={[0, 0, -0.02]} s={[w + 0.06, h + 0.06, 0.02]} c={frame} />
-    <Sign p={[0, 0, 0]} w={w} h={h} text={cur[1]} bg={cur[2]} fg={cur[3]} glow={glow} sz={sz} />
-  </group>);
-};
-const up = (t0: number, t1: number, side: "f" | "b", x = 0.4, z = HEAD_Z + 0.3): K3[] => {
-  const rest = side === "f" ? REST_F : REST_B, sx = side === "f" ? -x : x;
-  return [[t0 - 0.2, ...rest], [t0, sx, z], [t1, sx, z], [t1 + 0.25, ...rest]];
-};
-// руки держат телефон у груди
-const HOLD_F: [number, number] = [-0.09, HIP + 0.26], HOLD_B: [number, number] = [0.09, HIP + 0.26];
-const D = (as: Actor[]) => as.map((a, i) => <Doodle key={i} a={a} />);
-const Bubble: React.FC<{ p: V3; text: string; w?: number; h?: number; sz?: number; bg?: string; fg?: string }> = ({ p, text, w = 0.9, h = 0.24, sz = 46, bg = "#7cc243", fg = "#ffffff" }) => (
-  <group position={p}>
-    <Box p={[0, 0, -0.02]} s={[w + 0.05, h + 0.05, 0.02]} c="#1d1f23" />
-    <Sign p={[0, 0, 0]} w={w} h={h} text={text} bg={bg} fg={fg} glow={0.6} sz={sz} />
-    <Box p={[-w / 2 + 0.1, -h / 2 - 0.04, -0.01]} s={[0.07, 0.07, 0.02]} c={bg} rot={[0, 0, 0.8]} line={false} />
-  </group>);
-const Frame: React.FC<{ p: V3; w: number; h: number; bg: string; fg: string; text: string; sz?: number }> = ({ p, w, h, bg, fg, text, sz }) => (
-  <group position={p}><Box p={[0, 0, -0.015]} s={[w + 0.05, h + 0.05, 0.02]} c="#1d1f23" /><Sign p={[0, 0, 0]} w={w} h={h} text={text} bg={bg} fg={fg} glow={0.25} sz={sz} /></group>);
-const PhoneProp: React.FC<{ p: V3; rot?: V3; scale?: number; glow?: string }> = ({ p, rot = [0, 0, 0], scale = 1, glow = "#8fd3ff" }) => (
-  <group position={p} rotation={rot} scale={[scale, scale, scale]}>
-    <Box p={[0, 0, 0]} s={[0.08, 0.15, 0.012]} c="#1d1f23" r={0.3} />
-    <mesh position={[0, 0, 0.007]}><planeGeometry args={[0.068, 0.13]} /><meshBasicMaterial color={new THREE.Color(glow).multiplyScalar(1.5)} toneMapped={false} /></mesh>
-  </group>);
-const Book: React.FC<{ p: V3; c: string; s?: V3; rot?: V3 }> = ({ p, c, s = [0.2, 0.04, 0.27], rot = [0, 0, 0] }) => <Box p={p} s={s} c={c} rot={rot} />;
-const BookStack: React.FC<{ p: V3; n?: number; rot?: number }> = ({ p, n = 4, rot = 0 }) => {
-  const cs = ["#d64545", "#2f6fd6", "#f2c230", "#3f8a4b", "#8e6bd6", "#e46b2b"];
-  return <group position={p} rotation={[0, rot, 0]}>{Array.from({ length: n }, (_, i) =>
-    <Book key={i} p={[((i * 37) % 5 - 2) * 0.008, 0.02 + i * 0.042, 0]} c={cs[(i * 2 + n) % 6]} s={[0.2 - (i % 3) * 0.02, 0.04, 0.27 - (i % 2) * 0.03]} rot={[0, (i % 3 - 1) * 0.15, 0]} />)}</group>;
-};
-const Can: React.FC<{ p: V3; c?: string; down?: boolean }> = ({ p, c = "#2fe0c8", down = false }) => (
-  <group position={p} rotation={down ? [Math.PI / 2, 0, 0.6] : [0, 0, 0]}>
-    <Cyl p={[0, 0.06, 0]} r={0.032} h={0.12} c={c} rough={0.3} />
-    <Cyl p={[0, 0.06, 0]} r={0.033} h={0.03} c="#1d1f23" />
-    <Cyl p={[0, 0.122, 0]} r={0.028} h={0.005} c="#c9ccd1" />
-  </group>);
-const Mug: React.FC<{ p: V3; c: string }> = ({ p, c }) => (
-  <group position={p}><Cyl p={[0, 0.045, 0]} r={0.035} h={0.09} c={c} /><mesh position={[0.04, 0.045, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.022, 0.007, 6, 12]} /><meshStandardMaterial color={c} /></mesh></group>);
-const WallShelf: React.FC<{ p: V3; w?: number; children?: React.ReactNode }> = ({ p, w = 0.9, children }) => (
-  <group position={p}><Box p={[0, 0, 0]} s={[w, 0.03, 0.22]} c="#b8784a" />
-    {[-1, 1].map((k) => <Box key={k} p={[k * (w / 2 - 0.08), -0.05, -0.06]} s={[0.03, 0.08, 0.08]} c="#1d1f23" line={false} />)}{children}</group>);
-const StringLights: React.FC<{ y: number; z: number; x0: number; x1: number }> = ({ y, z, x0, x1 }) => {
-  const s = useSec(); const n = 16; const cs = ["#ffd23f", "#ff5fa2", "#2fe0c8", "#7cc243"];
-  return <>{Array.from({ length: n }, (_, i) => { const t = i / (n - 1); const x = x0 + (x1 - x0) * t; const yy = y - Math.sin(t * Math.PI * 3) ** 2 * 0.08;
-    const k = 1.3 + 0.6 * Math.sin(s * 3 + i);
-    return <mesh key={i} position={[x, yy, z]}><sphereGeometry args={[0.022, 8, 6]} /><meshBasicMaterial color={new THREE.Color(cs[i % 4]).multiplyScalar(k)} toneMapped={false} /></mesh>; })}</>;
-};
-const AlarmClock: React.FC<{ p: V3; scale?: number }> = ({ p, scale = 1 }) => (
-  <group position={p} scale={[scale, scale, scale]}>
-    <Cyl p={[0, 0.07, 0]} r={0.06} h={0.04} c="#d64545" rot={[Math.PI / 2, 0, 0]} />
-    <Cyl p={[0, 0.07, 0.021]} r={0.048} h={0.004} c="#f6f3ea" rot={[Math.PI / 2, 0, 0]} />
-    <Box p={[0, 0.085, 0.025]} s={[0.006, 0.035, 0.002]} c="#1d1f23" line={false} />
-    <Box p={[0, 0.058, 0.025]} s={[0.006, 0.03, 0.002]} c="#1d1f23" line={false} />
-    {[-1, 1].map((k) => <Ball key={k} p={[k * 0.04, 0.13, 0]} r={0.02} c="#c9ccd1" />)}
-  </group>);
-const Laptop: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => {
-  const tex = React.useMemo(() => canvasTex(256, 160, (g) => {
-    g.fillStyle = "#14123a"; g.fillRect(0, 0, 256, 160);
-    const cs = ["#ff5fa2", "#2fe0c8", "#f2c230", "#8e6bd6", "#e46b2b", "#7cc243"];
-    for (let i = 0; i < 6; i++) { g.fillStyle = cs[i]; g.fillRect(16 + (i % 3) * 78, 30 + Math.floor(i / 3) * 62, 68, 52); }
+// дрожание двери от ударов
+const knock = (s: number, hits: number[]) => hits.reduce((a, h) => { const d = s - h; return d > 0 && d < 0.5 ? a + Math.exp(-d * 11) * Math.cos(d * 60) : a; }, 0);
+// рукописный лист: один и тот же почерк на записке и на списке покупок
+const Paper: React.FC<{ p: V3; w: number; h: number; lines: string[]; size: number; bg?: string; rot?: number }> = ({ p, w, h, lines, size, bg = "#fff3b8", rot = 0 }) => {
+  const tex = React.useMemo(() => canvasTex(640, Math.round((640 * h) / w), (g) => {
+    const H = (640 * h) / w;
+    g.fillStyle = bg; g.fillRect(0, 0, 640, H); g.strokeStyle = "#b3261e"; g.fillStyle = "#b3261e"; g.lineCap = "round"; g.lineJoin = "round";
+    g.font = `italic 900 ${size}px Montserrat, Arial`; g.textAlign = "center"; g.textBaseline = "middle";
+    lines.forEach((t, i) => { g.save(); g.translate(320, ((i + 0.6) * H) / (lines.length + 0.2)); g.rotate((i % 2 ? 1 : -1) * 0.035); g.fillText(t, 0, 0); g.restore(); });
   }), []);
-  return (<group position={p} rotation={[0, rotY, 0]}>
-    <Box p={[0, 0.01, 0]} s={[0.38, 0.02, 0.26]} c="#9aa3ad" metal={0.5} r={0.3} />
-    <group position={[0, 0.02, -0.13]} rotation={[-0.3, 0, 0]}>
-      <Box p={[0, 0.13, 0]} s={[0.38, 0.26, 0.015]} c="#9aa3ad" metal={0.5} r={0.3} />
-      <mesh position={[0, 0.13, 0.009]}><planeGeometry args={[0.34, 0.22]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
+  return (<group position={p} rotation={[0, 0, rot]}>
+    <Box p={[0, 0, -0.006]} s={[w + 0.012, h + 0.012, 0.008]} c={INK} line={false} />
+    <mesh><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.45} /></mesh>
+    <Box p={[0, h / 2, 0.004]} s={[0.12, 0.035, 0.004]} c="#8fd3ff" line={false} rot={[0, 0, 0.08]} />
+  </group>);
+};
+const NOTE = ["DON'T", "ANSWER", "THE KNOCK"], LIST = ["MILK", "EGGS", "COCOA", "SOCKS"];
+
+// входная дверь; петли слева, open — угол (рад) внутрь/наружу
+const FrontDoor: React.FC<{ p: V3; open?: number; jolt?: number; note?: boolean; hole?: boolean; c?: string }> = ({ p, open = 0, jolt = 0, note, hole, c = "#b5382f" }) => (
+  <group position={p}>
+    {[-0.55, 0.55].map((x) => <Box key={x} p={[x, 1.1, 0]} s={[0.12, 2.2, 0.16]} c="#e9e2cf" />)}
+    <Box p={[0, 2.24, 0]} s={[1.24, 0.12, 0.16]} c="#e9e2cf" />
+    <group position={[-0.49 + jolt * 0.012, 0, 0]} rotation={[0, open + jolt * 0.03, jolt * 0.006]}>
+      <Box p={[0.49, 1.08, 0]} s={[0.96, 2.14, 0.07]} c={c} r={0.5} />
+      {[0.27, 0.71].flatMap((x) => [0.5, 1.82].map((y) => <Box key={x + "_" + y} p={[x, y, 0.038]} s={[0.32, y < 1 ? 0.62 : 0.36, 0.015]} c="#982c25" />))}
+      <Ball p={[0.88, 1.0, 0.07]} r={0.045} c="#f2c230" />
+      <Box p={[0.88, 1.17, 0.045]} s={[0.07, 0.1, 0.02]} c="#f2c230" />
+      {hole ? <><Cyl p={[0.49, 1.48, 0.045]} r={0.035} h={0.02} c="#f2c230" rot={[Math.PI / 2, 0, 0]} /><Cyl p={[0.49, 1.48, 0.057]} r={0.02} h={0.01} c={INK} rot={[Math.PI / 2, 0, 0]} /></> : null}
+      {note ? <Paper p={[0.49, 1.13, 0.06]} w={0.5} h={0.42} lines={NOTE} size={88} rot={-0.04} /> : null}
     </group>
   </group>);
-};
-
-// ===================================================================== лента: 14 разных роликов (рисуем на Canvas)
-const INK = "#1d1f23";
-const drawRaccoon = (g: CanvasRenderingContext2D, cx: number, cy: number, k: number) => {
-  const L = (w: number) => { g.lineWidth = w * k; g.strokeStyle = INK; };
-  g.save(); g.translate(cx + 120 * k, cy + 60 * k); g.rotate(-0.6);
-  for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? "#3a3a42" : "#9a9aa6"; g.beginPath(); g.ellipse(0, -i * 34 * k, 30 * k, 22 * k, 0, 0, Math.PI * 2); g.fill(); }
-  g.restore();
-  g.fillStyle = "#8e8e9a"; g.beginPath(); g.ellipse(cx, cy + 70 * k, 95 * k, 80 * k, 0, 0, Math.PI * 2); g.fill(); L(7); g.stroke();
-  for (const s of [-1, 1]) { g.fillStyle = "#6f6f7a"; g.beginPath(); g.moveTo(cx + s * 50 * k, cy - 70 * k); g.lineTo(cx + s * 95 * k, cy - 135 * k); g.lineTo(cx + s * 105 * k, cy - 55 * k); g.closePath(); g.fill(); L(7); g.stroke(); }
-  g.fillStyle = "#b4b4be"; g.beginPath(); g.ellipse(cx, cy - 30 * k, 115 * k, 90 * k, 0, 0, Math.PI * 2); g.fill(); L(8); g.stroke();
-  g.fillStyle = "#2a2a30"; g.beginPath(); g.ellipse(cx, cy - 35 * k, 100 * k, 32 * k, 0, 0, Math.PI * 2); g.fill();
-  for (const s of [-1, 1]) {
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(cx + s * 42 * k, cy - 37 * k, 20 * k, 0, Math.PI * 2); g.fill();
-    g.fillStyle = INK; g.beginPath(); g.arc(cx + s * 42 * k + 6 * k, cy - 35 * k, 9 * k, 0, Math.PI * 2); g.fill();
-  }
-  g.fillStyle = "#f6f3ea"; g.beginPath(); g.ellipse(cx, cy + 15 * k, 45 * k, 30 * k, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = INK; g.beginPath(); g.ellipse(cx, cy + 2 * k, 14 * k, 10 * k, 0, 0, Math.PI * 2); g.fill();
-  L(5); g.beginPath(); g.arc(cx, cy + 18 * k, 14 * k, 0.2, Math.PI - 0.2); g.stroke();
-  g.save(); g.translate(cx - 20 * k, cy + 95 * k); g.rotate(-0.35);
-  g.fillStyle = "#f2d29a"; g.beginPath(); g.roundRect(-90 * k, -32 * k, 180 * k, 64 * k, 32 * k); g.fill(); L(6); g.stroke();
-  g.fillStyle = "#7cc243"; g.fillRect(-92 * k, -14 * k, 22 * k, 28 * k); g.fillStyle = "#d64545"; g.fillRect(-92 * k, -4 * k, 18 * k, 10 * k);
-  g.restore();
-  for (const s of [-1, 1]) { g.fillStyle = "#2a2a30"; g.beginPath(); g.arc(cx + s * 70 * k - 20 * k, cy + 95 * k, 20 * k, 0, Math.PI * 2); g.fill(); }
-};
-const ell = (g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, c: string, stroke = 6) => {
-  g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); if (stroke) { g.lineWidth = stroke; g.strokeStyle = INK; g.stroke(); } };
-const rr = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, c: string, stroke = 6) => {
-  g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); if (stroke) { g.lineWidth = stroke; g.strokeStyle = INK; g.stroke(); } };
-const eyes = (g: CanvasRenderingContext2D, x: number, y: number, d: number, r = 12) => {
-  for (const s of [-1, 1]) { ell(g, x + s * d, y, r, r * 1.1, "#fff", 4); ell(g, x + s * d + 3, y + 2, r * 0.5, r * 0.55, INK, 0); } };
-const CARDS: Record<string, { bg: string; title: string; user: string; draw: (g: CanvasRenderingContext2D, cy: number) => void }> = {
-  raccoon: { bg: "#ffd23f", title: "RACCOON vs BURRITO", user: "@trashpanda", draw: (g, cy) => drawRaccoon(g, 256, cy - 40, 1.2) },
-  raccoon2: { bg: "#7cc243", title: "RACCOON PART 2", user: "@trashpanda", draw: (g, cy) => drawRaccoon(g, 256, cy - 40, 1.2) },
-  raccoon47: { bg: "#ff9f6b", title: "RACCOON PART 47", user: "@trashpanda", draw: (g, cy) => drawRaccoon(g, 256, cy - 40, 1.2) },
-  sink: { bg: "#8fd3ff", title: "FIXING A SINK (4K)", user: "@plumberdan", draw: (g, cy) => {
-    rr(g, 86, cy - 20, 340, 130, 30, "#c9ccd1", 8); g.fillStyle = "#8d939b"; g.fillRect(241, cy - 120, 30, 100); rr(g, 241, cy - 120, 110, 28, 6, "#8d939b", 5);
-    g.fillStyle = "#3d7bd6"; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(336, cy - 70 + i * 26, 8, 12, 0, 0, Math.PI * 2); g.fill(); }
-    g.save(); g.translate(136, cy - 90); g.rotate(0.7); g.fillStyle = "#e46b2b"; g.fillRect(-12, -70, 24, 140); g.beginPath(); g.arc(0, -78, 30, 0, Math.PI * 2); g.fill(); g.restore(); } },
-  cat: { bg: "#ff8fe0", title: "CAT ON A ROOMBA", user: "@roombacat", draw: (g, cy) => {
-    ell(g, 256, cy + 110, 180, 48, "#2a2d33"); ell(g, 256, cy + 96, 150, 30, "#5a5f73", 0); ell(g, 330, cy + 100, 10, 10, "#7cc243", 0);
-    ell(g, 256, cy + 20, 110, 80, "#e46b2b"); for (const s of [-1, 1]) { g.fillStyle = "#e46b2b"; g.beginPath(); g.moveTo(256 + s * 30, cy - 120); g.lineTo(256 + s * 85, cy - 175); g.lineTo(256 + s * 95, cy - 100); g.fill(); }
-    ell(g, 256, cy - 95, 85, 65, "#f2a35a"); eyes(g, 256, cy - 100, 30); ell(g, 256, cy - 72, 8, 6, "#d66a6c", 0); } },
-  dog: { bg: "#2fe0c8", title: "DOG LEARNS TO DANCE", user: "@goodboi", draw: (g, cy) => {
-    ell(g, 256, cy + 70, 100, 85, "#b8784a"); ell(g, 256, cy - 60, 95, 80, "#d99a4e"); for (const s of [-1, 1]) ell(g, 256 + s * 95, cy - 40, 28, 60, "#7a4a2c");
-    eyes(g, 256, cy - 75, 32); ell(g, 256, cy - 30, 22, 15, INK, 0); rr(g, 240, cy - 10, 32, 40, 14, "#ff5fa2", 4);
-    g.fillStyle = INK; g.font = "900 70px Arial"; g.fillText("♪", 90, cy - 120); g.fillText("♫", 380, cy - 60); } },
-  pasta: { bg: "#ffcf9f", title: "PASTA IN 60 SECONDS", user: "@chefnonna", draw: (g, cy) => {
-    ell(g, 256, cy - 20, 170, 40, "#f6f3ea"); g.strokeStyle = "#f2c230"; g.lineWidth = 10;
-    for (let i = 0; i < 9; i++) { g.beginPath(); for (let x = -140; x <= 140; x += 10) g.lineTo(256 + x, cy - 30 + Math.sin(x / 18 + i) * 14 + (i - 4) * 4); g.stroke(); }
-    rr(g, 96, cy, 320, 150, 26, "#c9ccd1", 8); g.fillStyle = "#d64545"; g.beginPath(); g.arc(256, cy - 40, 24, 0, Math.PI * 2); g.fill();
-    for (const x of [140, 220, 300]) { g.fillStyle = "rgba(255,255,255,0.7)"; g.beginPath(); g.arc(x, cy - 110 - (x % 40), 18, 0, Math.PI * 2); g.fill(); } } },
-  ducks: { bg: "#8fd3ff", title: "DUCKS FOLLOW HIM HOME", user: "@quackdad", draw: (g, cy) => {
-    for (let i = 0; i < 4; i++) { const x = 110 + i * 100, y = cy + 40 - (i % 2) * 20, k = 1 - i * 0.12;
-      ell(g, x, y, 50 * k, 38 * k, "#ffd23f", 5); ell(g, x - 22 * k, y - 45 * k, 28 * k, 26 * k, "#ffd23f", 5);
-      g.fillStyle = "#e46b2b"; g.beginPath(); g.moveTo(x - 48 * k, y - 48 * k); g.lineTo(x - 72 * k, y - 40 * k); g.lineTo(x - 48 * k, y - 36 * k); g.fill();
-      ell(g, x - 28 * k, y - 50 * k, 5, 6, INK, 0); } } },
-  soap: { bg: "#efe6d2", title: "SATISFYING SOAP CUT", user: "@asmrsoap", draw: (g, cy) => {
-    const cs = ["#ff8fe0", "#8fd3ff", "#ffd23f", "#7cc243", "#8e6bd6"];
-    cs.forEach((c, i) => rr(g, 96 + (i % 2) * 20, cy + 80 - i * 52, 300, 48, 10, c, 5));
-    g.save(); g.translate(330, cy - 120); g.rotate(0.5); rr(g, -18, -110, 36, 140, 8, "#c9ccd1", 5); rr(g, -14, 30, 28, 70, 8, INK, 0); g.restore(); } },
-  frog: { bg: "#d6f5a8", title: "FROG ON A SKATEBOARD", user: "@froggo", draw: (g, cy) => {
-    rr(g, 76, cy + 90, 360, 36, 18, "#d64545", 5); for (const x of [126, 386]) ell(g, x, cy + 140, 22, 22, "#2a2d33", 0);
-    ell(g, 256, cy + 10, 120, 85, "#3f8a4b"); for (const s of [-1, 1]) { ell(g, 256 + s * 55, cy - 80, 38, 38, "#3f8a4b"); ell(g, 256 + s * 55, cy - 80, 20, 22, "#fff", 3); ell(g, 256 + s * 58, cy - 78, 10, 11, INK, 0); }
-    g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(256, cy - 10, 50, 0.2, Math.PI - 0.2); g.stroke(); } },
-  space: { bg: "#14123a", title: "SPACE FACTS #12", user: "@cosmo", draw: (g, cy) => {
-    g.fillStyle = "#fff"; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 480 + 16, (i * 53) % 600 + 60, 4, 4);
-    ell(g, 256, cy, 120, 120, "#e46b2b"); ell(g, 220, cy - 30, 30, 20, "#f2a35a", 0);
-    g.strokeStyle = "#ffd23f"; g.lineWidth = 12; g.beginPath(); g.ellipse(256, cy, 200, 45, -0.3, 0, Math.PI * 2); g.stroke(); } },
-  pillows: { bg: "#b9a6f0", title: "TOP 10 PILLOWS", user: "@sleepreview", draw: (g, cy) => {
-    rr(g, 76, cy + 20, 360, 110, 50, "#f6f3ea"); rr(g, 106, cy - 70, 300, 100, 46, "#8fd3ff"); rr(g, 136, cy - 150, 240, 90, 42, "#ffd23f");
-    g.fillStyle = INK; g.font = "900 90px Arial Black, Arial"; g.textAlign = "center"; g.fillText("#1", 256, cy - 190); } },
-  burger: { bg: "#ffd8a8", title: "ASMR BURGER", user: "@crunchtime", draw: (g, cy) => {
-    ell(g, 256, cy + 90, 170, 40, "#d99a4e"); rr(g, 96, cy + 30, 320, 34, 14, "#7a4a2c"); rr(g, 86, cy + 5, 340, 24, 10, "#f2c230");
-    rr(g, 96, cy - 20, 320, 22, 10, "#d64545"); rr(g, 86, cy - 42, 340, 22, 10, "#7cc243");
-    g.fillStyle = "#d99a4e"; g.beginPath(); g.ellipse(256, cy - 60, 170, 110, 0, Math.PI, Math.PI * 2); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = "#f6f3ea"; for (let i = 0; i < 8; i++) g.fillRect(150 + i * 28, cy - 120 + (i % 3) * 18, 10, 5); } },
-  hack: { bg: "#2f6fd6", title: "LIFE HACK #37", user: "@hackz", draw: (g, cy) => {
-    ell(g, 256, cy - 40, 110, 110, "#ffd23f"); rr(g, 206, cy + 60, 100, 70, 10, "#c9ccd1");
-    g.strokeStyle = "#ffd23f"; g.lineWidth = 10; for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; g.beginPath(); g.moveTo(256 + Math.cos(a) * 140, cy - 40 + Math.sin(a) * 140); g.lineTo(256 + Math.cos(a) * 180, cy - 40 + Math.sin(a) * 180); g.stroke(); } } },
-  gamer: { bg: "#8e6bd6", title: "1v5 CLUTCH (NO WAY)", user: "@proplayer", draw: (g, cy) => {
-    rr(g, 76, cy - 120, 360, 220, 20, "#14123a"); g.fillStyle = "#7cc243"; g.fillRect(100, cy + 60, 120, 14); g.fillStyle = "#d64545"; for (let i = 0; i < 5; i++) ell(g, 140 + i * 60, cy - 40 + (i % 2) * 30, 18, 18, "#d64545", 3);
-    rr(g, 146, cy + 130, 220, 70, 35, "#2a2d33"); for (const s of [-1, 1]) ell(g, 256 + s * 60, cy + 165, 14, 14, "#c9ccd1", 0); } },
-};
-const subCard = (done: boolean) => (g: CanvasRenderingContext2D, cy: number) => {
-  // большой палец вверх
-  g.save(); g.translate(256, cy - 90);
-  rr(g, -70, -10, 140, 120, 24, "#2f6fd6", 8); rr(g, -30, -110, 60, 120, 30, "#2f6fd6", 8); rr(g, -110, 0, 40, 110, 14, "#8fd3ff", 8);
-  g.restore();
-  rr(g, 66, cy + 80, 380, 110, 55, done ? "#5a5f73" : "#e62e2e", 8);
-  g.fillStyle = "#ffffff"; g.font = "900 54px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText(done ? "SUBSCRIBED" : "SUBSCRIBE", 256, cy + 137);
-};
-CARDS.subscribe = { bg: "#14123a", title: "LIKE + SUBSCRIBE", user: "@yourchannel", draw: subCard(false) };
-CARDS.subscribed = { bg: "#14123a", title: "THANK YOU!", user: "@yourchannel", draw: subCard(true) };
-CARDS.raccoonsub = { bg: "#ffd23f", title: "SUBSCRIBED!", user: "@trashpanda", draw: (g, cy) => drawRaccoon(g, 256, cy - 40, 1.2) };
-const CARD_CANVAS: Record<string, HTMLCanvasElement> = {};
-const cardCanvas = (id: string) => {
-  if (CARD_CANVAS[id]) return CARD_CANVAS[id];
-  const c = CARDS[id], cv = document.createElement("canvas"); cv.width = 512; cv.height = 900;
-  const g = cv.getContext("2d")!;
-  g.fillStyle = c.bg; g.fillRect(0, 0, 512, 900);
-  g.save(); c.draw(g, 400); g.restore();
-  g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "rgba(255,255,255,0.92)"; g.font = "900 30px Arial Black, Arial, sans-serif"; g.fillText(c.user, 24, 40);
-  for (let i = 0; i < 3; i++) { g.fillStyle = ["#ff5fa2", "#ffffff", "#ffffff"][i]; g.beginPath(); g.arc(470, 520 + i * 80, 24, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = "rgba(0,0,0,0.6)"; g.fillRect(0, 790, 512, 110);
-  g.fillStyle = "#ffffff"; g.font = "900 38px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.fillText(c.title, 256, 845);
-  CARD_CANVAS[id] = cv; return cv;
-};
-// бесконечная лента: каждые period секунд — свайп вверх к следующему ролику
-const feedEvery = (t0: number, t1: number, period: number, ids: string[]): [number, string][] =>
-  Array.from({ length: Math.ceil((t1 - t0) / period) }, (_, i) => [t0 + i * period, ids[i % ids.length]] as [number, string]);
-const SWIPE = 0.28;
-// огромный «телефон» с лентой; keys: [секунда начала ролика, id]; переход — свайп
-const FeedPhone: React.FC<{ p: V3; keys: [number, string][]; scale?: number; rotY?: number }> = ({ p, keys, scale = 1, rotY = 0 }) => {
-  const s = useSec();
-  const { cv, tex } = React.useMemo(() => {
-    const c = document.createElement("canvas"); c.width = 512; c.height = 900;
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { cv: c, tex: t };
-  }, []);
-  let i = 0; for (let k = 0; k < keys.length; k++) if (s >= keys[k][0] - SWIPE) i = k;
-  const g = cv.getContext("2d")!;
-  const e = i > 0 ? Math.min(1, Math.max(0, (s - (keys[i][0] - SWIPE)) / SWIPE)) : 1;
-  const ee = e * e * (3 - 2 * e);
-  g.clearRect(0, 0, 512, 900);
-  if (ee < 1 && i > 0) g.drawImage(cardCanvas(keys[i - 1][1]), 0, -ee * 900);
-  g.drawImage(cardCanvas(keys[i][1]), 0, (1 - ee) * 900);
-  // полоска прогресса видео
-  const dur = (keys[i + 1]?.[0] ?? keys[i][0] + 4) - keys[i][0];
-  g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(0, 892, 512, 8); g.fillStyle = "#ffffff"; g.fillRect(0, 892, 512 * Math.min(1, Math.max(0, (s - keys[i][0]) / dur)), 8);
-  tex.needsUpdate = true;
-  return (<group position={p} rotation={[0, rotY, 0]} scale={[scale, scale, scale]}>
-    <Box p={[0, 0, -0.03]} s={[0.66, 1.2, 0.05]} c="#1d1f23" r={0.3} />
-    <Box p={[0, 0.56, 0.0]} s={[0.14, 0.03, 0.01]} c="#000000" line={false} />
-    <mesh position={[0, -0.02, 0.0]}><planeGeometry args={[0.58, 1.02]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
-    <pointLight position={[0, 0, 0.5]} intensity={1.6} decay={1.5} color="#9ccfff" />
-  </group>);
-};
-
-// ===================================================================== мелкий реквизит
-const Cat: React.FC<{ p: V3; rotY?: number }> = ({ p, rotY = 0 }) => {
-  const s = useSec(); const br = 1 + Math.sin(s * 2.2) * 0.04;
-  return (<group position={p} rotation={[0, rotY, 0]}>
-    <mesh position={[0, 0.09, 0]} scale={[1.5, 0.75 * br, 1]} castShadow><sphereGeometry args={[0.12, 18, 12]} /><meshStandardMaterial color="#e46b2b" /></mesh>
-    <mesh position={[0.17, 0.1, 0.03]} castShadow><sphereGeometry args={[0.085, 16, 12]} /><meshStandardMaterial color="#f2a35a" /></mesh>
-    {[-1, 1].map((k) => <mesh key={k} position={[0.17 + k * 0.045, 0.18, 0.03]} rotation={[0, 0, -k * 0.3]}><coneGeometry args={[0.03, 0.06, 4]} /><meshStandardMaterial color="#e46b2b" /></mesh>)}
-    {[-1, 1].map((k) => <Box key={"e" + k} p={[0.17 + k * 0.03, 0.105, 0.11]} s={[0.035, 0.006, 0.004]} c={INK} line={false} />)}
-    <mesh position={[-0.2, 0.05, 0.07]} rotation={[Math.PI / 2, 0, 0.4]}><torusGeometry args={[0.08, 0.022, 8, 16, Math.PI]} /><meshStandardMaterial color="#e46b2b" /></mesh>
-  </group>);
-};
-const Guitar: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0.15 }) => (
-  <group position={p} rotation={[0, 0, rot]}>
-    <mesh position={[0, 0.25, 0]} scale={[1, 1.25, 0.35]} castShadow><sphereGeometry args={[0.2, 20, 14]} /><meshStandardMaterial color="#d64545" /></mesh>
-    <Cyl p={[0, 0.27, 0.07]} r={0.05} h={0.01} c={INK} rot={[Math.PI / 2, 0, 0]} />
-    <Box p={[0, 0.75, 0]} s={[0.06, 0.6, 0.04]} c="#7a4a2c" />
-    <Box p={[0, 1.08, 0]} s={[0.1, 0.12, 0.04]} c={INK} />
-  </group>);
-const PizzaBox: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => (
-  <group position={p} rotation={[0, rot, 0]}>
-    <Box p={[0, 0.025, 0]} s={[0.42, 0.05, 0.42]} c="#d9b98a" />
-    <mesh position={[0, 0.052, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.17, 24, 0, Math.PI * 1.4]} /><meshStandardMaterial color="#f2a83a" /></mesh>
-    {[[0.06, 0.05], [-0.07, 0.03], [0.02, -0.08]].map(([x, z], i) => <Cyl key={i} p={[x, 0.056, z]} r={0.025} h={0.006} c="#c0392b" />)}
-    <Box p={[0, 0.24, -0.21]} s={[0.42, 0.42, 0.02]} c="#d9b98a" rot={[-0.25, 0, 0]} />
-  </group>);
-const ClothesPile: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Box p={[0, 0.05, 0]} s={[0.5, 0.1, 0.4]} c="#2f6fd6" rot={[0, 0.3, 0]} />
-    <Box p={[0.05, 0.12, 0.02]} s={[0.4, 0.06, 0.3]} c="#d64545" rot={[0.1, -0.4, 0.05]} />
-    <Box p={[-0.05, 0.17, -0.02]} s={[0.3, 0.05, 0.25]} c="#f2c230" rot={[-0.1, 0.8, 0]} />
-  </group>);
-const Headphones: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <mesh position={[0, 0.1, 0]}><torusGeometry args={[0.08, 0.012, 8, 24, Math.PI]} /><meshStandardMaterial color="#ff5fa2" /></mesh>
-    {[-1, 1].map((s) => <Cyl key={s} p={[s * 0.08, 0.08, 0]} r={0.04} h={0.035} c="#ff5fa2" rot={[0, 0, Math.PI / 2]} />)}
-  </group>);
-const Glow: React.FC<{ p: V3; s: V3; c: string; k?: number }> = ({ p, s, c, k = 1.6 }) => (
-  <mesh position={p}><boxGeometry args={s} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(k)} toneMapped={false} /></mesh>);
-const Moon: React.FC = () => (<>
-  <mesh position={[-4.3, 2.2, 0.6]}><sphereGeometry args={[0.28, 24, 16]} /><meshBasicMaterial color={[1.5, 1.45, 1.2]} toneMapped={false} /></mesh>
-  {Array.from({ length: 22 }, (_, i) => <mesh key={i} position={[-4.4, 1.0 + ((i * 37) % 19) / 10, -0.6 + ((i * 53) % 29) / 10]}><sphereGeometry args={[0.018, 6, 4]} /><meshBasicMaterial color={[1.4, 1.4, 1.6]} toneMapped={false} /></mesh>)}
-</>);
-// печатает: руки прыгают над клавиатурой
-const typing = (t0: number, t1: number): { handF: K3[]; handB: K3[] } => {
-  const f: K3[] = [], b: K3[] = [];
-  for (let t = t0, i = 0; t < t1; t += 0.14, i++) { f.push([t, -0.16, HIP + 0.22 + (i % 2) * 0.05]); b.push([t, 0.16, HIP + 0.27 - (i % 2) * 0.05]); }
-  return { handF: f, handB: b };
-};
-// трёт тарелку
-const scrub = (t0: number, t1: number): { handF: K3[]; handB: K3[] } => {
-  const f: K3[] = [], b: K3[] = [];
-  for (let t = t0, i = 0; t < t1; t += 0.22, i++) { f.push([t, -0.12 + (i % 2) * 0.08, HIP + 0.24]); b.push([t, 0.14, HIP + 0.24 + (i % 2) * 0.04]); }
-  return { handF: f, handB: b };
-};
-
-// ===================================================================== локации
-// ---------- спальня (глубокая ночь)
-const Bed: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Box p={[0, 0.2, -0.95]} s={[1.6, 0.3, 2.0]} c="#5a3420" />
-    <Box p={[0, 0.7, -1.93]} s={[1.7, 1.1, 0.1]} c="#5a3420" />
-    <Box p={[0, 1.18, -1.9]} s={[1.6, 0.14, 0.12]} c="#6e4128" />
-    <Box p={[0, 0.42, -0.95]} s={[1.52, 0.16, 1.92]} c="#d9d4c8" />
-    {[-0.38, 0.38].map((x, i) => <Box key={x} p={[x, 0.6, -1.72]} s={[0.6, 0.22, 0.3]} c={i ? "#e0b52f" : "#6fb3e6"} rot={[0.35, 0, 0]} />)}
-    <Box p={[0, 0.62, -0.68]} s={[1.58, 0.26, 1.36]} c="#3e4fae" r={0.85} />
-    <Box p={[0, 0.76, -1.3]} s={[1.58, 0.06, 0.16]} c="#d9d4c8" />
-    {[-0.5, 0, 0.5].map((x) => <Box key={x} p={[x, 0.755, -0.6]} s={[0.36, 0.005, 0.9]} c="#5466c2" line={false} />)}
-  </group>);
-const Nightstand: React.FC<{ p: V3; children?: React.ReactNode }> = ({ p, children }) => (
-  <group position={p}>
-    <Box p={[0, 0.27, 0]} s={[0.5, 0.54, 0.42]} c="#8e5a36" />
-    <Box p={[0, 0.36, 0.215]} s={[0.4, 0.14, 0.01]} c="#6e4128" />
-    <Box p={[0, 0.36, 0.23]} s={[0.08, 0.025, 0.02]} c="#c9ccd1" line={false} />
-    <group position={[0, 0.54, 0]}>{children}</group>
-  </group>);
-const BedLamp: React.FC<{ p: V3; on?: boolean }> = ({ p, on = true }) => (
-  <group position={p}>
-    <Cyl p={[0, 0.12, 0]} r={0.05} h={0.24} c="#2f9e9a" />
-    <mesh position={[0, 0.32, 0]} castShadow><cylinderGeometry args={[0.08, 0.13, 0.16, 20, 1, true]} /><meshStandardMaterial color="#f6e3b0" side={THREE.DoubleSide} emissive="#ffb04a" emissiveIntensity={on ? 0.9 : 0} /></mesh>
-    {on ? <pointLight position={[0, 0.3, 0.15]} intensity={1.1} decay={1.7} color="#ffb860" /> : null}
-  </group>);
-const Slipper: React.FC<{ p: V3; rot?: number }> = ({ p, rot = 0 }) => (
-  <group position={p} rotation={[0, rot, 0]}><Box p={[0, 0.03, 0]} s={[0.1, 0.06, 0.24]} c="#ff8fe0" /><Box p={[0, 0.065, -0.04]} s={[0.1, 0.02, 0.1]} c="#f6f3ea" line={false} /></group>);
-const Basket: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Cyl p={[0, 0.18, 0]} r={0.2} h={0.36} c="#a8844e" />
-    <Box p={[0.02, 0.38, 0.02]} s={[0.26, 0.08, 0.22]} c="#2f6fd6" rot={[0.2, 0.4, 0.1]} />
-    <Box p={[-0.06, 0.4, -0.05]} s={[0.2, 0.06, 0.18]} c="#ff5fa2" rot={[-0.2, -0.3, 0.2]} />
-  </group>);
-
-const Bedroom: React.FC<{ sky?: string; clock?: [number, string][]; dawn?: boolean; wall?: React.ReactNode }> = ({ sky = "#03061a", clock = [[0, "1:00 AM"]], dawn = false, wall }) => (<>
-  <Room wall={dawn ? "#3e4a78" : "#28325a"} floor="#3e2b1c" wain={dawn ? "#2c365c" : "#1b2342"} ceil="#2e2e48" sky={sky} />
-  {dawn ? <pointLight position={[-2.6, 1.6, 0.2]} intensity={3.2} decay={1.3} color="#ffb27a" /> : <Moon />}
-  <pointLight position={[-2.4, 1.6, 0.3]} intensity={dawn ? 0 : 0.9} decay={1.5} color="#7d95ff" />
-  {/* светодиодная лента под потолком */}
-  <Glow p={[0.3, 2.93, -1.96]} s={[5.6, 0.03, 0.03]} c="#8e6bd6" k={1.8} />
-  <pointLight position={[0.3, 2.7, -1.6]} intensity={0.8} decay={1.6} color="#a27cff" />
-  <Rug p={[0.3, 0.006, -0.2]} s={[2.6, 1.6]} c="#5a3f9e" /><Rug p={[0.3, 0.008, -0.2]} s={[2.0, 1.1]} c="#c9c2b0" />
-  <Bed p={[0.3, 0, 0]} />
-  <Cat p={[0.75, 0.75, -0.35]} rotY={-0.4} />
-  <Nightstand p={[-0.85, 0, -1.7]}>
-    <BedLamp p={[-0.1, 0, -0.05]} />
-    <AlarmClock p={[0.13, 0, 0.05]} />
-  </Nightstand>
-  <Nightstand p={[1.45, 0, -1.7]}>
-    <BookStack p={[-0.05, 0, 0]} n={3} rot={0.4} />
-    <Mug p={[0.15, 0.13, 0.06]} c="#ff5fa2" />
-    <Glow p={[0.15, 0.03, 0.12]} s={[0.04, 0.04, 0.04]} c="#7cc243" k={2} />
-  </Nightstand>
-  <Flip p={[0.3, 2.25, -1.96]} w={0.9} h={0.3} sz={100} glow={0.9} keys={clock.map(([t, s]) => [t, s, "#0d0b1a", "#2fe0c8"])} />
-  <Frame p={[-0.75, 1.7, -1.97]} w={0.4} h={0.5} bg="#ff5fa2" fg="#ffffff" text="♥" sz={200} />
-  <Frame p={[1.4, 1.65, -1.97]} w={0.5} h={0.36} bg="#3f8a4b" fg="#ffd23f" text="ZZZ" sz={110} />
-  <Frame p={[2.2, 1.85, -1.97]} w={0.55} h={0.75} bg="#14123a" fg="#ff5fa2" text="GG" sz={200} />
-  <Frame p={[-1.45, 2.15, -1.97]} w={0.42} h={0.3} bg="#ffd23f" fg="#1d1f23" text="★" sz={170} />
-  <StringLights y={2.75} z={-1.93} x0={-2.8} x1={2.8} />
-  {/* шторы у окна */}
-  <Box p={[-2.92, 1.4, -0.85]} s={[0.06, 2.4, 0.35]} c="#5a3f9e" />
-  <Box p={[-2.92, 1.4, 1.25]} s={[0.06, 2.4, 0.35]} c="#5a3f9e" />
-  <Box p={[-2.9, 2.62, 0.2]} s={[0.04, 0.04, 2.6]} c="#c9ccd1" line={false} />
-  {/* правый угол: полка, корзина, гитара, одежда */}
-  <Shelf p={[2.75, 0, -0.6]} rotY={-Math.PI / 2} w={0.9} h={1.5} />
-  <Basket p={[2.4, 0, -1.6]} />
-  <Guitar p={[1.95, 0, -1.75]} />
-  <ClothesPile p={[1.7, 0, -0.3]} />
-  <Plant p={[-2.6, 0, -1.6]} h={0.8} />
-  {/* левый угол: стол, ноутбук, наушники, игровое кресло */}
-  <Desk p={[-2.1, 0, -1.55]} w={1.1} />
-  <Laptop p={[-2.1, 0.775, -1.55]} rotY={0.3} />
-  <Headphones p={[-1.75, 0.775, -1.75]} />
-  <Can p={[-1.75, 0.775, -1.4]} c="#2fe0c8" /><Can p={[-1.68, 0.775, -1.6]} c="#7cc243" />
-  <Chair p={[-1.9, 0, -0.95]} rotY={Math.PI + 0.4} c="#d64545" />
-  <WallShelf p={[-2.1, 1.55, -1.88]} w={0.9}><BookStack p={[-0.25, 0.015, 0]} n={3} /><Plant p={[0.28, 0.015, 0]} h={0.25} /></WallShelf>
-  {/* пол: тапки, пицца, банки, носок */}
-  <Slipper p={[-0.35, 0, 0.2]} rot={0.3} /><Slipper p={[-0.15, 0, 0.25]} rot={-0.2} />
-  <PizzaBox p={[-0.95, 0, -0.2]} rot={0.5} />
-  <Can p={[1.1, 0, 0.35]} c="#ff5fa2" down /><Can p={[-0.6, 0, 0.5]} c="#2fe0c8" down />
-  <Box p={[0.9, 0.01, 0.55]} s={[0.12, 0.02, 0.22]} c="#f6f3ea" rot={[0, 0.7, 0]} />
-  {wall}
-</>);
-
-// ---------- офис (день, людно)
-const Printer: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Box p={[0, 0.35, 0]} s={[0.6, 0.7, 0.5]} c="#c9ccd1" />
-    <Box p={[0, 0.78, 0]} s={[0.55, 0.16, 0.45]} c="#e8ecf0" />
-    <Box p={[0, 0.88, 0.1]} s={[0.3, 0.02, 0.25]} c="#f6f3ea" line={false} />
-    <Glow p={[0.2, 0.8, 0.23]} s={[0.04, 0.02, 0.01]} c="#7cc243" k={2} />
-  </group>);
-const Cabinet: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Box p={[0, 0.6, 0]} s={[0.5, 1.2, 0.5]} c="#8d939b" />
-    {[0.25, 0.65, 1.0].map((y) => <Box key={y} p={[0, y, 0.255]} s={[0.15, 0.03, 0.02]} c="#2a2d33" line={false} />)}
-    <BookStack p={[0, 1.2, 0]} n={3} />
-  </group>);
-const CoffeeMachine: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}><Box p={[0, 0.18, -0.03]} s={[0.22, 0.36, 0.22]} c={INK} /><Box p={[0, 0.02, 0.05]} s={[0.22, 0.04, 0.16]} c={INK} />
-    <Mug p={[0, 0.04, 0.06]} c="#f6f3ea" /><Glow p={[0.06, 0.3, 0.085]} s={[0.03, 0.03, 0.01]} c="#d64545" k={2} /></group>);
-const WallTV: React.FC<{ p: V3 }> = ({ p }) => {
-  const tex = React.useMemo(() => canvasTex(512, 288, (g) => {
-    g.fillStyle = "#14123a"; g.fillRect(0, 0, 512, 288);
-    const h = [60, 90, 70, 140, 120, 190, 230]; h.forEach((v, i) => { g.fillStyle = i === 6 ? "#7cc243" : "#2fe0c8"; g.fillRect(40 + i * 64, 250 - v, 44, v); });
-    g.fillStyle = "#ffffff"; g.font = "900 34px Arial Black, Arial"; g.fillText("SALES ↑", 30, 44);
+// вид в окно из прихожей: пустой снежный двор
+const YardWindow: React.FC<{ p: V3 }> = ({ p }) => {
+  const tex = React.useMemo(() => canvasTex(512, 512, (g) => {
+    const b = g.createLinearGradient(0, 0, 0, 360); b.addColorStop(0, "#0b1440"); b.addColorStop(1, "#33509a"); g.fillStyle = b; g.fillRect(0, 0, 512, 512);
+    g.fillStyle = "#fff"; for (let i = 0; i < 40; i++) g.fillRect((i * 137) % 512, (i * 71) % 250, 3, 3);
+    g.beginPath(); g.arc(400, 90, 38, 0, 7); g.fillStyle = "#fff6d0"; g.fill();
+    g.fillStyle = "#132a3a"; for (const [x, k] of [[60, 1], [170, 0.7], [470, 0.9]]) { g.beginPath(); g.moveTo(x, 330 - 190 * k); g.lineTo(x - 70 * k, 345); g.lineTo(x + 70 * k, 345); g.fill(); }
+    g.fillStyle = "#b9cdf5"; g.beginPath(); g.moveTo(0, 345); g.quadraticCurveTo(250, 310, 512, 350); g.lineTo(512, 512); g.lineTo(0, 512); g.fill();
   }), []);
-  return (<group position={p}><Box p={[0, 0, -0.03]} s={[1.0, 0.6, 0.04]} c={INK} />
-    <mesh position={[0, 0, 0]}><planeGeometry args={[0.92, 0.52]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh></group>);
+  return (<group position={p}>
+    <Box p={[0, 0, -0.02]} s={[1.14, 1.14, 0.06]} c="#e9e2cf" />
+    <mesh position={[0, 0, 0.015]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tex} /></mesh>
+    <Box p={[0, 0, 0.03]} s={[0.04, 1, 0.03]} c="#e9e2cf" /><Box p={[0, 0, 0.03]} s={[1, 0.04, 0.03]} c="#e9e2cf" />
+    <Box p={[0, -0.6, 0.08]} s={[1.3, 0.05, 0.2]} c="#e9e2cf" />
+    {[-0.68, 0.68].map((x) => <Box key={x} p={[x, 0, 0.07]} s={[0.26, 1.4, 0.06]} c="#7a3f8e" />)}
+    <Box p={[0, 0.74, 0.07]} s={[1.75, 0.04, 0.04]} c="#c8a24a" line={false} />
+  </group>);
 };
-const Office: React.FC<{ wall?: React.ReactNode }> = ({ wall }) => (<>
-  <Room wall="#94baf0" floor="#5a6d7a" wain="#5f8fd6" ceil="#e9e2cf" sky="#cfeaff" />
-  <pointLight position={[0.2, 2.2, 0.8]} intensity={2.4} decay={1.2} color="#fff2dc" />
-  {[-1.4, 0.0, 1.4].map((x) => <Glow key={x} p={[x, 2.96, -0.6]} s={[1.0, 0.03, 0.2]} c="#ffffff" k={1.1} />)}
-  <Rug p={[0, 0.006, -0.3]} s={[3.6, 1.6]} c="#4c5f6b" />
-  {/* стол героя */}
-  <Desk p={[-0.6, 0, -1.3]} w={1.4} />
-  <Monitor p={[-0.75, 0.775, -1.45]} screen="#3d7bd6" />
-  <Box p={[-0.75, 0.785, -1.18]} s={[0.4, 0.02, 0.13]} c="#2a2d33" />
-  <Mug p={[-0.15, 0.775, -1.25]} c="#f2c230" />
-  <BookStack p={[-1.15, 0.775, -1.35]} n={3} rot={0.3} />
-  <Plant p={[-0.05, 0.775, -1.5]} h={0.3} />
-  {/* стол коллеги справа */}
-  <Desk p={[1.9, 0, -1.5]} w={1.2} />
-  <Monitor p={[1.9, 0.775, -1.65]} screen="#7cc243" />
-  <Box p={[2.3, 0.79, -1.4]} s={[0.25, 0.03, 0.32]} c="#f6f3ea" rot={[0, 0.3, 0]} />
-  {/* стол коллеги слева */}
-  <Desk p={[-2.2, 0, -0.6]} rotY={Math.PI / 2} w={1.2} />
-  <Monitor p={[-2.35, 0.775, -0.6]} rotY={Math.PI / 2} screen="#ff8fe0" />
-  <Shelf p={[-2.75, 0, -1.6]} rotY={Math.PI / 2} w={0.7} h={1.6} />
-  <Printer p={[2.5, 0, -0.4]} />
-  <Cabinet p={[0.15, 0, -1.7]} />
-  <group position={[0.75, 0, -1.75]}>
-    <Box p={[0, 0.45, 0]} s={[0.32, 0.9, 0.32]} c="#e8ecf0" />
-    <Cyl p={[0, 1.08, 0]} r={0.13} h={0.36} c="#8fd3ff" rough={0.1} />
-  </group>
-  <Box p={[1.3, 0.4, -1.8]} s={[0.4, 0.8, 0.35]} c="#b8784a" />
-  <CoffeeMachine p={[1.3, 0.8, -1.8]} />
-  <Plant p={[2.65, 0, -1.0]} h={0.9} /><Plant p={[-1.4, 0, -1.7]} h={0.7} />
-  <Cyl p={[-0.05, 0.15, -1.0]} r={0.11} h={0.3} c="#5a5f73" />
-  <Clock p={[-0.9, 2.35, -1.98]} hh={9} mm={0} />
-  <WallTV p={[1.75, 2.15, -1.96]} />
-  <Sign p={[-1.9, 2.3, -1.97]} w={0.7} h={0.3} text="DEADLINE" bg="#d64545" fg="#ffffff" glow={0.3} sz={64} />
-  {[["#ffd23f", "!", -1.3, 1.25, 0.1], ["#ff8fe0", "$", -1.12, 1.32, -0.12], ["#7cc243", "?", -0.94, 1.22, 0.05], ["#8fd3ff", "!!", -1.2, 1.08, 0.08]].map(([c, t, x, y, r], i) =>
-    <group key={i} position={[x as number, y as number, -1.965]} rotation={[0, 0, r as number]}><Sign p={[0, 0, 0]} w={0.16} h={0.16} text={t as string} bg={c as string} fg="#1d1f23" glow={0.15} sz={120} /></group>)}
-  {wall}
-</>);
+const TableLamp: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (
+  <group position={p}><Cyl p={[0, 0.13, 0]} r={0.05} h={0.26} c="#2f9e9a" />
+    <mesh position={[0, 0.34, 0]}><cylinderGeometry args={[0.09, 0.15, 0.18, 20, 1, true]} /><meshStandardMaterial color="#f6e3b0" side={THREE.DoubleSide} emissive="#ffb04a" emissiveIntensity={0.9 * k} /></mesh>
+    <pointLight position={[0, 0.35, 0.25]} intensity={2.6 * k} decay={1.4} color="#ffb860" /></group>);
 
-// ---------- кухня (вечер)
-const Plate: React.FC<{ p: V3; c?: string }> = ({ p, c = "#f6f3ea" }) => <Cyl p={p} r={0.11} h={0.018} c={c} />;
-const Microwave: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <Box p={[0, 0.16, 0]} s={[0.52, 0.32, 0.36]} c="#e8ecf0" r={0.35} />
-    <Box p={[-0.06, 0.16, 0.181]} s={[0.34, 0.24, 0.01]} c={INK} line={false} />
-    <Glow p={[0.18, 0.25, 0.185]} s={[0.08, 0.03, 0.005]} c="#7cc243" k={1.8} />
-  </group>);
-const Toaster: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}><Box p={[0, 0.1, 0]} s={[0.26, 0.2, 0.16]} c="#c9ccd1" metal={0.4} r={0.3} />
-    {[-0.05, 0.05].map((x) => <Box key={x} p={[x, 0.2, 0]} s={[0.03, 0.01, 0.11]} c={INK} line={false} />)}
-    <Box p={[0.05, 0.25, 0]} s={[0.02, 0.1, 0.09]} c="#d99a4e" line={false} /></group>);
-const FruitBowl: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}>
-    <mesh position={[0, 0.04, 0]} scale={[1, 0.45, 1]}><sphereGeometry args={[0.15, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /><meshStandardMaterial color="#f6f3ea" side={THREE.DoubleSide} /></mesh>
-    <Ball p={[-0.05, 0.07, 0.02]} r={0.05} c="#d64545" /><Ball p={[0.05, 0.07, -0.02]} r={0.05} c="#e46b2b" />
-    <Ball p={[0.0, 0.08, 0.06]} r={0.045} c="#7cc243" /><Ball p={[0.01, 0.13, -0.01]} r={0.045} c="#d64545" />
-  </group>);
-const Carton: React.FC<{ p: V3; c: string; text: string; s?: V3 }> = ({ p, c, text, s = [0.12, 0.24, 0.08] }) => (
-  <group position={p}><Box p={[0, s[1] / 2, 0]} s={s} c="#f6f3ea" />
-    <Sign p={[0, s[1] * 0.5, s[2] / 2 + 0.002]} w={s[0] * 0.95} h={s[1] * 0.4} text={text} bg={c} fg="#ffffff" glow={0.25} sz={60} /></group>);
-const Kitchen: React.FC<{ wall?: React.ReactNode }> = ({ wall }) => (<>
-  <Room wall="#f0d9a8" floor="#3f6f8f" wain="#e6c27a" ceil="#efe6d2" sky="#ff9f6b" />
-  <pointLight position={[0.2, 2.2, 0.8]} intensity={2.4} decay={1.2} color="#ffe2c0" />
-  <pointLight position={[-2.6, 1.6, 0.2]} intensity={1.6} decay={1.4} color="#ff9f6b" />
-  {/* столешница */}
-  <Box p={[-0.9, 0.45, -1.65]} s={[3.2, 0.9, 0.65]} c="#3f8a4b" />
-  {[-2.2, -1.6, -1.0, -0.4, 0.2].map((x) => <Box key={x} p={[x, 0.75, -1.32]} s={[0.12, 0.02, 0.02]} c="#c9ccd1" line={false} />)}
-  <Box p={[-0.9, 0.92, -1.65]} s={[3.25, 0.05, 0.7]} c="#f6f3ea" />
-  <Box p={[-0.6, 0.93, -1.65]} s={[0.6, 0.02, 0.45]} c="#9aa3ad" metal={0.6} line={false} />
-  <Cyl p={[-0.6, 1.1, -1.88]} r={0.015} h={0.34} c="#9aa3ad" />
-  <Box p={[-0.6, 1.26, -1.8]} s={[0.03, 0.03, 0.18]} c="#9aa3ad" line={false} />
-  {/* сушилка для посуды и губка */}
-  <Box p={[-0.05, 0.96, -1.7]} s={[0.36, 0.04, 0.26]} c="#c9ccd1" />
-  {[0, 1, 2, 3].map((i) => <Cyl key={i} p={[-0.17 + i * 0.08, 1.06, -1.7]} r={0.09} h={0.01} c={["#8fd3ff", "#f6f3ea", "#ffd23f", "#f6f3ea"][i]} rot={[0, 0, Math.PI / 2]} />)}
-  <Box p={[-0.95, 0.96, -1.5]} s={[0.1, 0.04, 0.06]} c="#ffd23f" />
-  {/* холодильник справа */}
-  <Box p={[1.5, 0.95, -1.6]} s={[0.8, 1.9, 0.7]} c="#e8ecf0" r={0.35} />
-  <Box p={[1.18, 1.25, -1.24]} s={[0.04, 0.5, 0.04]} c="#9aa3ad" metal={0.6} />
-  {[[1.35, 1.6, "#d64545"], [1.6, 1.5, "#ffd23f"], [1.45, 1.2, "#2f6fd6"], [1.7, 1.75, "#7cc243"]].map(([x, y, c], i) => <Box key={i} p={[x as number, y as number, -1.24]} s={[0.06, 0.06, 0.015]} c={c as string} line={false} />)}
-  <Sign p={[1.5, 1.42, -1.24]} w={0.24} h={0.16} text="MILK!" bg="#ffd23f" fg="#1d1f23" glow={0.2} sz={60} />
-  <Carton p={[1.3, 1.9, -1.6]} c="#e46b2b" text="CEREAL" s={[0.2, 0.28, 0.08]} />
-  <Carton p={[1.65, 1.9, -1.6]} c="#8e6bd6" text="OATS" s={[0.16, 0.24, 0.08]} />
-  {/* верхние шкафы, плита, техника */}
-  {[-2.1, -1.4, -0.7, 0.0].map((x) => <Box key={x} p={[x, 2.0, -1.8]} s={[0.66, 0.6, 0.35]} c="#f6f3ea" />)}
-  {[-0.3, 0.1].map((x) => [-1.75, -1.5].map((z) => <Cyl key={x + "" + z} p={[-1.8 + x, 0.95, z]} r={0.08} h={0.01} c={INK} />))}
-  <Cyl p={[-1.7, 1.03, -1.75]} r={0.1} h={0.16} c="#c9ccd1" rough={0.3} />
-  <Box p={[-1.85, 1.6, -1.8]} s={[0.7, 0.12, 0.4]} c="#c9ccd1" metal={0.5} r={0.3} />
-  <Microwave p={[-2.3, 0.945, -1.72]} />
-  <Toaster p={[0.35, 0.945, -1.75]} />
-  <Cyl p={[0.6, 1.05, -1.75]} r={0.08} h={0.2} c="#d64545" />
-  <Mug p={[0.35, 0.945, -1.45]} c="#2f6fd6" /><Mug p={[0.55, 0.945, -1.5]} c="#ff5fa2" />
-  <Cyl p={[-1.2, 1.07, -1.85]} r={0.06} h={0.25} c="#f6f3ea" />
-  <WallShelf p={[-0.55, 1.5, -1.88]} w={0.8}>
-    {[0, 1, 2, 3, 4].map((i) => <group key={i}><Cyl p={[-0.3 + i * 0.15, 0.07, 0]} r={0.035} h={0.11} c="#f6f3ea" /><Cyl p={[-0.3 + i * 0.15, 0.135, 0]} r={0.037} h={0.025} c={["#d64545", "#3f8a4b", "#f2c230", "#8e6bd6", "#e46b2b"][i]} /></group>)}
-  </WallShelf>
-  <Clock p={[0.65, 2.35, -1.98]} hh={8} mm={0} />
-  <Sign p={[-2.3, 1.55, -1.97]} w={0.5} h={0.66} text="EAT" bg="#d64545" fg="#ffffff" glow={0.2} sz={140} />
-  <Plant p={[-2.6, 0.945, -1.55]} h={0.35} />
-  <Plant p={[2.6, 0, -1.5]} h={0.8} />
-  {/* обеденный стол и табуреты */}
-  <Box p={[1.4, 0.72, -0.35]} s={[0.9, 0.04, 0.6]} c="#b8784a" />
-  <Box p={[1.4, 0.36, -0.35]} s={[0.06, 0.72, 0.06]} c="#7a4a2c" line={false} />
-  <FruitBowl p={[1.3, 0.74, -0.35]} />
-  <Mug p={[1.65, 0.74, -0.25]} c="#f2c230" />
-  {[1.0, 1.8].map((x) => <group key={x}><Cyl p={[x, 0.5, 0.05]} r={0.15} h={0.04} c="#d64545" /><Cyl p={[x, 0.25, 0.05]} r={0.02} h={0.5} c={INK} /></group>)}
-  <Cyl p={[2.1, 0.22, -1.1]} r={0.14} h={0.44} c="#9aa3ad" rough={0.3} />
-  <Rug p={[-0.4, 0.006, -0.5]} s={[1.8, 1.0]} c="#ffd23f" />
-  {wall}
-</>);
-const DishPile: React.FC<{ p: V3; at: number[] }> = ({ p, at }) => {
-  const s = useSec();
-  const cs = ["#f6f3ea", "#8fd3ff", "#ffd23f", "#f6f3ea", "#ff8fe0", "#f6f3ea", "#7cc243", "#f6f3ea", "#8fd3ff", "#f6f3ea"];
-  return <group position={p}>{cs.map((c, i) => {
-    const t = at[Math.min(at.length - 1, Math.floor(i / 2))] + (i % 2) * 0.15;
-    const k = i < 3 ? 1 : s >= t ? bonkAt(s, t, 0.5) : 0.0001;
-    return <group key={i} position={[((i * 37) % 5 - 2) * 0.012, i * 0.03, 0]} rotation={[((i % 3) - 1) * 0.08, 0, 0]} scale={[k, k, k]}><Plate p={[0, 0, 0]} c={c} /></group>;
-  })}
-    <Cyl p={[0.18, 0.08, 0.05]} r={0.04} h={0.16} c="#d64545" /><Cyl p={[-0.16, 0.06, -0.05]} r={0.04} h={0.12} c="#2f6fd6" />
-  </group>;
+// ===================================================================== прихожая
+const Hall: React.FC<{ hits?: number[]; note?: boolean; lamp?: (s: number) => number; children?: React.ReactNode }> = ({ hits = [], note = true, lamp, children }) => {
+  const s = useSec(); const j = knock(s, hits); const k = lamp ? lamp(s) : 1;
+  return (<>
+    <Room wall="#3f6b78" floor="#5a3a26" wain="#2b4a58" ceil="#3a4258" window={false} />
+    <FrontDoor p={[0.75, 0, -1.93]} jolt={j} note={note} hole />
+    <Box p={[0.75, 0.012, -1.35]} s={[1.0, 0.02, 0.55]} c="#8a6a3a" />
+    <Sign p={[0.75, 0.026, -1.35]} w={0.01} h={0.01} text="" bg="#8a6a3a" fg="#000" />
+    <YardWindow p={[-1.02, 1.5, -1.96]} />
+    <Clock p={[2.0, 2.2, -1.97]} hh={3} mm={0} r={0.2} />
+    {/* вешалка с одеждой и обувь */}
+    <Box p={[2.1, 1.62, -1.95]} s={[0.9, 0.08, 0.05]} c="#7a4a2c" />
+    {[["#d99a2e", 1.82], ["#3f8a4b", 2.12], ["#8e6bd6", 2.4]].map(([c, x], i) => <Box key={i} p={[x as number, 1.2 - (i % 2) * 0.04, -1.86]} s={[0.24, 0.78, 0.12]} c={c as string} rot={[0, 0, (i - 1) * 0.04]} />)}
+    {[1.75, 1.92, 2.2, 2.37].map((x, i) => <Box key={x} p={[x, 0.05, -1.65]} s={[0.11, 0.1, 0.26]} c={i < 2 ? "#d64545" : "#2f6fd6"} rot={[0, (i % 2 ? 1 : -1) * 0.08, 0]} />)}
+    {/* комод под окном */}
+    <Box p={[-0.95, 0.36, -1.72]} s={[1.3, 0.72, 0.42]} c="#8e5a36" />
+    {[-1.27, -0.63].flatMap((x) => [0.22, 0.52].map((y) => <React.Fragment key={x + "_" + y}><Box p={[x, y, -1.5]} s={[0.56, 0.25, 0.015]} c="#a56c43" /><Ball p={[x, y, -1.48]} r={0.02} c="#f2c230" /></React.Fragment>))}
+    <TableLamp p={[-1.42, 0.72, -1.7]} k={k} />
+    <Plant p={[-0.45, 0.72, -1.75]} h={0.28} />
+    <Box p={[-0.95, 0.76, -1.66]} s={[0.22, 0.06, 0.28]} c="#d64545" rot={[0, 0.3, 0]} /><Box p={[-0.95, 0.81, -1.66]} s={[0.2, 0.04, 0.25]} c="#f2c230" rot={[0, -0.1, 0]} />
+    {/* фото, список, зеркало, полка, цветок, ковёр, зонт */}
+    <Paper p={[-0.02, 1.5, -1.95]} w={0.25} h={0.36} lines={LIST} size={118} bg="#f6f3ea" rot={0.03} />
+    <Sign p={[-2.1, 1.9, -1.97]} w={0.42} h={0.52} text="♥" bg="#e46b2b" fg="#fff3d8" glow={0.2} sz={200} />
+    <Sign p={[-2.55, 1.6, -1.97]} w={0.3} h={0.36} text="ME" bg="#2fe0c8" fg="#14123a" glow={0.2} sz={190} />
+    <Shelf p={[-2.78, 0, -0.8]} rotY={Math.PI / 2} w={1.0} h={1.8} />
+    <Plant p={[-2.25, 0, -1.65]} h={0.8} />
+    <Cyl p={[1.5, 0.22, -1.75]} r={0.1} h={0.44} c="#2f6fd6" /><Box p={[1.52, 0.5, -1.75]} s={[0.03, 0.7, 0.03]} c="#ff5fa2" rot={[0, 0, -0.12]} line={false} />
+    <Bench p={[2.65, 0, -0.5]} rotY={-Math.PI / 2} w={1.2} c="#a56c43" />
+    <Box p={[0, 0.006, -0.5]} s={[3.0, 0.01, 1.2]} c="#7a3f8e" line={false} /><Box p={[0, 0.009, -0.5]} s={[2.6, 0.01, 0.85]} c="#c98a4e" line={false} />
+    <pointLight position={[0.9, 2.3, 0.4]} intensity={2.4 * k} decay={1.3} color="#ffcf90" />
+    {children}
+  </>);
 };
+
+// ===================================================================== улица
+const Snowfall: React.FC<{ n?: number }> = ({ n = 110 }) => {
+  const s = useSec();
+  return <>{Array.from({ length: n }, (_, i) => {
+    const y = 3.4 - ((s * (0.35 + (i % 5) * 0.07) + i * 0.317) % 3.4);
+    return <mesh key={i} position={[-3.2 + ((i * 0.6180339) % 1) * 6.4 + Math.sin(s + i) * 0.08, y, -0.9 + ((i * 0.4142135) % 1) * 1.7]}><sphereGeometry args={[0.012 + (i % 3) * 0.004, 6, 5]} /><meshBasicMaterial color="#ffffff" /></mesh>;
+  })}</>;
+};
+const Tree: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (
+  <group position={p} scale={[k, k, k]}><Cyl p={[0, 0.25, 0]} r={0.1} h={0.5} c="#5a3a26" />
+    {[0, 1, 2].map((i) => <group key={i}><Cyl p={[0, 0.8 + i * 0.5, 0]} r={0.75 - i * 0.18} r2={0.05} h={0.8} c="#1f5a4a" n={9} /><Cyl p={[0, 1.02 + i * 0.5, 0]} r={0.36 - i * 0.09} r2={0.05} h={0.4} c={SNOW} n={9} /></group>)}</group>);
+const Sky: React.FC<{ z: number }> = ({ z }) => (<>
+  {Array.from({ length: 60 }, (_, i) => <mesh key={i} position={[-8 + ((i * 0.618) % 1) * 16, 1.8 + ((i * 0.414) % 1) * 7, z]}><sphereGeometry args={[0.025, 5, 4]} /><meshBasicMaterial color="#ffffff" /></mesh>)}
+  <mesh position={[2.8, 5.0, z]}><sphereGeometry args={[0.5, 24, 16]} /><meshBasicMaterial color={[1.3, 1.25, 1.05]} toneMapped={false} /></mesh>
+</>);
+const Fence: React.FC<{ z: number }> = ({ z }) => (<>
+  {Array.from({ length: 19 }, (_, i) => <React.Fragment key={i}><Box p={[-4 + i * 0.44, 0.4, z]} s={[0.13, 0.8, 0.05]} c="#c9b79a" /><Box p={[-4 + i * 0.44, 0.83, z]} s={[0.16, 0.06, 0.09]} c="#f4f8ff" line={false} /></React.Fragment>)}
+  <Box p={[0, 0.55, z - 0.04]} s={[8.4, 0.08, 0.04]} c="#a8947a" /></>);
+const StreetLight: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}><Box p={[0, 1.3, 0]} s={[0.08, 2.6, 0.08]} c="#2a2d33" /><Box p={[0.18, 2.6, 0]} s={[0.45, 0.06, 0.08]} c="#2a2d33" /><Glow p={[0.34, 2.53, 0]} s={[0.2, 0.06, 0.14]} c="#ffd890" /><pointLight position={[0.34, 2.3, 0.1]} intensity={6} decay={1.4} color="#ffcf80" /></group>);
+const WARM = "#f0b060";
+// фасад (стена z = −1.2): дверь слева, настоящее окно справа, за ним тёплая прихожая
+const Outside: React.FC<{ open?: number; jolt?: number; inside?: React.ReactNode; children?: React.ReactNode }> = ({ open = 0, jolt = 0, inside, children }) => {
+  const Z = -1.2, c = "#4f6f9e";
+  return (<>
+    <Box p={[0, -0.05, 0.5]} s={[14, 0.1, 9]} c={SNOW} line={false} r={0.95} />
+    {/* стена с проёмами: дверь x −1.3…−0.2, окно x 0.2…1.5, y 0.7…1.85 */}
+    <Box p={[-2.3, 1.45, Z]} s={[2.0, 2.9, 0.14]} c={c} /><Box p={[-0.75, 2.6, Z]} s={[1.1, 0.6, 0.14]} c={c} line={false} />
+    <Box p={[0.0, 1.45, Z]} s={[0.4, 2.9, 0.14]} c={c} line={false} /><Box p={[2.5, 1.45, Z]} s={[2.0, 2.9, 0.14]} c={c} />
+    <Box p={[0.85, 0.35, Z]} s={[1.3, 0.7, 0.14]} c={c} line={false} /><Box p={[0.85, 2.375, Z]} s={[1.3, 1.05, 0.14]} c={c} line={false} />
+    {Array.from({ length: 8 }, (_, i) => <React.Fragment key={i}><Box p={[-2.35, 0.3 + i * 0.36, Z + 0.075]} s={[1.9, 0.015, 0.01]} c="#3a5580" line={false} /><Box p={[2.55, 0.3 + i * 0.36, Z + 0.075]} s={[1.9, 0.015, 0.01]} c="#3a5580" line={false} /></React.Fragment>)}
+    {/* рама окна, подоконник со снегом, ставни */}
+    <Box p={[0.85, 1.275, Z + 0.06]} s={[0.04, 1.15, 0.04]} c="#f6f3ea" line={false} />
+    {[0.18, 1.52].map((x) => <Box key={x} p={[x, 1.275, Z + 0.07]} s={[0.07, 1.25, 0.08]} c="#f6f3ea" />)}<Box p={[0.85, 1.88, Z + 0.07]} s={[1.42, 0.07, 0.08]} c="#f6f3ea" />
+    <Box p={[0.85, 0.67, Z + 0.13]} s={[1.5, 0.06, 0.2]} c="#f6f3ea" /><Ball p={[0.85, 0.71, Z + 0.14]} r={0.1} s={[6.8, 0.5, 0.9]} c="#f4f8ff" />
+    <Box p={[1.78, 1.275, Z + 0.09]} s={[0.36, 1.2, 0.05]} c="#b5382f" />
+    {/* крыша, сосульки, фонарь, номер, веранда */}
+    <Box p={[0, 2.98, Z + 0.35]} s={[7.2, 0.14, 1.0]} c="#4a3340" /><Box p={[0, 3.1, Z + 0.35]} s={[7.2, 0.14, 1.02]} c="#f4f8ff" line={false} />
+    {Array.from({ length: 16 }, (_, i) => <Cyl key={i} p={[-3.0 + i * 0.4, 2.82 - (i % 3) * 0.03, Z + 0.82]} r={0.003} r2={0.025} h={0.18 + (i % 3) * 0.08} c="#cfe6ff" n={6} />)}
+    <Box p={[-0.02, 1.8, Z + 0.12]} s={[0.1, 0.2, 0.1]} c={INK} /><Glow p={[-0.02, 1.79, Z + 0.14]} s={[0.07, 0.13, 0.09]} c="#ffd27a" /><pointLight position={[-0.02, 1.85, Z + 0.55]} intensity={2.6} decay={1.4} color="#ffc070" />
+    <Sign p={[-1.62, 1.6, Z + 0.09]} w={0.26} h={0.2} text="13" bg="#f6f3ea" fg={INK} glow={0.2} sz={280} />
+    <Box p={[-0.75, 0.04, Z + 0.5]} s={[1.6, 0.1, 0.9]} c="#8e5a36" /><Box p={[-0.75, 0.1, Z + 0.42]} s={[0.8, 0.02, 0.4]} c="#8a6a3a" />
+    <FrontDoor p={[-0.75, 0.05, Z]} open={open} jolt={jolt} />
+    {/* внутри */}
+    <Box p={[0, 1.4, -3.1]} s={[6, 2.9, 0.1]} c={WARM} e="#d98a3a" ei={0.35} /><Box p={[0, -0.02, -2.2]} s={[6, 0.06, 1.8]} c="#7a4a2c" line={false} />
+    <Sign p={[0.45, 1.75, -3.03]} w={0.34} h={0.34} text="♥" bg="#e46b2b" fg="#fff3d8" glow={0.3} sz={320} /><Shelf p={[1.55, 0, -2.85]} w={0.9} h={1.8} />
+    <pointLight position={[0.6, 2.2, -2.0]} intensity={5} decay={1.2} color="#ffc070" />
+    {inside}
+    {/* двор */}
+    <Tree p={[-3.1, 0, -0.6]} k={1.1} /><Tree p={[3.3, 0, -0.4]} k={1.25} />
+    <Ball p={[2.5, 0.05, -0.6]} r={0.4} s={[1.5, 0.6, 1]} c={SNOW} /><Ball p={[-2.1, 0.02, -0.7]} r={0.35} s={[1.4, 0.6, 1]} c={SNOW} />
+    {/* снеговик */}
+    <group position={[2.35, 0, -0.15]}><Ball p={[0, 0.24, 0]} r={0.27} c="#f4f8ff" /><Ball p={[0, 0.62, 0]} r={0.19} c="#f4f8ff" /><Cyl p={[0, 0.6, 0.24]} r={0.03} r2={0.004} h={0.16} c="#e46b2b" rot={[Math.PI / 2, 0, 0]} />
+      {[-0.06, 0.06].map((x) => <Ball key={x} p={[x, 0.68, 0.17]} r={0.02} c={INK} />)}<Cyl p={[0, 0.84, 0]} r={0.14} h={0.16} c={INK} /><Cyl p={[0, 0.77, 0]} r={0.21} h={0.02} c={INK} /><Box p={[0, 0.46, 0.1]} s={[0.34, 0.07, 0.24]} c="#d64545" line={false} /></group>
+    <Snowfall />
+    {children}
+  </>);
+};
+// двор глазами того, кто смотрит в глазок
+const YardView: React.FC = () => (<>
+  <Box p={[0, -0.05, -3]} s={[18, 0.1, 14]} c={SNOW} line={false} r={0.95} />
+  <Box p={[0, 0.02, 0.2]} s={[1.6, 0.1, 1.0]} c="#8e5a36" />
+  <Fence z={-3.2} /><Sky z={-9} /><Tree p={[-2.4, 0, -4.2]} k={1.5} /><Tree p={[2.7, 0, -4.6]} k={1.7} /><Tree p={[-4.3, 0, -5]} k={1.8} />
+  <StreetLight p={[1.5, 0, -2.7]} />
+  <Box p={[-1.3, 0.5, -2.4]} s={[0.07, 1.0, 0.07]} c="#7a4a2c" /><Box p={[-1.3, 1.05, -2.4]} s={[0.3, 0.24, 0.4]} c="#d64545" /><Ball p={[-1.3, 1.18, -2.4]} r={0.15} s={[1.1, 0.4, 1.3]} c="#f4f8ff" />
+  <pointLight position={[0.3, 1.9, 1.0]} intensity={2.6} decay={1.4} color="#ffc070" /><Snowfall n={80} />
+</>);
+const Peephole: React.FC = () => (<AbsoluteFill style={{ background: "radial-gradient(circle 620px at 50% 43%, rgba(0,0,0,0) 72%, rgba(20,10,4,0.65) 86%, #050306 97%)" }} />);
 
 // ===================================================================== герои
-const LOOK_H = { body: "#e46b2b", hair: "spiky" as const };
-const LOOK_BOSS = { body: "#20354f", hair: "slick" as const, tie: "#d64545", lanyard: true };
-const HERO_BED: V3 = [0.3, 0.32, -1.38];
-const phoneAt = (x: number): V3 => [x - 0.0, HERO_BED[1] + HIP + 0.26, HERO_BED[2] + 0.12];
-const holdKeys = (t0: number): { handF: K3[]; handB: K3[] } => ({ handF: [[t0, ...HOLD_F]], handB: [[t0, ...HOLD_B]] });
-// лёгкое покачивание корпуса, чтобы герой «жил»
-const sway = (t0: number, t1: number, a = 0.06): K3[] => Array.from({ length: Math.ceil((t1 - t0) / 1.1) + 1 }, (_, i) => [t0 + i * 1.1, (i % 2 ? 1 : -1) * a, 0] as K3);
+const ME = { body: "#6fb3e6", hair: "spiky" as const, stripes: "#f6f3ea" };
+const MUG = "#ff5fa2";
+const CUP: [number, number] = [-0.2, HIP + 0.3];
+const D = (as: Actor[]) => as.map((a, i) => <Doodle key={i} a={a} />);
+const still = (t: number, p: [number, number]): K3[] => [[t, ...p]];
+// стучит правой рукой: короткие удары
+const knocking = (hits: number[], x = 0.34, z = HIP + 0.62): K3[] => [[hits[0] - 0.4, ...REST_B], ...hits.flatMap((h) => [[h - 0.12, x - 0.1, z - 0.02], [h, x, z], [h + 0.1, x - 0.1, z - 0.02]] as K3[])];
 
-type Shot = { t0: number; t1: number; cam: CamKey[]; focus: V3; light?: LightPreset; bg?: string; blur?: number; body: React.ReactNode };
-
-const S1: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, ...holdKeys(0), lean: sway(0, 5),
-  expr: [[0, "blank"], [1.36, "nervous"], [2.3, "blank"], [3.08, "realize"], [3.6, "grin"], [4.0, "laugh"]] };
-const S2: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, handB: [[4.3, ...HOLD_B]], lean: sway(4.3, 12.3),
-  handF: [[4.3, ...HOLD_F], [7.0, ...HOLD_F], [7.15, -0.3, HEAD_Z + 0.05], [7.9, -0.3, HEAD_Z + 0.05], [8.1, ...HOLD_F]] as K3[],
-  expr: [[4.3, "smug"], [6.48, "proud"], [7.12, "grin"], [8.4, "smug"], [9.1, "laugh"], [9.96, "blank"], [10.6, "realize"], [11.28, "blank"]], talk: [[7.12, 7.9]] };
-const S3: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, handB: [[11.6, ...HOLD_B]], lean: sway(11.6, 17, 0.04),
-  handF: [[11.6, ...HOLD_F], [12.3, ...HOLD_F], [12.45, -0.3, HEAD_Z + 0.02], [13.3, -0.3, HEAD_Z + 0.02], [13.5, ...HOLD_F]] as K3[],
-  expr: [[11.6, "blank"], [12.4, "stern"], [13.4, "nervous"], [14.36, "shock"], [15.2, "realize"], [16.0, "nervous"]] };
-const S4: Actor = { pos: [-0.45, 0, -0.6], seed: 1, look: LOOK_H, lean: sway(16.2, 22, 0.04),
-  expr: [[16.2, "neutral"], [17.4, "blank"], [18.1, "nervous"], [18.9, "stern"], [19.34, "shock"], [20.1, "nervous"], [20.58, "realize"], [21.3, "blank"]] };
-const S4_BOSS: Actor = { pos: [0.45, 0, -0.5], seed: 3, look: LOOK_BOSS,
-  expr: [[16.2, "stern"], [18.1, "stern"], [19.0, "smug"], [20.0, "stern"], [21.0, "smug"]],
-  handF: pointKeys(18.2, -0.9, 0.4, 1.6, "f"), talk: [[18.1, 19.2]] };
-const S4_C1: Actor = { pos: [1.2, 0, -1.2], seed: 5, look: { body: "#d65a7a", hair: "long" },
-  expr: [[16.2, "neutral"], [17.8, "blank"], [19.4, "nervous"], [20.9, "neutral"]], ...typing(16.2, 22) };
-const S4_C2: Actor = { pos: [-1.1, 0, -1.0], seed: 7, look: { body: "#6aa84f", hair: "bowl" },
-  expr: [[16.2, "blank"], [18.5, "smug"], [20.3, "blank"]], ...typing(16.2, 22) };
-const S5: Actor = { pos: [0.3, 0, -0.95], seed: 1, look: LOOK_H, ...scrub(21.4, 24.8),
-  expr: [[21.4, "blank"], [22.18, "nervous"], [22.9, "stern"], [23.58, "blank"]] };
-const S6: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, ...holdKeys(23.9), lean: [[23.9, 0, 0], [26.5, 0, 0], [26.8, -0.12, 0], [28.0, -0.12, 0], [28.4, 0.05, 0], [29.8, 0, 0]],
-  expr: [[23.9, "blank"], [24.78, "realize"], [25.78, "smug"], [26.7, "proud"], [27.66, "grin"], [28.5, "smug"], [29.2, "laugh"]], talk: [[26.7, 28.0]] };
-const S7: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, handF: [[29.2, ...HOLD_F]], lean: sway(29.2, 34, 0.04),
-  handB: [[29.2, ...HOLD_B], ...pointKeys(31.7, 0.9, 0.8, 1.6, "b")] as K3[],
-  expr: [[29.2, "neutral"], [30.4, "realize"], [31.62, "shock"], [32.3, "realize"], [33.0, "grin"]] };
-const S8: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, ...holdKeys(33.4), lean: sway(33.4, 40.3, 0.05),
-  expr: [[33.4, "blank"], [34.76, "nervous"], [35.68, "shock"], [36.4, "blank"], [36.92, "nervous"], [38.3, "blank"], [39.48, "realize"]] };
-const S9: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, ...holdKeys(39.6), lean: sway(39.6, 46, 0.05),
-  expr: [[39.6, "smug"], [40.56, "proud"], [41.48, "blank"], [42.2, "grin"], [43.28, "smug"], [44.0, "laugh"]] };
-
+type Shot = { t0: number; t1: number; cam: CamKey[]; focus: V3; light?: LightPreset; bg?: string; cut?: boolean; body: React.ReactNode; over?: React.ReactNode };
+const cam3 = (t0: number, t1: number, a: V3, c: V3, la: V3, lc: V3, f0 = 72, f1 = 68): CamKey[] => [[t0 - 0.6, a, la, f0], [t1 + 0.1, c, lc, f1]];
 const N = { light: "dark" as LightPreset, bg: NIGHT };
-const T_END = 45.4;
-// плавная камера: три ключа (начало, середина, конец) — непрерывный проезд без остановок
-const cam3 = (t0: number, t1: number, a: V3, b: V3, c: V3, la: V3, lc: V3, f0 = 72, f1 = 68): CamKey[] =>
-  [[t0 - 0.6, a, la, f0], [(t0 + t1) / 2, b, [(la[0] + lc[0]) / 2, (la[1] + lc[1]) / 2, (la[2] + lc[2]) / 2], (f0 + f1) / 2], [t1 + 0.1, c, lc, f1]];
-const SHOTS: Shot[] = [
-  { t0: 0.0, t1: 4.76, focus: [0.3, 1.2, -1.3], ...N,
-    cam: cam3(0, 4.76, [-0.55, 1.5, 2.15], [-0.3, 1.45, 1.8], [-0.05, 1.42, 1.5], [0.55, 1.15, -1.1], [0.6, 1.18, -1.1], 70, 66),
-    body: <><Bedroom /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={0.9} decay={1.6} color="#8fd3ff" />
-      <FeedPhone p={[1.05, 1.45, -0.55]} keys={[[0, "raccoon"]]} rotY={-0.3} scale={0.9} />
-      <Pop at={1.36} until={3.0} p={[-0.25, 1.85, -1.2]} amt={0.5}><Sign p={[0, 0, 0]} w={0.42} h={0.22} text="Zzz" bg="#20354f" fg="#ffffff" glow={0.9} sz={120} /></Pop>
-      {D([S1])}</> },
-  { t0: 4.76, t1: 12.08, focus: [0.3, 1.2, -1.3], ...N,
-    cam: cam3(4.76, 12.08, [1.55, 1.5, 2.1], [1.2, 1.45, 1.75], [0.85, 1.42, 1.5], [-0.05, 1.2, -1.1], [0.0, 1.22, -1.1], 72, 68),
-    body: <><Bedroom clock={[[4.3, "11:00 PM"], [8.4, "11:40 PM"], [9.56, "12:30 AM"], [11.0, "12:55 AM"]]} wall={<>
-      <Pop at={7.12} until={8.6} p={[0.85, 1.95, -1.2]} amt={0.5}><Bubble p={[0, 0, 0]} text="JUST ONE VIDEO" w={0.8} h={0.2} sz={40} /></Pop>
-    </>} /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={0.9} decay={1.6} color="#8fd3ff" />
-      <FeedPhone p={[-0.45, 1.5, -0.55]} keys={[[4.3, "cat"], [6.0, "raccoon"], [7.6, "dog"], [8.8, "raccoon2"], [9.96, "sink"], [11.3, "pasta"]]} rotY={0.3} scale={0.9} />
-      {D([S2])}</> },
-  { t0: 12.08, t1: 16.66, focus: [0.3, 1.15, -1.3], ...N,
-    cam: cam3(12.08, 16.66, [-0.35, 1.45, 1.45], [-0.1, 1.4, 1.15], [0.15, 1.36, 0.9], [0.2, 1.15, -1.3], [0.3, 1.15, -1.3], 70, 64),
-    body: <><Bedroom clock={[[11.6, "1:00 AM"]]} wall={<>
-      <Pop at={12.6} until={14.2} p={[-0.2, 1.8, -1.2]} amt={0.5}><Sign p={[0, 0, 0]} w={0.5} h={0.22} text="O_O" bg="#d64545" fg="#ffffff" glow={0.9} sz={120} /></Pop>
-      <Pop at={14.36} p={[-0.4, 1.0, -1.2]} amt={0.6}><Flip p={[0, 0, 0]} w={0.5} h={0.2} sz={110} glow={0.9} keys={[[14.36, "7:00", "#0d0b1a", "#ff5fa2"]]} /></Pop>
-      <Pop at={15.2} p={[0.95, 1.75, -1.1]} amt={0.6}><Sign p={[0, 0, 0]} w={0.3} h={0.3} text="?" bg="#ffd23f" fg="#1d1f23" glow={0.8} sz={240} /></Pop>
-    </>} /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={1.1} decay={1.6} color="#8fd3ff" />
-      {D([S3])}</> },
-  { t0: 16.66, t1: 21.78, focus: [0.0, 1.2, -0.6], bg: "#cfeaff",
-    cam: cam3(16.66, 21.78, [0.75, 1.45, 2.3], [0.3, 1.42, 2.0], [-0.05, 1.4, 1.75], [0.1, 1.3, -1.2], [0.0, 1.28, -1.2], 74, 70),
-    body: <><Office wall={<>
-      <Box p={[0.45, 1.85, -1.97]} s={[1.3, 0.95, 0.03]} c="#f6f3ea" />
-      <Sign p={[0.45, 2.22, -1.95]} w={1.2} h={0.18} text="YOUR DAY" bg="#20354f" fg="#ffffff" glow={0.4} sz={62} />
-      <Pop at={18.1} p={[0.45, 1.98, -1.94]} amt={0.4}><Sign p={[0, 0, 0]} w={1.15} h={0.17} text="9:00  BOSS" bg="#d64545" fg="#ffffff" glow={0.5} sz={46} /></Pop>
-      <Pop at={19.34} p={[0.45, 1.77, -1.94]} amt={0.4}><Sign p={[0, 0, 0]} w={1.15} h={0.17} text="10:00  EMAILS" bg="#2f6fd6" fg="#ffffff" glow={0.5} sz={46} /></Pop>
-      <Pop at={20.58} p={[0.45, 1.56, -1.94]} amt={0.4}><Sign p={[0, 0, 0]} w={1.15} h={0.17} text="8:00  DISHES" bg="#3f8a4b" fg="#ffffff" glow={0.5} sz={46} /></Pop>
-      <Pop at={19.34} p={[-0.75, 1.5, -1.3]} amt={0.6}><Flip p={[0, 0, 0]} w={0.5} h={0.2} glow={0.8} keys={[[19.34, "INBOX 99+", "#ffd23f", "#1d1f23"]]} sz={58} /></Pop>
-    </>} />{D([S4_C1, S4_C2, S4, S4_BOSS])}</> },
-  { t0: 21.78, t1: 24.26, focus: [0.2, 1.2, -1.0], bg: "#ffcf9f",
-    cam: cam3(21.78, 24.26, [0.2, 1.45, 2.1], [0.35, 1.42, 1.85], [0.5, 1.4, 1.6], [0.25, 1.15, -1.1], [0.2, 1.15, -1.1], 72, 69),
-    body: <><Kitchen wall={<>
-      <DishPile p={[-0.6, 0.95, -1.65]} at={[21.78, 22.18, 22.62, 22.9]} />
-      <Pop at={23.38} p={[-0.3, 1.95, -1.25]} amt={0.5}><Sign p={[0, 0, 0]} w={0.9} h={0.26} text="NOT YOURS" bg="#d64545" fg="#ffffff" glow={0.8} sz={66} /></Pop>
-    </>} />{D([S5])}</> },
-  { t0: 24.26, t1: 29.62, focus: [0.3, 1.2, -1.3], ...N,
-    cam: cam3(24.26, 29.62, [0.6, 1.5, 2.2], [0.3, 1.45, 1.8], [0.15, 1.42, 1.45], [0.3, 1.2, -1.3], [0.35, 1.25, -1.3], 72, 66),
-    body: <><Bedroom clock={[[23.9, "11:47 PM"]]} wall={<>
-      <Pop at={26.7} until={29.3} p={[0.8, 1.78, -1.05]} amt={0.5}><Bubble p={[0, 0, 0]} text="NOW IT'S MY TIME!" w={0.95} h={0.22} sz={40} bg="#ff5fa2" /></Pop>
-    </>} /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={0.9} decay={1.6} color="#8fd3ff" />{D([S6])}</> },
-  { t0: 29.62, t1: 33.8, focus: [0.5, 1.4, -1.3], ...N,
-    cam: cam3(29.62, 33.8, [-0.25, 1.5, 2.1], [0.0, 1.46, 1.8], [0.25, 1.43, 1.55], [0.55, 1.45, -1.4], [0.65, 1.47, -1.4], 72, 69),
-    body: <><Bedroom clock={[[29.2, "12:10 AM"]]} wall={<>
-      <Pop at={31.62} p={[1.0, 1.7, -1.55]} amt={0.4}>
-        <Box p={[0, 0, -0.03]} s={[1.25, 0.66, 0.04]} c="#f6f3ea" />
-        <Sign p={[0, 0.15, 0]} w={1.15} h={0.26} text="REVENGE BEDTIME" bg="#20354f" fg="#ffd23f" glow={0.6} sz={42} />
-        <Sign p={[0, -0.15, 0]} w={1.15} h={0.26} text="PROCRASTINATION" bg="#d64545" fg="#ffffff" glow={0.6} sz={40} />
-      </Pop>
-    </>} /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={0.9} decay={1.6} color="#8fd3ff" />{D([S7])}</> },
-  { t0: 33.8, t1: 40.0, focus: [0.75, 1.4, -0.8], ...N,
-    cam: cam3(33.8, 40.0, [-0.45, 1.5, 2.15], [-0.15, 1.45, 1.85], [0.1, 1.42, 1.55], [0.4, 1.35, -0.9], [0.45, 1.38, -0.9], 74, 69),
-    body: <><Bedroom clock={[[33.4, "2:13 AM"], [36.92, "2:41 AM"], [38.32, "3:05 AM"]]} wall={<>
-      <Pop at={35.68} p={[-0.12, 1.82, -1.0]} amt={0.5}><Sign p={[0, 0, 0]} w={0.6} h={0.16} text="NO LAST PAGE" bg="#ffd23f" fg="#1d1f23" glow={0.8} sz={50} /></Pop>
-      <Pop at={36.92} p={[-0.12, 1.62, -1.0]} amt={0.5}><Sign p={[0, 0, 0]} w={0.6} h={0.16} text="NO END" bg="#8e6bd6" fg="#ffffff" glow={0.8} sz={66} /></Pop>
-      <Pop at={39.48} p={[-0.12, 1.38, -1.0]} amt={0.6}><Sign p={[0, 0, 0]} w={0.4} h={0.26} text="STOP?" bg="#5a5f73" fg="#c9ccd1" glow={0.5} sz={90} /></Pop>
-    </>} /><PhoneProp p={phoneAt(0.3)} />
-      <pointLight position={[0.3, 1.2, -0.9]} intensity={0.9} decay={1.6} color="#8fd3ff" />
-      <FeedPhone p={[0.95, 1.45, -0.5]} keys={feedEvery(33.4, 40.4, 0.78, ["ducks", "soap", "frog", "gamer", "space", "burger", "hack", "pillows", "cat"])} rotY={-0.25} />
-      {D([S8])}</> },
-  { t0: 40.0, t1: T_END, focus: [0.4, 1.25, -1.2], light: "night", bg: "#ffb27a",
-    cam: cam3(40.0, T_END, [-0.5, 1.5, 2.2], [-0.25, 1.45, 1.85], [0.0, 1.42, 1.55], [0.6, 1.2, -1.1], [0.62, 1.22, -1.1], 70, 66),
-    body: <><Bedroom sky="#ffb27a" dawn clock={[[39.6, "5:58 AM"]]} /><PhoneProp p={phoneAt(0.3)} />
-      <FeedPhone p={[1.05, 1.45, -0.55]} keys={[[39.6, "pasta"], [40.6, "frog"], [41.5, "dog"], [42.4, "raccoon47"]]} rotY={-0.3} scale={0.9} />
-      {D([S9])}</> },
-];
+const hold = { handF: still(0, CUP), mug: MUG };
 
-// ===================================================================== концовка «like and subscribe» (отдельная композиция, доклеивается к ролику)
-export const OUTRO_DUR = 5.2;
-const SO: Actor = { pos: HERO_BED, seed: 1, look: LOOK_H, handF: [[0, ...HOLD_F]],
-  handB: [[0, ...HOLD_B], ...pointKeys(2.3, 0.9, 0.6, 1.4, "b"), [4.2, ...HOLD_B]] as K3[], lean: sway(0, 6, 0.05),
-  expr: [[0, "grin"], [1.1, "smug"], [2.24, "proud"], [2.9, "grin"], [3.36, "smug"], [4.1, "laugh"]], talk: [[2.24, 3.2]] };
-const OUTRO_CAPS: [number, number, string][] = [[0.0, 0.6, "So if you're"], [0.6, 1.12, "watching this"], [1.12, 2.2, "at 1 a.m..."], [2.24, 2.64, "like and"], [2.64, 3.36, "subscribe."], [3.36, 3.9, "The raccoon"], [3.9, 5.2, "would."]];
-const OutroCaption: React.FC = () => {
-  const f = useCurrentFrame(); const t = f / VFPS;
-  const g = OUTRO_CAPS.find(([a, b]) => t >= a && t < b);
-  if (!g) return null;
-  const s = spring({ frame: (t - g[0]) * FPS, fps: FPS, config: { damping: 11, stiffness: 240, mass: 0.55 } });
-  return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
-      <div style={{ fontFamily, fontWeight: 900, fontSize: 92, lineHeight: 1.05, color: "white", textAlign: "center", maxWidth: 920,
-        transform: `scale(${interpolate(s, [0, 1], [0.72, 1])})`, WebkitTextStroke: "16px black", paintOrder: "stroke fill",
-        textShadow: "0 6px 0 rgba(0,0,0,0.55)" }}>{g[2]}</div>
-    </AbsoluteFill>);
-};
-export const Outro: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "black" }}>
-    <Scene3D t0={0} light="night" bg="#ffb27a" focus={[0.4, 1.25, -1.2]}
-      cam={[[0, [0.0, 1.42, 1.55], [0.62, 1.22, -1.1], 66], [2.6, [0.08, 1.41, 1.48], [0.6, 1.26, -1.1], 65], [OUTRO_DUR, [0.15, 1.4, 1.42], [0.58, 1.3, -1.1], 64]]}>
-      <Bedroom sky="#ffb27a" dawn clock={[[-1, "6:00 AM"]]} wall={<>
-        <Pop at={2.24} p={[0.05, 1.98, -1.0]} amt={0.6}><Sign p={[0, 0, 0]} w={0.42} h={0.2} text="LIKE" bg="#2f6fd6" fg="#ffffff" glow={0.9} sz={110} /></Pop>
-        <Pop at={2.64} p={[0.3, 1.74, -0.9]} amt={0.6}><Sign p={[0, 0, 0]} w={0.62} h={0.2} text="SUBSCRIBE" bg="#e62e2e" fg="#ffffff" glow={0.9} sz={70} /></Pop>
-      </>} /><PhoneProp p={phoneAt(0.3)} />
-      <FeedPhone p={[1.05, 1.45, -0.55]} keys={[[-1, "raccoon47"], [1.0, "subscribe"], [2.9, "subscribed"], [3.5, "raccoonsub"]]} rotY={-0.3} scale={0.9} />
-      {D([SO])}
-    </Scene3D>
-    <OutroCaption />
-  </AbsoluteFill>
-);
+const A1: Actor = { pos: [-0.2, 0, -0.75], seed: 1, look: ME, ...hold, lean: [[0, 0.05, 0], [T.knocking1, 0.05, 0], [T.knocking1 + 0.2, -0.12, 0], [T.alone, -0.05, 0]],
+  expr: [[-5, "blank"], [T.knocking1, "terror"], [T.door1, "nervous"], [T.alone, "realize"]] };
+const A2: Actor = { pos: [0.72, 0.1, -1.85], seed: 1, look: ME, lean: [[T.s2, -0.1, 0], [T.prints, 0.12, 0], [T.knocking2, 0, 0]],
+  expr: [[-5, "nervous"], [T.prints, "stern"], [T.knocking2, "terror"]] };
+const A3: Actor = { pos: [-0.2, 0, -0.95], seed: 1, look: ME, ...hold, walk: [[T.s3, -0.75, -0.75], [T.note, 0.0, -1.05]],
+  expr: [[-5, "nervous"], [T.note, "realize"], [T.dont, "terror"], [T.dont + 1.1, "nervous"]] };
+const A4: Actor = { pos: [0.02, 0, -0.95], seed: 1, look: ME, lean: [[T.s4, 0, 0], [T.remember, -0.08, 0], [T.hand, 0.08, 0]],
+  handB: [[T.s4, ...REST_B], [T.hand - 0.3, ...REST_B], [T.hand, 0.36, HEAD_Z - 0.02]],
+  handF: [[T.s4, ...REST_F], [T.remember - 0.2, ...REST_F], [T.remember, -0.34, HEAD_Z + 0.08], [T.hand - 0.4, -0.34, HEAD_Z + 0.08], [T.hand - 0.1, ...REST_F]],
+  expr: [[-5, "blank"], [T.remember, "nervous"], [T.but, "realize"], [T.hand, "terror"]] };
+const A5: Actor = { pos: [0.1, 0, -1.0], seed: 1, look: ME, walk: [[T.look, 0.1, -0.95], [T.peep, 0.42, -1.4]],
+  lean: [[T.k1, 0, 0], [T.k1 + 0.12, -0.14, 0], [T.k2, -0.06, 0], [T.k2 + 0.12, -0.16, 0], [T.k3, -0.08, 0], [T.k3 + 0.12, -0.2, 0], [T.look, 0, 0], [T.peep, 0.16, 0]],
+  expr: [[-5, "nervous"], [T.k1, "terror"], [T.k2, "nervous"], [T.k3, "terror"], [T.look, "stern"], [T.peep, "nervous"]] };
+const wave = (t0: number, t1: number, s: 1 | -1): K3[] => { const r: K3[] = []; for (let t = t0, i = 0; t < t1; t += 0.2, i++) r.push([t, s * (0.28 + (i % 2) * 0.16), HEAD_Z - 0.1 + (i % 2) * 0.14]); return r; };
+const B5: Actor = { pos: [0, 0.07, 0.1], seed: 4, look: ME, shake: [[T.shaking, T.s7]],
+  expr: [[-5, "blank"], [T.pajamas, "nervous"], [T.face, "realize"], [T.shaking, "nervous"], [T.dontopen, "terror"]],
+  handF: [[T.see, ...REST_F], [T.shaking - 0.2, ...REST_F], ...wave(T.shaking, T.s7 + 0.5, -1)], handB: [[T.see, ...REST_B], [T.shaking - 0.2, ...REST_B], ...wave(T.shaking, T.s7 + 0.5, 1)], talk: [[T.dontopen, T.s7]] };
+const A7: Actor = { pos: [-0.6, 0.08, -0.6], seed: 1, look: ME, walk: [[T.s7 + 0.1, -0.7, -1.75], [T.nobody, -0.35, -0.45]],
+  expr: [[-5, "nervous"], [T.nobody, "stern"], [T.then, "blank"], [T.locks, "terror"]],
+  lean: [[T.nobody, 0, 0], [T.nobody + 0.4, -0.12, 0], [T.then, 0.1, 0], [T.locks, 0, 0], [T.locks + 0.15, -0.16, 0]],
+  handF: [[T.locks, ...REST_F], [T.locks + 0.15, -0.38, HEAD_Z]], handB: [[T.locks, ...REST_B], [T.locks + 0.15, 0.38, HEAD_Z]] };
+const HITS8 = [T.knock8, T.knock8 + 0.3, T.knock8 + 0.6];
+const A8: Actor = { pos: [-0.35, 0.05, -0.35], seed: 1, look: ME, walk: [[T.s8, -0.2, -0.3], [T.he, -0.2, -0.3], [T.knock8 - 0.15, -0.78, -0.6]],
+  expr: [[-5, "nervous"], [T.someone, "realize"], [T.he, "terror"], [T.so, "nervous"], [T.knock8, "terror"]], handB: knocking(HITS8) };
+const B8: Actor = { pos: [0.85, 0.12, -1.75], seed: 4, look: ME, mug: MUG,
+  handF: [[T.s8, ...CUP], [T.drinking - 0.2, ...CUP], [T.drinking, -0.1, HEAD_Z - 0.2], [T.cocoa, -0.1, HEAD_Z - 0.2], [T.cocoa + 0.3, ...CUP]],
+  expr: [[-5, "smug"], [T.drinking, "proud"], [T.he, "smug"], [T.face8, "grin"]],
+  handB: [[T.so - 0.2, ...REST_B], [T.so, 0.36, HEAD_Z], [T.so + 0.2, 0.28, HEAD_Z + 0.04], [T.so + 0.4, 0.4, HEAD_Z], [T.so + 0.6, 0.28, HEAD_Z + 0.04], [T.so + 0.8, 0.38, HEAD_Z]] };
+const A9: Actor = { pos: [-0.15, 0, -0.35], seed: 4, look: ME, ...hold,
+  expr: [[-5, "grin"], [T.sub, "proud"], [T.before, "smug"], [T.yours, "grin"]], lean: [[T.s9, 0, 0], [T.before, 0, 0], [T.yours, 0.12, 0]],
+  handB: [[T.s9, ...REST_B], [T.like, 0.38, HEAD_Z + 0.1], [T.before, 0.38, HEAD_Z + 0.1], [T.before + 0.3, ...REST_B]] };
+const flicker = (s: number) => (s > T.knocks9 ? (Math.sin(s * 47) > 0.1 ? 0.15 : 0.9) : 1);
+
+// дверь на улице: распахнута, на «locks» захлопывается
+const Porch: React.FC = () => { const s = useSec();
+  const o = interpolate(s, [T.s7, T.s7 + 0.5, T.locks - 0.18, T.locks], [0.2, 1.75, 1.75, 0], clamp);
+  return <Outside open={o} jolt={knock(s, [T.locks])}>{D([A7])}</Outside>; };
+const WindowShot: React.FC = () => { const s = useSec(); return <Outside jolt={knock(s, HITS8)} inside={D([B8])}>{D([A8])}</Outside>; };
+
+const K1 = [0.15, 0.45, T.knocking1, T.knocking1 + 0.3, T.knocking1 + 0.6, T.alone + 0.5];
+const SHOTS: Shot[] = [
+  { t0: 0, t1: T.s2, focus: [-0.2, 1, -0.7], ...N, cam: cam3(0, T.s2, [-0.55, 1.4, 1.75], [-0.25, 1.35, 1.4], [0.22, 1.12, -1.2], [0.22, 1.12, -1.2], 72, 69), body: <Hall hits={K1} note={false}>{D([A1])}</Hall> },
+  { t0: T.s2, t1: T.s3, focus: [0.8, 1, -1.5], light: "dark", bg: NIGHT, cam: cam3(T.s2, T.s3, [1.5, 1.35, 2.6], [1.05, 1.3, 1.75], [0.35, 1.1, -1.2], [0.45, 1.1, -1.2], 70, 66), body: <Outside inside={D([A2])} /> },
+  { t0: T.s3, t1: T.s4, focus: [0.3, 1, -1.2], ...N, cam: cam3(T.s3, T.s4, [0.1, 1.35, 1.3], [0.32, 1.3, 0.8], [0.25, 1.12, -1.5], [0.34, 1.1, -1.5], 72, 70), body: <Hall>{D([A3])}</Hall> },
+  { t0: T.s4, t1: T.s5, focus: [0, 1, -1], ...N, cam: cam3(T.s4, T.s5, [0.75, 1.4, 0.85], [0.45, 1.38, 0.6], [0.2, 1.2, -1.4], [0.2, 1.2, -1.4], 72, 69), body: <Hall>{D([A4])}</Hall> },
+  { t0: T.s5, t1: T.see, focus: [0.3, 1, -1], ...N, cut: true, cam: cam3(T.s5, T.see, [-0.5, 1.35, 1.1], [-0.15, 1.35, 0.5], [0.4, 1.15, -1.5], [0.5, 1.2, -1.6], 72, 66), body: <Hall hits={[T.k1, T.k2, T.k3]}>{D([A5])}</Hall> },
+  { t0: T.see, t1: T.shaking, focus: [0, 1, 0], light: "dark", bg: NIGHT, cut: true, cam: cam3(T.see, T.shaking, [0, 1.3, 1.95], [0, 1.2, 1.5], [0, 1.0, 0], [0, 1.0, 0], 82, 80), body: <><YardView />{D([B5])}</>, over: <Peephole /> },
+  { t0: T.shaking, t1: T.s7, focus: [0, 1, 0], light: "dark", bg: NIGHT, cut: true, cam: cam3(T.shaking, T.s7, [0.05, 1.12, 1.25], [0, 1.08, 1.05], [0, 0.95, 0], [0, 0.95, 0], 84, 84), body: <><YardView />{D([B5])}</>, over: <Peephole /> },
+  { t0: T.s7, t1: T.s8, focus: [-0.4, 1, -0.5], light: "dark", bg: NIGHT, cut: true, cam: cam3(T.s7, T.s8, [0.5, 1.4, 2.2], [0.1, 1.35, 1.7], [-0.45, 1.15, -1.0], [-0.45, 1.12, -1.0], 72, 68), body: <Porch /> },
+  { t0: T.s8, t1: T.s9, focus: [0.2, 1, -1], light: "dark", bg: NIGHT, cam: cam3(T.s8, T.s9, [0.7, 1.35, 1.6], [0.1, 1.35, 2.4], [0.4, 1.1, -1.2], [-0.04, 1.1, -1.2], 70, 72), body: <WindowShot /> },
+  { t0: T.s9, t1: T.end, focus: [-0.1, 1, -0.4], ...N, cut: true, cam: cam3(T.s9, T.end, [0.1, 1.35, 1.75], [0.0, 1.25, 1.2], [0.15, 1.2, -0.8], [0.0, 1.1, -0.8], 72, 66), body: <Hall lamp={flicker} hits={[T.knocks9, T.knocks9 + 0.3, T.knocks9 + 0.6, T.yours + 0.3]}>
+    <Pop at={T.like} p={[-0.42, 1.8, -0.6]}><Sign p={[0, 0, 0]} w={0.46} h={0.2} text="LIKE" bg="#2f6fd6" fg="#ffffff" glow={0.8} sz={150} /></Pop>
+    <Pop at={T.sub} p={[0.3, 1.6, -0.6]}><Sign p={[0, 0, 0]} w={0.6} h={0.18} text="SUBSCRIBE" bg="#e62e2e" fg="#ffffff" glow={0.8} sz={74} /></Pop>
+    {D([A9])}</Hall> },
+];
 
 // ===================================================================== субтитры
 const Caption: React.FC = () => {
@@ -698,25 +271,26 @@ const Caption: React.FC = () => {
 };
 
 const RF = (t: number) => Math.round(t * VFPS);
-const OV = 0.5;   // мягкий наплыв между шотами, с
+const OV = 0.35;   // мягкий наплыв между шотами, с (cut: true — жёсткая склейка)
 const Fade: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ opacity: dur ? interpolate(f, [0, dur], [0, 1], clamp) : 1 }}>{children}</AbsoluteFill>;
 };
-export const TOTAL = RF(SHOTS[SHOTS.length - 1].t1);
+export const TOTAL = RF(T.end);
 export const Video: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
     {SHOTS.map((s, i) => {
-      const from = RF(i ? s.t0 - OV : s.t0), to = RF(s.t1);
+      const ov = i && !s.cut ? OV : 0;
+      const from = RF(s.t0 - ov), to = RF(s.t1);
       return (
         <Sequence key={i} from={from} durationInFrames={to - from}>
-          <Fade dur={i ? RF(OV) : 0}>
-            <Scene3D t0={from / VFPS} cam={s.cam} focus={s.focus} light={s.light} bg={s.bg} blur={s.blur}>{s.body}</Scene3D>
+          <Fade dur={RF(ov)}>
+            <Scene3D t0={from / VFPS} cam={s.cam} focus={s.focus} light={s.light} bg={s.bg}>{s.body}</Scene3D>
+            {s.over}
           </Fade>
         </Sequence>
       );
     })}
-    {/* голос и музыка сводятся отдельно (ffmpeg в .github/workflows/render.yml) — рендер видео без звука */}
     <Caption />
   </AbsoluteFill>
 );

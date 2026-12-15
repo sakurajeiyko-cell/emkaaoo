@@ -1,10 +1,10 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
-export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean };
+export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
-  handF?: [number, number]; handB?: [number, number]; bendF?: number; bendB?: number;
+  handF?: [number, number]; handB?: [number, number]; bendF?: number; bendB?: number; mug?: string;
 };
 
 const INK = "#2a1d1a";
@@ -23,6 +23,7 @@ const EXPR: Record<string, { eyes: string; brow: [number, number]; mouth: [strin
   laugh: { eyes: "happy", brow: [0.25, 0.03], mouth: ["open", 0.85], shake: true },
   nervous: { eyes: "wide", brow: [0.4, 0.03], mouth: ["squiggle", 0], sweat: true, look: -0.35 },
   shock: { eyes: "wide", brow: [0.55, 0.06], mouth: ["open", 0.95], sweat: true, shake: true },
+  terror: { eyes: "wide", brow: [0.75, 0.06], mouth: ["scream", 1], sweat: true, shake: true },
   realize: { eyes: "wide", brow: [0.45, 0.05], mouth: ["o", 0.7] },
   blank: { eyes: "lid", brow: [0, -0.01], mouth: ["o", 0.3] },
   holdlaugh: { eyes: "squeeze", brow: [0.3, 0], mouth: ["pressed", 0], cheeks: true, shake: true },
@@ -73,6 +74,8 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   const o = B(0, 0); ctx.translate(X(o[0]), Y(o[1])); ctx.rotate(lean);
   const body = () => { ctx.beginPath(); ctx.roundRect(-bw / 2 * K, -bh * K, bw * K, bh * K, bw * 0.45 * K); };
   ctx.fillStyle = look.body; body(); ctx.fill();
+  if (look.stripes) { ctx.save(); body(); ctx.clip(); ctx.fillStyle = look.stripes;
+    for (let i = -3; i <= 3; i++) ctx.fillRect((i * 0.052 - 0.009) * K, -bh * K, 0.018 * K, bh * K); ctx.restore(); }
   ctx.save(); body(); ctx.clip(); ctx.fillStyle = shade(look.body, 0.62); ctx.fillRect(bw * 0.2 * K, -bh * K, bw * K, bh * K); ctx.restore();
   stroke(0.028); body(); ctx.stroke();
   ctx.fillStyle = "#f7f7f2"; stroke(0.01);
@@ -150,6 +153,12 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   else if (mt === "squiggle") { ctx.beginPath(); for (let i = 0; i <= 16; i++) { const x = -r * 0.22 + (i / 16) * r * 0.44; const yy = my + Math.sin((x / r) * 20) * r * 0.045; i ? ctx.lineTo(mx + x, yy) : ctx.moveTo(mx + x, yy); } ctx.stroke(); }
   else if (mt === "pressed") { stroke(0.022); ctx.beginPath(); ctx.moveTo(mx - r * 0.13, my); ctx.lineTo(mx + r * 0.13, my); ctx.stroke(); }
   else if (mt === "o") { ctx.fillStyle = "#5e1f22"; ctx.beginPath(); ctx.ellipse(mx, my, r * 0.07 * (0.7 + mp), r * 0.09 * (0.7 + mp), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  else if (mt === "scream") {   // крик ужаса: вытянутый рот, уголки вниз
+    const k = 0.85 + 0.15 * Math.sin(rnd() * 6.28) + 0.35 * tk;
+    ctx.fillStyle = "#3a0f14"; ctx.beginPath(); ctx.moveTo(mx - r * 0.2, my + r * 0.26 * k); ctx.bezierCurveTo(mx - r * 0.17, my - r * 0.26 * k, mx + r * 0.17, my - r * 0.26 * k, mx + r * 0.2, my + r * 0.26 * k);
+    ctx.quadraticCurveTo(mx, my + r * 0.36 * k, mx - r * 0.2, my + r * 0.26 * k); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#d66a6c"; ctx.beginPath(); ctx.ellipse(mx, my + r * 0.22 * k, r * 0.1, r * 0.05, 0, 0, Math.PI * 2); ctx.fill();
+  }
   else if (mt === "grin") {
     const mw = r * 0.36;
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(mx - mw, my - r * 0.05); ctx.quadraticCurveTo(mx, my + r * 0.36 * mp, mx + mw, my - r * 0.05); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -163,5 +172,11 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   if (E.sweat) { ctx.fillStyle = "#c9e6ff"; stroke(0.01, "#3d7fd0"); ctx.beginPath(); ctx.moveTo(r * 0.98, -r * 0.5); ctx.quadraticCurveTo(r * 1.1, -r * 0.25, r * 0.98, -r * 0.18); ctx.quadraticCurveTo(r * 0.86, -r * 0.25, r * 0.98, -r * 0.5); ctx.fill(); ctx.stroke(); }
   ctx.restore();
   // передняя рука поверх
+  if (p.mug) {   // кружка в передней руке
+    const x = X(hF[0]), y = Y(hF[1]), w = 0.12 * K, h = 0.14 * K;
+    stroke(0.02); ctx.beginPath(); ctx.arc(x - w * 0.55, y, h * 0.28, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = p.mug; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h * 0.6, w, h, 0.02 * K); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#5a3018"; ctx.beginPath(); ctx.ellipse(x, y - h * 0.56, w * 0.42, h * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+  }
   limb(shF, hF, p.bendF ?? 0.12); hand(hF);
 }

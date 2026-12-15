@@ -1,0 +1,1023 @@
+{
+ "fps": 30,
+ "total": 1357,
+ "video": "video.mp4",
+ "voice": "voice.mp3",
+ "music": "music.wav",
+ "mix": {
+  "voice": 1,
+  "music": 0.11
+ },
+ "caption": {
+  "size": 92,
+  "stroke": 16,
+  "bottom": 600,
+  "highlight": null
+ },
+ "groups": [
+  {
+   "text": "It's 1 a.m.",
+   "start": 0,
+   "end": 30,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0,
+     "end": 10
+    },
+    {
+     "text": "1",
+     "start": 10,
+     "end": 20
+    },
+    {
+     "text": "a.m.",
+     "start": 20,
+     "end": 30
+    }
+   ]
+  },
+  {
+   "text": "You're exhausted.",
+   "start": 30,
+   "end": 64,
+   "words": [
+    {
+     "text": "You're",
+     "start": 30,
+     "end": 41
+    },
+    {
+     "text": "exhausted.",
+     "start": 41,
+     "end": 64
+    }
+   ]
+  },
+  {
+   "text": "And you're watching",
+   "start": 64,
+   "end": 89,
+   "words": [
+    {
+     "text": "And",
+     "start": 64,
+     "end": 70
+    },
+    {
+     "text": "you're",
+     "start": 70,
+     "end": 78
+    },
+    {
+     "text": "watching",
+     "start": 78,
+     "end": 89
+    }
+   ]
+  },
+  {
+   "text": "a raccoon steal",
+   "start": 89,
+   "end": 116,
+   "words": [
+    {
+     "text": "a",
+     "start": 89,
+     "end": 92
+    },
+    {
+     "text": "raccoon",
+     "start": 92,
+     "end": 108
+    },
+    {
+     "text": "steal",
+     "start": 108,
+     "end": 116
+    }
+   ]
+  },
+  {
+   "text": "a burrito.",
+   "start": 116,
+   "end": 143,
+   "words": [
+    {
+     "text": "a",
+     "start": 116,
+     "end": 130
+    },
+    {
+     "text": "burrito.",
+     "start": 130,
+     "end": 143
+    }
+   ]
+  },
+  {
+   "text": "Imagine:",
+   "start": 143,
+   "end": 166,
+   "words": [
+    {
+     "text": "Imagine:",
+     "start": 143,
+     "end": 166
+    }
+   ]
+  },
+  {
+   "text": "you got in",
+   "start": 166,
+   "end": 184,
+   "words": [
+    {
+     "text": "you",
+     "start": 166,
+     "end": 173
+    },
+    {
+     "text": "got",
+     "start": 173,
+     "end": 180
+    },
+    {
+     "text": "in",
+     "start": 180,
+     "end": 184
+    }
+   ]
+  },
+  {
+   "text": "bed at eleven.",
+   "start": 184,
+   "end": 214,
+   "words": [
+    {
+     "text": "bed",
+     "start": 184,
+     "end": 190
+    },
+    {
+     "text": "at",
+     "start": 190,
+     "end": 194
+    },
+    {
+     "text": "eleven.",
+     "start": 194,
+     "end": 214
+    }
+   ]
+  },
+  {
+   "text": "Just one video.",
+   "start": 214,
+   "end": 252,
+   "words": [
+    {
+     "text": "Just",
+     "start": 214,
+     "end": 222
+    },
+    {
+     "text": "one",
+     "start": 222,
+     "end": 237
+    },
+    {
+     "text": "video.",
+     "start": 237,
+     "end": 252
+    }
+   ]
+  },
+  {
+   "text": "Then one more.",
+   "start": 252,
+   "end": 287,
+   "words": [
+    {
+     "text": "Then",
+     "start": 252,
+     "end": 264
+    },
+    {
+     "text": "one",
+     "start": 264,
+     "end": 274
+    },
+    {
+     "text": "more.",
+     "start": 274,
+     "end": 287
+    }
+   ]
+  },
+  {
+   "text": "Then a guy",
+   "start": 287,
+   "end": 308,
+   "words": [
+    {
+     "text": "Then",
+     "start": 287,
+     "end": 294
+    },
+    {
+     "text": "a",
+     "start": 294,
+     "end": 299
+    },
+    {
+     "text": "guy",
+     "start": 299,
+     "end": 308
+    }
+   ]
+  },
+  {
+   "text": "fixing a sink",
+   "start": 308,
+   "end": 331,
+   "words": [
+    {
+     "text": "fixing",
+     "start": 308,
+     "end": 318
+    },
+    {
+     "text": "a",
+     "start": 318,
+     "end": 322
+    },
+    {
+     "text": "sink",
+     "start": 322,
+     "end": 331
+    }
+   ]
+  },
+  {
+   "text": "you'll never own.",
+   "start": 331,
+   "end": 362,
+   "words": [
+    {
+     "text": "you'll",
+     "start": 331,
+     "end": 338
+    },
+    {
+     "text": "never",
+     "start": 338,
+     "end": 348
+    },
+    {
+     "text": "own.",
+     "start": 348,
+     "end": 362
+    }
+   ]
+  },
+  {
+   "text": "Your eyes burn,",
+   "start": 362,
+   "end": 396,
+   "words": [
+    {
+     "text": "Your",
+     "start": 362,
+     "end": 372
+    },
+    {
+     "text": "eyes",
+     "start": 372,
+     "end": 383
+    },
+    {
+     "text": "burn,",
+     "start": 383,
+     "end": 396
+    }
+   ]
+  },
+  {
+   "text": "your alarm is",
+   "start": 396,
+   "end": 418,
+   "words": [
+    {
+     "text": "your",
+     "start": 396,
+     "end": 402
+    },
+    {
+     "text": "alarm",
+     "start": 402,
+     "end": 413
+    },
+    {
+     "text": "is",
+     "start": 413,
+     "end": 418
+    }
+   ]
+  },
+  {
+   "text": "set for seven...",
+   "start": 418,
+   "end": 446,
+   "words": [
+    {
+     "text": "set",
+     "start": 418,
+     "end": 425
+    },
+    {
+     "text": "for",
+     "start": 425,
+     "end": 431
+    },
+    {
+     "text": "seven...",
+     "start": 431,
+     "end": 446
+    }
+   ]
+  },
+  {
+   "text": "so why can't",
+   "start": 446,
+   "end": 472,
+   "words": [
+    {
+     "text": "so",
+     "start": 446,
+     "end": 456
+    },
+    {
+     "text": "why",
+     "start": 456,
+     "end": 463
+    },
+    {
+     "text": "can't",
+     "start": 463,
+     "end": 472
+    }
+   ]
+  },
+  {
+   "text": "you put it",
+   "start": 472,
+   "end": 490,
+   "words": [
+    {
+     "text": "you",
+     "start": 472,
+     "end": 476
+    },
+    {
+     "text": "put",
+     "start": 476,
+     "end": 484
+    },
+    {
+     "text": "it",
+     "start": 484,
+     "end": 490
+    }
+   ]
+  },
+  {
+   "text": "down?",
+   "start": 490,
+   "end": 500,
+   "words": [
+    {
+     "text": "down?",
+     "start": 490,
+     "end": 500
+    }
+   ]
+  },
+  {
+   "text": "Think about your",
+   "start": 500,
+   "end": 531,
+   "words": [
+    {
+     "text": "Think",
+     "start": 500,
+     "end": 514
+    },
+    {
+     "text": "about",
+     "start": 514,
+     "end": 521
+    },
+    {
+     "text": "your",
+     "start": 521,
+     "end": 531
+    }
+   ]
+  },
+  {
+   "text": "day.",
+   "start": 531,
+   "end": 543,
+   "words": [
+    {
+     "text": "day.",
+     "start": 531,
+     "end": 543
+    }
+   ]
+  },
+  {
+   "text": "Boss at nine.",
+   "start": 543,
+   "end": 581,
+   "words": [
+    {
+     "text": "Boss",
+     "start": 543,
+     "end": 557
+    },
+    {
+     "text": "at",
+     "start": 557,
+     "end": 565
+    },
+    {
+     "text": "nine.",
+     "start": 565,
+     "end": 581
+    }
+   ]
+  },
+  {
+   "text": "Emails at ten.",
+   "start": 581,
+   "end": 617,
+   "words": [
+    {
+     "text": "Emails",
+     "start": 581,
+     "end": 597
+    },
+    {
+     "text": "at",
+     "start": 597,
+     "end": 604
+    },
+    {
+     "text": "ten.",
+     "start": 604,
+     "end": 617
+    }
+   ]
+  },
+  {
+   "text": "Dishes at eight.",
+   "start": 617,
+   "end": 653,
+   "words": [
+    {
+     "text": "Dishes",
+     "start": 617,
+     "end": 634
+    },
+    {
+     "text": "at",
+     "start": 634,
+     "end": 639
+    },
+    {
+     "text": "eight.",
+     "start": 639,
+     "end": 653
+    }
+   ]
+  },
+  {
+   "text": "Every single hour",
+   "start": 653,
+   "end": 687,
+   "words": [
+    {
+     "text": "Every",
+     "start": 653,
+     "end": 665
+    },
+    {
+     "text": "single",
+     "start": 665,
+     "end": 679
+    },
+    {
+     "text": "hour",
+     "start": 679,
+     "end": 687
+    }
+   ]
+  },
+  {
+   "text": "belonged to someone",
+   "start": 687,
+   "end": 713,
+   "words": [
+    {
+     "text": "belonged",
+     "start": 687,
+     "end": 698
+    },
+    {
+     "text": "to",
+     "start": 698,
+     "end": 701
+    },
+    {
+     "text": "someone",
+     "start": 701,
+     "end": 713
+    }
+   ]
+  },
+  {
+   "text": "else.",
+   "start": 713,
+   "end": 728,
+   "words": [
+    {
+     "text": "else.",
+     "start": 713,
+     "end": 728
+    }
+   ]
+  },
+  {
+   "text": "So at night,",
+   "start": 728,
+   "end": 754,
+   "words": [
+    {
+     "text": "So",
+     "start": 728,
+     "end": 736
+    },
+    {
+     "text": "at",
+     "start": 736,
+     "end": 743
+    },
+    {
+     "text": "night,",
+     "start": 743,
+     "end": 754
+    }
+   ]
+  },
+  {
+   "text": "your brain finally",
+   "start": 754,
+   "end": 788,
+   "words": [
+    {
+     "text": "your",
+     "start": 754,
+     "end": 761
+    },
+    {
+     "text": "brain",
+     "start": 761,
+     "end": 773
+    },
+    {
+     "text": "finally",
+     "start": 773,
+     "end": 788
+    }
+   ]
+  },
+  {
+   "text": "says:",
+   "start": 788,
+   "end": 801,
+   "words": [
+    {
+     "text": "says:",
+     "start": 788,
+     "end": 801
+    }
+   ]
+  },
+  {
+   "text": "Now it's MY",
+   "start": 801,
+   "end": 830,
+   "words": [
+    {
+     "text": "Now",
+     "start": 801,
+     "end": 809
+    },
+    {
+     "text": "it's",
+     "start": 809,
+     "end": 820
+    },
+    {
+     "text": "MY",
+     "start": 820,
+     "end": 830
+    }
+   ]
+  },
+  {
+   "text": "time.",
+   "start": 830,
+   "end": 842,
+   "words": [
+    {
+     "text": "time.",
+     "start": 830,
+     "end": 842
+    }
+   ]
+  },
+  {
+   "text": "And it won't",
+   "start": 842,
+   "end": 865,
+   "words": [
+    {
+     "text": "And",
+     "start": 842,
+     "end": 849
+    },
+    {
+     "text": "it",
+     "start": 849,
+     "end": 855
+    },
+    {
+     "text": "won't",
+     "start": 855,
+     "end": 865
+    }
+   ]
+  },
+  {
+   "text": "give it back.",
+   "start": 865,
+   "end": 889,
+   "words": [
+    {
+     "text": "give",
+     "start": 865,
+     "end": 872
+    },
+    {
+     "text": "it",
+     "start": 872,
+     "end": 877
+    },
+    {
+     "text": "back.",
+     "start": 877,
+     "end": 889
+    }
+   ]
+  },
+  {
+   "text": "Scientists even",
+   "start": 889,
+   "end": 919,
+   "words": [
+    {
+     "text": "Scientists",
+     "start": 889,
+     "end": 913
+    },
+    {
+     "text": "even",
+     "start": 913,
+     "end": 919
+    }
+   ]
+  },
+  {
+   "text": "have a name",
+   "start": 919,
+   "end": 934,
+   "words": [
+    {
+     "text": "have",
+     "start": 919,
+     "end": 923
+    },
+    {
+     "text": "a",
+     "start": 923,
+     "end": 927
+    },
+    {
+     "text": "name",
+     "start": 927,
+     "end": 934
+    }
+   ]
+  },
+  {
+   "text": "for it:",
+   "start": 934,
+   "end": 949,
+   "words": [
+    {
+     "text": "for",
+     "start": 934,
+     "end": 940
+    },
+    {
+     "text": "it:",
+     "start": 940,
+     "end": 949
+    }
+   ]
+  },
+  {
+   "text": "revenge bedtime",
+   "start": 949,
+   "end": 991,
+   "words": [
+    {
+     "text": "revenge",
+     "start": 949,
+     "end": 968
+    },
+    {
+     "text": "bedtime",
+     "start": 968,
+     "end": 991
+    }
+   ]
+  },
+  {
+   "text": "procrastination.",
+   "start": 991,
+   "end": 1014,
+   "words": [
+    {
+     "text": "procrastination.",
+     "start": 991,
+     "end": 1014
+    }
+   ]
+  },
+  {
+   "text": "And the feed",
+   "start": 1014,
+   "end": 1043,
+   "words": [
+    {
+     "text": "And",
+     "start": 1014,
+     "end": 1022
+    },
+    {
+     "text": "the",
+     "start": 1022,
+     "end": 1028
+    },
+    {
+     "text": "feed",
+     "start": 1028,
+     "end": 1043
+    }
+   ]
+  },
+  {
+   "text": "never helps.",
+   "start": 1043,
+   "end": 1070,
+   "words": [
+    {
+     "text": "never",
+     "start": 1043,
+     "end": 1052
+    },
+    {
+     "text": "helps.",
+     "start": 1052,
+     "end": 1070
+    }
+   ]
+  },
+  {
+   "text": "No last page.",
+   "start": 1070,
+   "end": 1108,
+   "words": [
+    {
+     "text": "No",
+     "start": 1070,
+     "end": 1081
+    },
+    {
+     "text": "last",
+     "start": 1081,
+     "end": 1091
+    },
+    {
+     "text": "page.",
+     "start": 1091,
+     "end": 1108
+    }
+   ]
+  },
+  {
+   "text": "No end of",
+   "start": 1108,
+   "end": 1129,
+   "words": [
+    {
+     "text": "No",
+     "start": 1108,
+     "end": 1117
+    },
+    {
+     "text": "end",
+     "start": 1117,
+     "end": 1124
+    },
+    {
+     "text": "of",
+     "start": 1124,
+     "end": 1129
+    }
+   ]
+  },
+  {
+   "text": "chapter.",
+   "start": 1129,
+   "end": 1150,
+   "words": [
+    {
+     "text": "chapter.",
+     "start": 1129,
+     "end": 1150
+    }
+   ]
+  },
+  {
+   "text": "Nothing ever says",
+   "start": 1150,
+   "end": 1184,
+   "words": [
+    {
+     "text": "Nothing",
+     "start": 1150,
+     "end": 1163
+    },
+    {
+     "text": "ever",
+     "start": 1163,
+     "end": 1172
+    },
+    {
+     "text": "says",
+     "start": 1172,
+     "end": 1184
+    }
+   ]
+  },
+  {
+   "text": "stop.",
+   "start": 1184,
+   "end": 1200,
+   "words": [
+    {
+     "text": "stop.",
+     "start": 1184,
+     "end": 1200
+    }
+   ]
+  },
+  {
+   "text": "You're not stealing",
+   "start": 1200,
+   "end": 1231,
+   "words": [
+    {
+     "text": "You're",
+     "start": 1200,
+     "end": 1211
+    },
+    {
+     "text": "not",
+     "start": 1211,
+     "end": 1217
+    },
+    {
+     "text": "stealing",
+     "start": 1217,
+     "end": 1231
+    }
+   ]
+  },
+  {
+   "text": "time from sleep.",
+   "start": 1231,
+   "end": 1258,
+   "words": [
+    {
+     "text": "time",
+     "start": 1231,
+     "end": 1238
+    },
+    {
+     "text": "from",
+     "start": 1238,
+     "end": 1244
+    },
+    {
+     "text": "sleep.",
+     "start": 1244,
+     "end": 1258
+    }
+   ]
+  },
+  {
+   "text": "You're stealing",
+   "start": 1258,
+   "end": 1279,
+   "words": [
+    {
+     "text": "You're",
+     "start": 1258,
+     "end": 1266
+    },
+    {
+     "text": "stealing",
+     "start": 1266,
+     "end": 1279
+    }
+   ]
+  },
+  {
+   "text": "it back.",
+   "start": 1279,
+   "end": 1298,
+   "words": [
+    {
+     "text": "it",
+     "start": 1279,
+     "end": 1285
+    },
+    {
+     "text": "back.",
+     "start": 1285,
+     "end": 1298
+    }
+   ]
+  },
+  {
+   "text": "Just like the",
+   "start": 1298,
+   "end": 1320,
+   "words": [
+    {
+     "text": "Just",
+     "start": 1298,
+     "end": 1308
+    },
+    {
+     "text": "like",
+     "start": 1308,
+     "end": 1314
+    },
+    {
+     "text": "the",
+     "start": 1314,
+     "end": 1320
+    }
+   ]
+  },
+  {
+   "text": "raccoon.",
+   "start": 1320,
+   "end": 1338,
+   "words": [
+    {
+     "text": "raccoon.",
+     "start": 1320,
+     "end": 1338
+    }
+   ]
+  }
+ ]
+}
