@@ -1,6 +1,6 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
-export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string };
+export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
@@ -24,6 +24,9 @@ const EXPR: Record<string, { eyes: string; brow: [number, number]; mouth: [strin
   nervous: { eyes: "wide", brow: [0.4, 0.03], mouth: ["squiggle", 0], sweat: true, look: -0.35 },
   shock: { eyes: "wide", brow: [0.55, 0.06], mouth: ["open", 0.95], sweat: true, shake: true },
   terror: { eyes: "wide", brow: [0.75, 0.06], mouth: ["scream", 1], sweat: true, shake: true },
+  stare: { eyes: "stare", brow: [0, -0.02], mouth: ["flat", -0.5] },
+  creep: { eyes: "stare", brow: [-0.5, 0.01], mouth: ["creepgrin", 0.75] },
+  creepmax: { eyes: "stare", brow: [-0.7, 0.03], mouth: ["creepgrin", 1.15] },
   realize: { eyes: "wide", brow: [0.45, 0.05], mouth: ["o", 0.7] },
   blank: { eyes: "lid", brow: [0, -0.01], mouth: ["o", 0.3] },
   holdlaugh: { eyes: "squeeze", brow: [0.3, 0], mouth: ["pressed", 0], cheeks: true, shake: true },
@@ -97,9 +100,9 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   ctx.save();
   ctx.translate(X(top[0] + shk), Y(top[1] + shk)); ctx.rotate(lean * 0.7 + (p.tilt ?? 0) + 0.06 * p.bonk);
   const r = hr * K;
-  ctx.fillStyle = "#f5f1ea"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = look.creepy ? "#ccd6d0" : "#f5f1ea"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = "#d8d2c8"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.arc(-r * 0.1, -r * 0.08, r * 0.82, 0, Math.PI * 2, true); ctx.fill("evenodd");
+  ctx.fillStyle = look.creepy ? "#94a39f" : "#d8d2c8"; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.arc(-r * 0.1, -r * 0.08, r * 0.82, 0, Math.PI * 2, true); ctx.fill("evenodd");
   ctx.restore();
   stroke(0.028); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
   // волосы (чёлка выше бровей)
@@ -118,6 +121,11 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   if (eyes === "closed" && p.expr === "sleep") eyes = "closed";
   const lx = ((p.lookX ?? 0) + (E.look ? 0 : 0)) * r;
   const [bt, bhh] = E.brow;
+  if (look.creepy) for (const s of [-1, 1]) {   // тени вокруг глаз и впалые щёки
+    const g = ctx.createRadialGradient(s * r * 0.34, r * 0.03, r * 0.08, s * r * 0.34, r * 0.03, r * 0.34);
+    g.addColorStop(0, "rgba(38,22,44,0.85)"); g.addColorStop(0.6, "rgba(52,34,60,0.5)"); g.addColorStop(1, "rgba(52,34,60,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s * r * 0.34, r * 0.03, r * 0.34, 0, Math.PI * 2); ctx.fill();
+  }
   for (const s of [-1, 1]) {
     const ex = s * r * 0.34, ey = -r * 0.02;
     ctx.fillStyle = INK;
@@ -127,6 +135,9 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     } else if (eyes === "wide") {
       ctx.fillStyle = "#fff"; stroke(0.016); ctx.beginPath(); ctx.ellipse(ex, ey, r * 0.19, r * 0.15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(ex + lx * 0.09, ey + (E.look ?? 0) * -r * 0.1, r * 0.045, r * 0.05, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (eyes === "stare") {
+      ctx.fillStyle = "#fdfdf4"; stroke(0.018); ctx.beginPath(); ctx.arc(ex, ey, r * (s > 0 ? 0.2 : 0.18), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#120a0c"; ctx.beginPath(); ctx.arc(ex, ey + r * 0.01, r * 0.042, 0, Math.PI * 2); ctx.fill();
     } else if (eyes === "lid") {
       ctx.beginPath(); ctx.ellipse(ex + lx * 0.05, ey + r * 0.02, r * 0.09, r * 0.08, 0, 0, Math.PI * 2); ctx.fill();
       stroke(0.018); ctx.beginPath(); ctx.moveTo(ex - r * 0.14, ey - r * 0.045); ctx.lineTo(ex + r * 0.14, ey - r * 0.045); ctx.stroke();
@@ -153,6 +164,15 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   else if (mt === "squiggle") { ctx.beginPath(); for (let i = 0; i <= 16; i++) { const x = -r * 0.22 + (i / 16) * r * 0.44; const yy = my + Math.sin((x / r) * 20) * r * 0.045; i ? ctx.lineTo(mx + x, yy) : ctx.moveTo(mx + x, yy); } ctx.stroke(); }
   else if (mt === "pressed") { stroke(0.022); ctx.beginPath(); ctx.moveTo(mx - r * 0.13, my); ctx.lineTo(mx + r * 0.13, my); ctx.stroke(); }
   else if (mt === "o") { ctx.fillStyle = "#5e1f22"; ctx.beginPath(); ctx.ellipse(mx, my, r * 0.07 * (0.7 + mp), r * 0.09 * (0.7 + mp), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  else if (mt === "creepgrin") {   // слишком широкая улыбка с зубами
+    const mw = r * 0.56, up = r * 0.16 * mp, dn = r * 0.46 * mp, y0 = my - r * 0.08;
+    const shape = () => { ctx.beginPath(); ctx.moveTo(-mw, y0 - up); ctx.quadraticCurveTo(0, y0 + up * 1.5, mw, y0 - up); ctx.quadraticCurveTo(0, y0 + dn * 2, -mw, y0 - up); ctx.closePath(); };
+    ctx.fillStyle = "#f3eedb"; shape(); ctx.fill(); ctx.save(); shape(); ctx.clip(); stroke(0.007, "#3a1a1c");
+    for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(i * mw / 6.5, y0 - up * 2); ctx.lineTo(i * mw / 6.8, y0 + dn * 2); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-mw, y0 - up); ctx.quadraticCurveTo(0, y0 + (up * 1.5 + dn * 2) / 2, mw, y0 - up); ctx.stroke(); ctx.restore();
+    stroke(0.02); shape(); ctx.stroke();
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * mw, y0 - up, r * 0.07, s > 0 ? -1.2 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 1.2); ctx.stroke(); }
+  }
   else if (mt === "scream") {   // крик ужаса: вытянутый рот, уголки вниз
     const k = 0.85 + 0.15 * Math.sin(rnd() * 6.28) + 0.35 * tk;
     ctx.fillStyle = "#3a0f14"; ctx.beginPath(); ctx.moveTo(mx - r * 0.2, my + r * 0.26 * k); ctx.bezierCurveTo(mx - r * 0.17, my - r * 0.26 * k, mx + r * 0.17, my - r * 0.26 * k, mx + r * 0.2, my + r * 0.26 * k);
