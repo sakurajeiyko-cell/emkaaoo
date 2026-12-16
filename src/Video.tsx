@@ -1,369 +1,270 @@
-// РОЛИК «Don't answer the knock»: ночь, дом, стук в дверь. Всё время — в секундах ГОЛОСА.
+// РОЛИК «The medium popcorn is a trap» (эффект приманки). Все ключи привязаны к словам голоса: at(абзац, слово).
 // Голос и музыка сводятся в .github/workflows/render.yml — здесь только картинка и субтитры.
-import React from "react";
+import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import plan from "./plan.json";
-import { T } from "./timing";
-import { FPS, VFPS, Scene3D, Room, Box, Sign, Shelf, Plant, Bench, Clock, Mirror, Doodle, Actor, CamKey,
-  bonkAt, useSec, HIP, HEAD_Z, REST_F, REST_B, LightPreset, canvasTex } from "./kit";
+import { FPS, VFPS, Scene3D, Room, Box, Sign, Plant, Lamp, Clock, Monitor, Doodle, Actor, CamKey,
+  pointKeys, bonkAt, useSec, canvasTex, HIP, HEAD_Z, REST_F, REST_B, LightPreset } from "./kit";
+import { Cyl, Ball, Rug, Pop, Flip, up, D, Bubble, Frame, Street, Balloons, V3, K3, clamp } from "./sets";
+import { at, END } from "./timing";
 
 const fontFamily = "Montserrat";
 loadFont({ family: fontFamily, url: staticFile("fonts/montserrat-latin-900-normal.woff2"), weight: "900" });
-type V3 = [number, number, number];
-type K3 = [number, number, number];
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const INK = "#1d1f23", NIGHT = "#0a1230", SNOW = "#dfe9ff";
+const RED = "#d64545", YEL = "#ffd23f", INK = "#1d1f23", WHT = "#ffffff", GRN = "#3f8a4b";
 
-// ===================================================================== реквизит
-const Cyl: React.FC<{ p: V3; r: number; r2?: number; h: number; c: string; rot?: V3; n?: number }> = ({ p, r, r2, h, c, rot = [0, 0, 0], n = 24 }) => (
-  <mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r2 ?? r, r, h, n]} /><meshStandardMaterial color={c} roughness={0.7} /></mesh>);
-const Ball: React.FC<{ p: V3; r: number; c: string; s?: V3 }> = ({ p, r, c, s = [1, 1, 1] }) => (
-  <mesh position={p} scale={s} castShadow receiveShadow><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color={c} roughness={0.85} /></mesh>);
-const Glow: React.FC<{ p: V3; s: V3; c: string; k?: number }> = ({ p, s, c, k = 1.4 }) => (
-  <mesh position={p}><boxGeometry args={s} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(k)} toneMapped={false} /></mesh>);
-const Pop: React.FC<{ at: number; p: V3; children: React.ReactNode }> = ({ at, p, children }) => {
-  const s = useSec(); const k = s >= at ? bonkAt(s, at, 0.5) : 0.0001;
-  return <group position={p} scale={[k, k, k]}>{children}</group>;
-};
-// дрожание двери от ударов
-const knock = (s: number, hits: number[]) => hits.reduce((a, h) => { const d = s - h; return d > 0 && d < 0.5 ? a + Math.exp(-d * 11) * Math.cos(d * 60) : a; }, 0);
-// рукописный лист: один и тот же почерк на записке и на списке покупок
-const Paper: React.FC<{ p: V3; w: number; h: number; lines: string[]; size: number; bg?: string; rot?: number }> = ({ p, w, h, lines, size, bg = "#fff3b8", rot = 0 }) => {
-  const tex = React.useMemo(() => canvasTex(640, Math.round((640 * h) / w), (g) => {
-    const H = (640 * h) / w;
-    g.fillStyle = bg; g.fillRect(0, 0, 640, H); g.strokeStyle = "#b3261e"; g.fillStyle = "#b3261e"; g.lineCap = "round"; g.lineJoin = "round";
-    g.font = `italic 900 ${size}px Montserrat, Arial`; g.textAlign = "center"; g.textBaseline = "middle";
-    lines.forEach((t, i) => { g.save(); g.translate(320, ((i + 0.6) * H) / (lines.length + 0.2)); g.rotate((i % 2 ? 1 : -1) * 0.035); g.fillText(t, 0, 0); g.restore(); });
-  }), []);
-  return (<group position={p} rotation={[0, 0, rot]}>
-    <Box p={[0, 0, -0.006]} s={[w + 0.012, h + 0.012, 0.008]} c={INK} line={false} />
-    <mesh><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.45} /></mesh>
-    <Box p={[0, h / 2, 0.004]} s={[0.12, 0.035, 0.004]} c="#8fd3ff" line={false} rot={[0, 0, 0.08]} />
-  </group>);
-};
-const NOTE = ["DON'T", "ANSWER", "THE KNOCK"], LIST = ["MILK", "EGGS", "COCOA", "SOCKS"];
-
-// входная дверь; петли слева, open — угол (рад) внутрь/наружу
-const FrontDoor: React.FC<{ p: V3; open?: number; jolt?: number; note?: boolean; hole?: boolean; feet?: boolean; pulse?: number; c?: string }> = ({ p, open = 0, jolt = 0, note, hole, feet, pulse = 1, c = "#b5382f" }) => (
-  <group position={p}>
-    {[-0.55, 0.55].map((x) => <Box key={x} p={[x, 1.1, 0]} s={[0.12, 2.2, 0.16]} c="#e9e2cf" />)}
-    <Box p={[0, 2.24, 0]} s={[1.24, 0.12, 0.16]} c="#e9e2cf" />
-    <group position={[-0.49 + jolt * 0.012, 0, 0]} rotation={[0, open + jolt * 0.03, jolt * 0.006]}>
-      <Box p={[0.49, 1.08, 0]} s={[0.96, 2.14, 0.07]} c={c} r={0.5} />
-      {[0.27, 0.71].flatMap((x) => [0.5, 1.82].map((y) => <Box key={x + "_" + y} p={[x, y, 0.038]} s={[0.32, y < 1 ? 0.62 : 0.36, 0.015]} c="#982c25" />))}
-      <Ball p={[0.88, 1.0, 0.07]} r={0.045} c="#f2c230" />
-      <Box p={[0.88, 1.17, 0.045]} s={[0.07, 0.1, 0.02]} c="#f2c230" />
-      {hole ? <><Cyl p={[0.49, 1.48, 0.045]} r={0.035} h={0.02} c="#f2c230" rot={[Math.PI / 2, 0, 0]} /><Cyl p={[0.49, 1.48, 0.057]} r={0.02} h={0.01} c={INK} rot={[Math.PI / 2, 0, 0]} /></> : null}
-      {note ? <group position={[0.49, 1.13, 0.06]} scale={[pulse, pulse, 1]}><Paper p={[0, 0, 0]} w={0.5} h={0.42} lines={NOTE} size={88} rot={-0.04} /></group> : null}
-      {feet ? <><Glow p={[0.49, 0.045, 0.04]} s={[0.9, 0.05, 0.01]} c="#9cc4ff" k={1.5} />{[0.36, 0.62].map((x) => <Glow key={x} p={[x, 0.045, 0.048]} s={[0.13, 0.055, 0.01]} c="#05060c" k={1} />)}</> : null}
-    </group>
-  </group>);
-// вид в окно из прихожей: пустой снежный двор
-const YardWindow: React.FC<{ p: V3 }> = ({ p }) => {
-  const tex = React.useMemo(() => canvasTex(512, 512, (g) => {
-    const b = g.createLinearGradient(0, 0, 0, 360); b.addColorStop(0, "#0b1440"); b.addColorStop(1, "#33509a"); g.fillStyle = b; g.fillRect(0, 0, 512, 512);
-    g.fillStyle = "#fff"; for (let i = 0; i < 40; i++) g.fillRect((i * 137) % 512, (i * 71) % 250, 3, 3);
-    g.beginPath(); g.arc(400, 90, 38, 0, 7); g.fillStyle = "#fff6d0"; g.fill();
-    g.fillStyle = "#132a3a"; for (const [x, k] of [[60, 1], [170, 0.7], [470, 0.9]]) { g.beginPath(); g.moveTo(x, 330 - 190 * k); g.lineTo(x - 70 * k, 345); g.lineTo(x + 70 * k, 345); g.fill(); }
-    g.fillStyle = "#b9cdf5"; g.beginPath(); g.moveTo(0, 345); g.quadraticCurveTo(250, 310, 512, 350); g.lineTo(512, 512); g.lineTo(0, 512); g.fill();
-  }), []);
+// ===================================================================== попкорн
+// ведро: r — радиус сверху, h — высота; начало координат — дно
+const Bucket: React.FC<{ p?: V3; r: number; h: number; c?: string; letter?: string; dusty?: boolean }> = ({ p = [0, 0, 0], r, h, c = RED, letter, dusty }) => {
+  const tex = useMemo(() => canvasTex(1024, 256, (g) => {
+    for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#fffaf0" : c; g.fillRect(i * 64, 0, 64, 256); }
+  }), [c]);
+  const pop = useMemo(() => Array.from({ length: 46 }, (_, i) => {
+    const a = i * 2.39996, q = Math.sqrt((i + 0.5) / 46) * r * 0.95;
+    return { p: [Math.cos(a) * q, h + (1 - (q / r) ** 2) * r * 0.55 + (i % 3) * r * 0.05, Math.sin(a) * q] as V3, s: r * (0.2 + (i % 4) * 0.025), c: ["#fff6d8", "#ffeaa6", "#fffdf2", "#ffdf7e"][i % 4] };
+  }), [r, h]);
   return (<group position={p}>
-    <Box p={[0, 0, -0.02]} s={[1.14, 1.14, 0.06]} c="#e9e2cf" />
-    <mesh position={[0, 0, 0.015]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tex} /></mesh>
-    <Box p={[0, 0, 0.03]} s={[0.04, 1, 0.03]} c="#e9e2cf" /><Box p={[0, 0, 0.03]} s={[1, 0.04, 0.03]} c="#e9e2cf" />
-    <Box p={[0, -0.6, 0.08]} s={[1.3, 0.05, 0.2]} c="#e9e2cf" />
-    {[-0.68, 0.68].map((x) => <Box key={x} p={[x, 0, 0.07]} s={[0.26, 1.4, 0.06]} c="#7a3f8e" />)}
-    <Box p={[0, 0.74, 0.07]} s={[1.75, 0.04, 0.04]} c="#c8a24a" line={false} />
+    <mesh position={[0, h / 2, 0]} castShadow receiveShadow><cylinderGeometry args={[r, r * 0.74, h, 32]} /><meshStandardMaterial map={tex} roughness={0.6} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.15} /></mesh>
+    {[[h, r], [0, r * 0.74]].map(([y, q], i) => <mesh key={i} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[q, 0.012, 8, 32]} /><meshStandardMaterial color="#20180f" /></mesh>)}
+    {pop.map((k, i) => <mesh key={i} position={k.p} castShadow><icosahedronGeometry args={[k.s, 1]} /><meshStandardMaterial color={dusty ? "#b9b3a2" : k.c} roughness={0.8} /></mesh>)}
+    {letter ? <Sign p={[0, h * 0.5, r * 1.0]} w={r * 0.95} h={r * 0.95} text={letter} bg={YEL} fg={INK} glow={0.5} sz={380} /> : null}
   </group>);
 };
-const TableLamp: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (
-  <group position={p}><Cyl p={[0, 0.13, 0]} r={0.05} h={0.26} c="#2f9e9a" />
-    <mesh position={[0, 0.34, 0]}><cylinderGeometry args={[0.09, 0.15, 0.18, 20, 1, true]} /><meshStandardMaterial color="#f6e3b0" side={THREE.DoubleSide} emissive="#ffb04a" emissiveIntensity={0.9 * k} /></mesh>
-    <pointLight position={[0, 0.35, 0.25]} intensity={2.6 * k} decay={1.4} color="#ffb860" /></group>);
-
-// ===================================================================== дом: гостиная (x −8.6…−3) + арка + прихожая с лестницей (x −3…3)
-const ChristmasTree: React.FC<{ p: V3 }> = ({ p }) => { const s = useSec(); return (
-  <group position={p}><Cyl p={[0, 0.12, 0]} r={0.16} h={0.24} c="#b5382f" />
-    {[0, 1, 2, 3].map((i) => <Cyl key={i} p={[0, 0.55 + i * 0.36, 0]} r={0.58 - i * 0.12} r2={0.06} h={0.55} c={i % 2 ? "#2f7a4a" : "#276a40"} n={10} />)}
-    {Array.from({ length: 18 }, (_, i) => { const y = 0.42 + (i / 18) * 1.25, rr = 0.56 * (1 - (y - 0.4) / 1.65), a = i * 1.1 + 0.3;
-      return <mesh key={i} position={[Math.sin(a) * rr, y, Math.abs(Math.cos(a)) * rr + 0.04]}><sphereGeometry args={[0.035, 8, 6]} /><meshBasicMaterial color={new THREE.Color(["#ffd23f", "#ff5f5f", "#6fb3ff", "#ff8fe0"][i % 4]).multiplyScalar(0.8 + 0.6 * Math.abs(Math.sin(s * 1.6 + i)))} toneMapped={false} /></mesh>; })}
-    <Glow p={[0, 1.98, 0]} s={[0.12, 0.12, 0.05]} c="#ffd23f" k={1.5} />
-    {[[-0.35, "#2f6fd6", "#ffd23f"], [0.05, "#d64545", "#f6f3ea"], [0.42, "#8e6bd6", "#7cc243"]].map(([x, c, b], i) => <group key={i} position={[x as number, 0.11 + i * 0.015, 0.5]}><Box p={[0, 0, 0]} s={[0.26, 0.22 + i * 0.03, 0.24]} c={c as string} /><Box p={[0, 0, 0]} s={[0.05, 0.225 + i * 0.03, 0.245]} c={b as string} line={false} /></group>)}
-  </group>); };
-const Fireplace: React.FC<{ p: V3 }> = ({ p }) => { const s = useSec(); const f = 0.85 + 0.15 * Math.sin(s * 9) * Math.sin(s * 5.3); return (
-  <group position={p}><Box p={[0, 0.55, 0]} s={[1.3, 1.1, 0.4]} c="#8a4a3a" /><Box p={[0, 1.14, 0.04]} s={[1.5, 0.09, 0.5]} c="#6e4128" /><Box p={[0, 2.1, -0.06]} s={[0.9, 1.85, 0.26]} c="#7d4234" />
-    {Array.from({ length: 9 }, (_, i) => <Box key={i} p={[-0.52 + (i % 2) * 1.04, 0.12 + i * 0.11, 0.205]} s={[0.2, 0.08, 0.01]} c={i % 3 ? "#9c5846" : "#73392c"} line={false} />)}
-    <Box p={[0, 0.4, 0.2]} s={[0.76, 0.66, 0.02]} c="#140a0a" />
-    {[-0.12, 0.12].map((x) => <Cyl key={x} p={[x, 0.15, 0.24]} r={0.05} h={0.4} c="#5a3018" rot={[0, 0, Math.PI / 2 + x]} />)}
-    {[-0.16, 0, 0.15].map((x, i) => <mesh key={x} position={[x, 0.3 + (i % 2) * 0.05, 0.25]} scale={[1, f + (i % 2) * 0.25, 0.4]}><coneGeometry args={[0.1, 0.34, 8]} /><meshBasicMaterial color={i % 2 ? "#ffd23f" : "#ff8a2a"} toneMapped={false} /></mesh>)}
-    <pointLight position={[0, 0.5, 0.6]} intensity={2.2 * f} decay={1.5} color="#ff8a3a" />
-    {[[-0.5, "#d64545"], [-0.2, "#3f8a4b"], [0.42, "#f2c230"]].map(([x, c], i) => <group key={i} position={[x as number, 0.98, 0.3]}><Box p={[0, 0, 0]} s={[0.12, 0.24, 0.04]} c={c as string} /><Box p={[0.04, -0.12, 0]} s={[0.19, 0.08, 0.04]} c={c as string} line={false} /><Box p={[0, 0.11, 0]} s={[0.14, 0.06, 0.05]} c="#f6f3ea" line={false} /></group>)}
-    <Cyl p={[-0.45, 1.28, 0.05]} r={0.035} h={0.2} c="#f6f3ea" /><Glow p={[-0.45, 1.41, 0.05]} s={[0.03, 0.06, 0.03]} c="#ffc04a" k={1.5} />
-    <Sign p={[0.0, 1.75, 0.08]} w={0.56} h={0.66} text="ME" bg="#2fe0c8" fg="#14123a" glow={0.2} sz={190} />
-    <Cyl p={[0.5, 1.26, 0.05]} r={0.06} h={0.15} c="#2f6fd6" /></group>); };
-const SOFA_X = -5.55;
-const Living: React.FC = () => { const s = useSec(); const tv = 0.8 + 0.5 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 3.3 + 1)); return (<>
-  <Box p={[-5.8, 1.5, -2.05]} s={[5.6, 3, 0.1]} c="#6a3f58" r={0.85} /><Box p={[-5.8, 0.45, -1.98]} s={[5.6, 0.9, 0.04]} c="#4c2c40" /><Box p={[-5.8, 0.92, -1.95]} s={[5.6, 0.04, 0.05]} c="#e9e2cf" />
-  <Box p={[-8.65, 1.5, 0]} s={[0.1, 3, 4]} c="#6a3f58" />
-  {/* диван, плед, подушки */}
-  <group position={[SOFA_X, 0, -1.5]}>
-    <Box p={[0, 0.24, 0.08]} s={[1.9, 0.36, 0.8]} c="#2f7f8a" /><Box p={[0, 0.62, -0.28]} s={[1.9, 0.75, 0.22]} c="#37929e" />
-    {[-1.02, 1.02].map((x) => <Box key={x} p={[x, 0.38, 0.06]} s={[0.22, 0.66, 0.84]} c="#286d77" />)}
-    {[-0.46, 0.46].map((x) => <Box key={x} p={[x, 0.47, 0.12]} s={[0.88, 0.12, 0.7]} c="#3fa3b0" />)}
-    <Box p={[-0.68, 0.7, 0.02]} s={[0.36, 0.36, 0.12]} c="#f2c230" rot={[-0.2, 0, 0.2]} /><Box p={[0.7, 0.7, 0.02]} s={[0.36, 0.36, 0.12]} c="#e46b2b" rot={[-0.2, 0, -0.15]} />
-    <Box p={[0.62, 0.55, 0.2]} s={[0.5, 0.05, 0.72]} c="#d64545" rot={[0, 0.1, 0]} /><Box p={[0.62, 0.36, 0.5]} s={[0.5, 0.34, 0.04]} c="#b5382f" rot={[0, 0.1, 0]} /></group>
-  <Sign p={[-5.95, 1.95, -1.98]} w={0.5} h={0.64} text="♥" bg="#e46b2b" fg="#fff3d8" glow={0.2} sz={230} /><Sign p={[-5.3, 2.05, -1.98]} w={0.42} h={0.42} text="HOME" bg="#ffd23f" fg={INK} glow={0.2} sz={130} /><Sign p={[-5.3, 1.6, -1.98]} w={0.42} h={0.3} text="SWEET" bg="#f6f3ea" fg={INK} glow={0.2} sz={110} />
-  <Clock p={[-4.72, 2.2, -1.97]} hh={3} mm={0} r={0.2} />
-  {/* торшер, столик с попкорном, ковёр, тапки */}
-  <Cyl p={[-4.3, 0.75, -1.65]} r={0.02} h={1.5} c={INK} /><Cyl p={[-4.3, 0.02, -1.65]} r={0.15} h={0.04} c={INK} /><mesh position={[-4.3, 1.56, -1.65]}><cylinderGeometry args={[0.12, 0.22, 0.28, 20, 1, true]} /><meshStandardMaterial color="#f6e3b0" side={THREE.DoubleSide} emissive="#ffb04a" emissiveIntensity={0.9} /></mesh><pointLight position={[-4.3, 1.5, -1.2]} intensity={2.6} decay={1.4} color="#ffb860" />
-  <Box p={[-5.8, 0.008, -0.6]} s={[2.6, 0.012, 1.5]} c="#d9b36a" line={false} /><Box p={[-5.8, 0.012, -0.6]} s={[2.2, 0.012, 1.15]} c="#a8434a" line={false} />
-  <Box p={[-6.35, 0.34, -0.55]} s={[0.7, 0.05, 0.45]} c="#8e5a36" />{[-6.62, -6.08].map((x) => <Box key={x} p={[x, 0.16, -0.55]} s={[0.05, 0.32, 0.38]} c="#6e4128" line={false} />)}
-  <Cyl p={[-6.45, 0.45, -0.55]} r={0.08} r2={0.12} h={0.17} c="#d64545" />{[0, 1, 2, 3, 4].map((i) => <Ball key={i} p={[-6.45 + Math.sin(i * 1.3) * 0.06, 0.56, -0.55 + Math.cos(i * 1.3) * 0.06]} r={0.04} c="#fff3d0" />)}<Box p={[-6.18, 0.375, -0.5]} s={[0.07, 0.03, 0.2]} c={INK} rot={[0, 0.4, 0]} />
-  {/* отсвет телевизора */}
-  <pointLight position={[-5.6, 1.2, 1.4]} intensity={1.8 * tv} decay={1.3} color="#8fb8ff" />
-  <Fireplace p={[-7.35, 0, -1.8]} />
-  <ChristmasTree p={[-3.62, 0, -1.45]} />
-  {/* кухонный уголок */}
-  <Box p={[-8.35, 0.9, -0.6]} s={[0.55, 1.8, 0.6]} c="#e8ecf0" r={0.4} /><Box p={[-8.06, 1.2, -0.42]} s={[0.03, 0.4, 0.04]} c="#8d939b" /><Box p={[-8.35, 0.45, 0.4]} s={[0.55, 0.9, 1.3]} c="#3f8a4b" /><Box p={[-8.35, 0.92, 0.4]} s={[0.6, 0.05, 1.35]} c="#f6f3ea" />
-  {/* арка в прихожую */}
-  <Box p={[-3.0, 1.5, -1.68]} s={[0.14, 3, 0.64]} c="#54566a" /><Box p={[-3.0, 1.1, -1.34]} s={[0.2, 2.2, 0.08]} c="#e9e2cf" /><Box p={[-3.0, 2.62, 0.2]} s={[0.14, 0.76, 3.2]} c="#54566a" /><Box p={[-3.0, 2.22, 0.2]} s={[0.2, 0.08, 3.2]} c="#e9e2cf" />
-</>); };
-const Stairs: React.FC = () => (<>
-  {Array.from({ length: 8 }, (_, i) => <React.Fragment key={i}><Box p={[-1.83 - i * 0.145, 0.15 * (i + 1), -1.68]} s={[0.145, 0.3 * (i + 1), 0.6]} c={i % 2 ? "#7a4a2c" : "#85522f"} /><Box p={[-1.82 - i * 0.145, 0.3 * (i + 1) + 0.012, -1.68]} s={[0.17, 0.025, 0.36]} c="#b5382f" line={false} /></React.Fragment>)}
-  {Array.from({ length: 7 }, (_, i) => <Box key={i} p={[-1.83 - i * 0.145, 0.3 * (i + 1) + 0.3, -1.36]} s={[0.03, 0.6, 0.03]} c="#e9e2cf" line={false} />)}
-  <Box p={[-2.27, 1.83, -1.36]} s={[2.15, 0.06, 0.06]} c="#5a3420" rot={[0, 0, -1.12]} /><Box p={[-1.74, 0.5, -1.36]} s={[0.1, 1.0, 0.1]} c="#5a3420" /><Ball p={[-1.74, 1.05, -1.36]} r={0.07} c="#f2c230" />
-</>);
-const Hall: React.FC<{ hits?: number[]; note?: boolean; feet?: boolean; full?: boolean; pulse?: [number, number]; lamp?: (s: number) => number; children?: React.ReactNode }> = ({ hits = [], note = true, feet, full, pulse = [1e9, 1e9], lamp, children }) => {
-  const s = useSec(); const j = knock(s, hits); const k = lamp ? lamp(s) : 1; const lp = bonkAt(s, pulse[0], 0.45);
-  return (<>
-    {/* пол и потолок на весь дом, стены прихожей */}
-    <Box p={[-2.8, -0.05, 0]} s={[11.8, 0.1, 4.4]} c="#5a3a26" line={false} r={0.8} />{Array.from({ length: 9 }, (_, i) => <Box key={i} p={[-2.8, 0.002, -1.8 + i * 0.45]} s={[11.8, 0.004, 0.012]} c="#3e2718" line={false} />)}
-    <Box p={[-2.8, 3.05, 0]} s={[11.8, 0.1, 4.4]} c="#3a4258" />
-    <Box p={[0, 1.5, -2.05]} s={[6, 3, 0.1]} c="#3f6b78" r={0.85} /><Box p={[3.05, 1.5, 0]} s={[0.1, 3, 4]} c="#3f6b78" /><Box p={[0, 0.45, -1.98]} s={[6, 0.9, 0.04]} c="#2b4a58" /><Box p={[0, 0.92, -1.95]} s={[6, 0.04, 0.05]} c="#e9e2cf" />
-    {full ? <Living /> : <Box p={[-3.05, 1.5, 0]} s={[0.1, 3, 4]} c="#3f6b78" />}
-    <Stairs />
-    <FrontDoor p={[0.75, 0, -1.93]} jolt={j} note={note} hole feet={feet} pulse={bonkAt(s, pulse[1], 0.3)} />
-    <Box p={[0.75, 0.012, -1.35]} s={[1.0, 0.02, 0.55]} c="#8a6a3a" />
-    <Box p={[0.75, 0.025, -1.35]} s={[0.8, 0.004, 0.38]} c="#a8844e" line={false} />
-    <YardWindow p={[-1.02, 1.5, -1.96]} />
-    <Clock p={[1.62, 2.3, -1.97]} hh={3} mm={0} r={0.17} />
-    {/* вешалка с одеждой и обувь */}
-    <Box p={[2.1, 1.62, -1.95]} s={[0.9, 0.08, 0.05]} c="#7a4a2c" /><Box p={[2.1, 1.9, -1.88]} s={[1.0, 0.04, 0.24]} c="#7a4a2c" /><Cyl p={[1.85, 2.0, -1.88]} r={0.1} h={0.16} c="#e46b2b" /><Cyl p={[1.85, 1.94, -1.88]} r={0.16} h={0.02} c="#e46b2b" /><Box p={[2.3, 2.01, -1.88]} s={[0.4, 0.18, 0.2]} c="#c9a070" />
-    {[["#d99a2e", 1.82], ["#3f8a4b", 2.12], ["#8e6bd6", 2.4]].map(([c, x], i) => <Box key={i} p={[x as number, 1.2 - (i % 2) * 0.04, -1.86]} s={[0.24, 0.78, 0.12]} c={c as string} rot={[0, 0, (i - 1) * 0.04]} />)}
-    {[1.75, 1.92, 2.2, 2.37].map((x, i) => <Box key={x} p={[x, 0.05, -1.65]} s={[0.11, 0.1, 0.26]} c={i < 2 ? "#d64545" : "#2f6fd6"} rot={[0, (i % 2 ? 1 : -1) * 0.08, 0]} />)}
-    {/* комод под окном */}
-    <Box p={[-0.95, 0.36, -1.72]} s={[1.3, 0.72, 0.42]} c="#8e5a36" />
-    {[-1.27, -0.63].flatMap((x) => [0.22, 0.52].map((y) => <React.Fragment key={x + "_" + y}><Box p={[x, y, -1.5]} s={[0.56, 0.25, 0.015]} c="#a56c43" /><Ball p={[x, y, -1.48]} r={0.02} c="#f2c230" /></React.Fragment>))}
-    <TableLamp p={[-1.42, 0.72, -1.7]} k={k} />
-    <Plant p={[-0.45, 0.72, -1.75]} h={0.28} />
-    <Box p={[-0.95, 0.76, -1.66]} s={[0.22, 0.06, 0.28]} c="#d64545" rot={[0, 0.3, 0]} /><Box p={[-0.95, 0.81, -1.66]} s={[0.2, 0.04, 0.25]} c="#f2c230" rot={[0, -0.1, 0]} />
-    <Cyl p={[-0.72, 0.75, -1.58]} r={0.07} h={0.04} c="#2fe0c8" /><Box p={[-0.72, 0.785, -1.58]} s={[0.09, 0.012, 0.03]} c="#f2c230" rot={[0, 0.5, 0.1]} line={false} />
-    {/* список покупок тем же почерком */}
-    <group position={[-0.02, 1.5, -1.95]} scale={[lp, lp, 1]}><Paper p={[0, 0, 0]} w={0.25} h={0.36} lines={LIST} size={118} bg="#f6f3ea" rot={0.03} /></group>
-    {/* люстра */}
-    <group position={[0, 2.95, -0.7]} rotation={[0, 0, j * 0.12 + Math.sin(s * 2) * 0.03]}><Box p={[0, -0.18, 0]} s={[0.02, 0.36, 0.02]} c={INK} line={false} /><mesh position={[0, -0.42, 0]}><coneGeometry args={[0.24, 0.2, 20, 1, true]} /><meshStandardMaterial color="#c8a24a" side={THREE.DoubleSide} emissive="#ffb04a" emissiveIntensity={0.5 * k} /></mesh></group>
-    <Cyl p={[1.5, 0.22, -1.75]} r={0.1} h={0.44} c="#2f6fd6" /><Box p={[1.52, 0.5, -1.75]} s={[0.03, 0.7, 0.03]} c="#ff5fa2" rot={[0, 0, -0.12]} line={false} />
-    <Bench p={[2.65, 0, -0.5]} rotY={-Math.PI / 2} w={1.2} c="#a56c43" /><Mirror p={[2.98, 1.5, -0.6]} scale={0.0001} />
-    <Box p={[0, 0.006, -0.5]} s={[3.0, 0.01, 1.2]} c="#7a3f8e" line={false} /><Box p={[0, 0.009, -0.5]} s={[2.6, 0.01, 0.85]} c="#c98a4e" line={false} />
-    <pointLight position={[0.9, 2.3, 0.4]} intensity={2.4 * k} decay={1.3} color="#ffcf90" />
-    {children}
-  </>);
+const SIZES = { S: { x: -0.8, r: 0.13, h: 0.22 }, M: { x: -0.06, r: 0.18, h: 0.34 }, L: { x: 0.78, r: 0.26, h: 0.48 } };
+const SHELF = 1.52;
+type TagKeys = [number, string, string, string][];
+// место на витрине: ведро + ценник
+const Slot: React.FC<{ k: "S" | "M" | "L"; show?: number; tag: TagKeys; bonks?: number[]; dusty?: boolean; children?: React.ReactNode }> = ({ k, show = -1, tag, bonks = [], dusty, children }) => {
+  const s = useSec(), z = SIZES[k];
+  let b = s >= show ? bonkAt(s, show, 0.5) : 0.0001; for (const t of bonks) b *= bonkAt(s, t, 0.25);
+  return (<group position={[z.x, 0, -1.72]}>
+    <group position={[0, SHELF + 0.02, 0]} scale={[b, b, b]} visible={b > 0.001}><Bucket r={z.r} h={z.h} letter={k} dusty={dusty} />{children}</group>
+    <Flip p={[0, SHELF - 0.16, 0.2]} w={0.56} h={0.25} keys={tag} sz={180} />
+  </group>);
+};
+// клетка-ловушка, падающая на средний
+const Cage: React.FC<{ t: number }> = ({ t }) => {
+  const s = useSec(); if (s < t - 0.3) return null;
+  const y = interpolate(s, [t - 0.22, t], [1.1, 0], { ...clamp, easing: (k) => k * k }) + (s > t ? Math.abs(Math.sin((s - t) * 16)) * 0.06 * Math.exp(-(s - t) * 7) : 0);
+  const R = 0.29, H = 0.62;
+  return (<group position={[0, y, 0]}>
+    {Array.from({ length: 12 }, (_, i) => <Cyl key={i} p={[Math.cos((i / 12) * 6.283) * R, H / 2, Math.sin((i / 12) * 6.283) * R]} r={0.013} h={H} c="#2a2d33" rough={0.3} />)}
+    {[0.01, H].map((q) => <mesh key={q} position={[0, q, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[R, 0.02, 8, 32]} /><meshStandardMaterial color="#2a2d33" /></mesh>)}
+    <Cyl p={[0, H, 0]} r={R} h={0.02} c="#3a3e46" /><Ball p={[0, H + 0.06, 0]} r={0.05} c={YEL} />
+  </group>);
 };
 
-// ===================================================================== улица
-const Snowfall: React.FC<{ n?: number }> = ({ n = 110 }) => {
+// ===================================================================== фойе кинотеатра
+const Poster: React.FC<{ p: V3; a: string; b: string; bg: string; fg: string; ic: string }> = ({ p, a, b, bg, fg, ic }) => (
+  <group position={p}><Box p={[0, 0, -0.015]} s={[0.62, 0.88, 0.03]} c="#c8a24a" />
+    <Sign p={[0, 0, 0.005]} w={0.55} h={0.8} text={ic} bg={bg} fg={fg} glow={0.4} sz={260} />
+    <Sign p={[0, 0.3, 0.01]} w={0.53} h={0.13} text={a} bg={bg} fg={WHT} glow={0.5} sz={86} /><Sign p={[0, -0.3, 0.01]} w={0.53} h={0.13} text={b} bg={bg} fg={WHT} glow={0.5} sz={86} /></group>);
+const Bulbs: React.FC<{ a: V3; b: V3; n: number }> = ({ a, b, n }) => {
   const s = useSec();
-  return <>{Array.from({ length: n }, (_, i) => {
-    const y = 3.4 - ((s * (0.35 + (i % 5) * 0.07) + i * 0.317) % 3.4);
-    return <mesh key={i} position={[-3.2 + ((i * 0.6180339) % 1) * 6.4 + Math.sin(s + i) * 0.08, y, -0.9 + ((i * 0.4142135) % 1) * 1.7]}><sphereGeometry args={[0.012 + (i % 3) * 0.004, 6, 5]} /><meshBasicMaterial color="#ffffff" /></mesh>;
-  })}</>;
+  return <>{Array.from({ length: n }, (_, i) => { const k = i / (n - 1), on = (i + Math.floor(s * 5)) % 3 ? 1.5 : 0.7;
+    return <mesh key={i} position={[a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]}><sphereGeometry args={[0.025, 10, 8]} /><meshBasicMaterial color={[on, on * 0.85, on * 0.45]} toneMapped={false} /></mesh>; })}</>;
 };
-const Tree: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (
-  <group position={p} scale={[k, k, k]}><Cyl p={[0, 0.25, 0]} r={0.1} h={0.5} c="#5a3a26" />
-    {[0, 1, 2].map((i) => <group key={i}><Cyl p={[0, 0.8 + i * 0.5, 0]} r={0.75 - i * 0.18} r2={0.05} h={0.8} c="#1f5a4a" n={9} /><Cyl p={[0, 1.02 + i * 0.5, 0]} r={0.36 - i * 0.09} r2={0.05} h={0.4} c={SNOW} n={9} /></group>)}</group>);
-const Sky: React.FC<{ z: number }> = ({ z }) => (<>
-  {Array.from({ length: 60 }, (_, i) => <mesh key={i} position={[-8 + ((i * 0.618) % 1) * 16, 1.8 + ((i * 0.414) % 1) * 7, z]}><sphereGeometry args={[0.025, 5, 4]} /><meshBasicMaterial color="#ffffff" /></mesh>)}
-  <mesh position={[2.8, 5.0, z]}><sphereGeometry args={[0.5, 24, 16]} /><meshBasicMaterial color={[1.3, 1.25, 1.05]} toneMapped={false} /></mesh>
+const PopMachine: React.FC<{ p: V3 }> = ({ p }) => {
+  const s = useSec();
+  return (<group position={p}>
+    <Box p={[0, 0.06, 0]} s={[0.5, 0.12, 0.4]} c={RED} /><Box p={[0, 0.68, 0]} s={[0.5, 0.12, 0.4]} c={RED} />
+    {[-1, 1].flatMap((a) => [-1, 1].map((b) => <Box key={a + "" + b} p={[a * 0.23, 0.37, b * 0.18]} s={[0.03, 0.5, 0.03]} c="#c8a24a" line={false} />))}
+    <mesh position={[0, 0.37, -0.17]}><planeGeometry args={[0.45, 0.5]} /><meshBasicMaterial color={[1.1, 0.85, 0.45]} toneMapped={false} /></mesh>
+    {Array.from({ length: 34 }, (_, i) => <Ball key={i} p={[((i * 7) % 10) * 0.044 - 0.2, 0.15 + (i % 3) * 0.045, ((i * 3) % 7) * 0.045 - 0.13]} r={0.035} c={i % 2 ? "#fff6d8" : "#ffe08a"} />)}
+    {Array.from({ length: 7 }, (_, i) => { const k = (s * 1.4 + i * 0.37) % 1; return <Ball key={"j" + i} p={[Math.sin(i * 2.1) * 0.15, 0.22 + Math.sin(k * Math.PI) * 0.32, 0.05]} r={0.028} c="#fff6d8" />; })}
+    <Sign p={[0, 0.68, 0.205]} w={0.46} h={0.1} text="POPCORN" bg={RED} fg={YEL} glow={0.6} sz={80} />
+  </group>);
+};
+const Post: React.FC<{ p: V3 }> = ({ p }) => <group position={p}><Cyl p={[0, 0.015, 0]} r={0.12} h={0.03} c="#c8a24a" /><Cyl p={[0, 0.35, 0]} r={0.02} h={0.7} c="#c8a24a" rough={0.3} /><Ball p={[0, 0.72, 0]} r={0.045} c="#c8a24a" /></group>;
+const Marquee: React.FC<{ keys: [number, string, string, string, number][] }> = ({ keys }) => {
+  const s = useSec(); let k = keys[0]; for (const q of keys) if (s >= q[0]) k = q; const b = bonkAt(s, k[0], 0.25);
+  return <group position={[0, 2.63, -1.9]} scale={[b, b, 1]}><Sign p={[0, 0, 0]} w={2.2} h={0.32} text={k[1]} bg={k[2]} fg={k[3]} glow={0.7} sz={k[4]} /></group>;
+};
+const Lobby: React.FC<{ sign?: [number, string, string, string, number][]; children?: React.ReactNode }> = ({ sign = [], children }) => (<>
+  <Room wall="#3f6fb5" floor="#8a2f3a" wain="#2c4f8a" ceil="#ffe9c4" window={false} />
+  <ambientLight intensity={0.55} />
+  <pointLight position={[0, 2.4, 0.8]} intensity={3.4} decay={1.2} color="#fff2dc" />
+  <pointLight position={[-1.9, 2.2, -0.8]} intensity={1.8} decay={1.3} color="#ffd9a8" /><pointLight position={[1.9, 2.2, -0.8]} intensity={1.8} decay={1.3} color="#ffd9a8" />
+  {Array.from({ length: 30 }, (_, i) => (i + Math.floor(i / 6)) % 2 ? null : <Box key={i} p={[-2.5 + (i % 6), 0.004, -1.5 + Math.floor(i / 6)]} s={[1, 0.008, 1]} c="#a83a46" line={false} />)}
+  {/* вывеска с лампочками */}
+  <Box p={[0, 2.63, -1.95]} s={[2.5, 0.42, 0.06]} c={RED} /><Marquee keys={[[-1, "SNACK BAR", "#fff6dc", RED, 56], ...sign]} />
+  <Bulbs a={[-1.2, 2.82, -1.9]} b={[1.2, 2.82, -1.9]} n={17} /><Bulbs a={[-1.2, 2.44, -1.9]} b={[1.2, 2.44, -1.9]} n={17} />
+  {/* витрина-полка */}
+  <Box p={[0, 1.9, -1.96]} s={[2.5, 0.92, 0.04]} c="#ffe08a" /><Box p={[0, SHELF - 0.02, -1.74]} s={[2.5, 0.05, 0.48]} c="#b8784a" />
+  {/* стойка */}
+  <Box p={[0, 0.31, -1.1]} s={[3.6, 0.62, 0.45]} c={RED} /><Box p={[0, 0.64, -1.1]} s={[3.7, 0.04, 0.52]} c="#fff6dc" />
+  {Array.from({ length: 9 }, (_, i) => <Box key={i} p={[-1.6 + i * 0.4, 0.31, -0.865]} s={[0.2, 0.6, 0.01]} c="#fff6dc" line={false} />)}
+  <PopMachine p={[-1.45, 0.66, -1.1]} />
+  {["#2f6fd6", "#e46b2b", "#7cc243"].map((c, i) => <group key={c}><Cyl p={[1.25 + i * 0.16, 0.77, -1.0]} r={0.055} h={0.2} c={c} /><Cyl p={[1.27 + i * 0.16, 0.9, -1.0]} r={0.008} h={0.16} c={WHT} /></group>)}
+  <Poster p={[-2.2, 1.55, -1.96]} a="SPACE" b="TACOS" bg="#4a3a7a" fg={YEL} ic="★" /><Poster p={[2.2, 1.55, -1.96]} a="LOVE" b="& SOCKS" bg="#ff5fa2" fg={WHT} ic="♥" />
+  <Post p={[-1.5, 0, -0.1]} /><Post p={[1.5, 0, -0.1]} /><Post p={[-2.3, 0, -0.1]} /><Post p={[2.3, 0, -0.1]} />
+  <Box p={[-1.9, 0.62, -0.1]} s={[0.8, 0.04, 0.04]} c="#8e1f2c" line={false} /><Box p={[1.9, 0.62, -0.1]} s={[0.8, 0.04, 0.04]} c="#8e1f2c" line={false} />
+  <Plant p={[-2.65, 0, -1.6]} h={0.8} /><Plant p={[2.65, 0, -1.6]} h={0.8} /><Lamp p={[-1.1, 2.97, -0.2]} glow={1.3} /><Lamp p={[1.1, 2.97, -0.2]} glow={1.3} />
+  {children}
 </>);
-const Fence: React.FC<{ z: number }> = ({ z }) => (<>
-  {Array.from({ length: 19 }, (_, i) => <React.Fragment key={i}><Box p={[-4 + i * 0.44, 0.4, z]} s={[0.13, 0.8, 0.05]} c="#c9b79a" /><Box p={[-4 + i * 0.44, 0.83, z]} s={[0.16, 0.06, 0.09]} c="#f4f8ff" line={false} /></React.Fragment>)}
-  <Box p={[0, 0.55, z - 0.04]} s={[8.4, 0.08, 0.04]} c="#a8947a" /></>);
-const StreetLight: React.FC<{ p: V3 }> = ({ p }) => (
-  <group position={p}><Box p={[0, 1.3, 0]} s={[0.08, 2.6, 0.08]} c="#2a2d33" /><Box p={[0.18, 2.6, 0]} s={[0.45, 0.06, 0.08]} c="#2a2d33" /><Glow p={[0.34, 2.53, 0]} s={[0.2, 0.06, 0.14]} c="#ffd890" /><pointLight position={[0.34, 2.3, 0.1]} intensity={6} decay={1.4} color="#ffcf80" /></group>);
-const WARM = "#f0b060";
-const Gable: React.FC<{ z: number; c: string }> = ({ z, c }) => {
-  const sh = React.useMemo(() => { const q = new THREE.Shape(); q.moveTo(-3.5, 3.0); q.lineTo(3.5, 3.0); q.lineTo(0, 5.1); q.closePath(); return q; }, []);
-  return <mesh position={[0, 0, z]}><shapeGeometry args={[sh]} /><meshStandardMaterial color={c} roughness={0.85} side={THREE.DoubleSide} /></mesh>;
-};
-// фасад (стена z = −1.2): дверь слева, настоящее окно справа, за ним тёплая прихожая
-const Outside: React.FC<{ open?: number; jolt?: number; inside?: React.ReactNode; lurker?: boolean; children?: React.ReactNode }> = ({ open = 0, jolt = 0, inside, lurker, children }) => {
-  const Z = -1.2, c = "#4f6f9e";
-  return (<>
-    <Box p={[0, -0.05, 0.5]} s={[30, 0.1, 26]} c={SNOW} line={false} r={0.95} />
-    {/* стена с проёмами: дверь x −1.3…−0.2, окно x 0.2…1.5, y 0.7…1.85 */}
-    <Box p={[-2.3, 1.45, Z]} s={[2.0, 2.9, 0.14]} c={c} /><Box p={[-0.75, 2.6, Z]} s={[1.1, 0.6, 0.14]} c={c} line={false} />
-    <Box p={[0.0, 1.45, Z]} s={[0.4, 2.9, 0.14]} c={c} line={false} /><Box p={[2.5, 1.45, Z]} s={[2.0, 2.9, 0.14]} c={c} />
-    <Box p={[0.85, 0.35, Z]} s={[1.3, 0.7, 0.14]} c={c} line={false} /><Box p={[0.85, 2.375, Z]} s={[1.3, 1.05, 0.14]} c={c} line={false} />
-    {Array.from({ length: 8 }, (_, i) => <React.Fragment key={i}><Box p={[-2.35, 0.3 + i * 0.36, Z + 0.075]} s={[1.9, 0.015, 0.01]} c="#3a5580" line={false} /><Box p={[2.55, 0.3 + i * 0.36, Z + 0.075]} s={[1.9, 0.015, 0.01]} c="#3a5580" line={false} /></React.Fragment>)}
-    {/* рама окна, подоконник со снегом, ставни */}
-    <Box p={[0.85, 1.275, Z + 0.06]} s={[0.04, 1.15, 0.04]} c="#f6f3ea" line={false} />
-    {[0.18, 1.52].map((x) => <Box key={x} p={[x, 1.275, Z + 0.07]} s={[0.07, 1.25, 0.08]} c="#f6f3ea" />)}<Box p={[0.85, 1.88, Z + 0.07]} s={[1.42, 0.07, 0.08]} c="#f6f3ea" />
-    <Box p={[0.85, 0.67, Z + 0.13]} s={[1.5, 0.06, 0.2]} c="#f6f3ea" /><Ball p={[0.85, 0.71, Z + 0.14]} r={0.1} s={[6.8, 0.5, 0.9]} c="#f4f8ff" />
-    <Box p={[1.78, 1.275, Z + 0.09]} s={[0.36, 1.2, 0.05]} c="#b5382f" />
-    {/* крыша, сосульки, фонарь, номер, веранда */}
-    <Box p={[0, 2.98, Z + 0.35]} s={[7.2, 0.14, 1.0]} c="#4a3340" /><Box p={[0, 3.1, Z + 0.35]} s={[7.2, 0.14, 1.02]} c="#f4f8ff" line={false} />
-    {Array.from({ length: 16 }, (_, i) => <Cyl key={i} p={[-3.0 + i * 0.4, 2.82 - (i % 3) * 0.03, Z + 0.82]} r={0.003} r2={0.025} h={0.18 + (i % 3) * 0.08} c="#cfe6ff" n={6} />)}
-    <Box p={[-0.02, 1.8, Z + 0.12]} s={[0.1, 0.2, 0.1]} c={INK} /><Glow p={[-0.02, 1.79, Z + 0.14]} s={[0.07, 0.13, 0.09]} c="#ffd27a" /><pointLight position={[-0.02, 1.85, Z + 0.55]} intensity={2.6} decay={1.4} color="#ffc070" />
-    <Sign p={[-1.62, 1.6, Z + 0.09]} w={0.26} h={0.2} text="13" bg="#f6f3ea" fg={INK} glow={0.2} sz={280} />
-    <Box p={[-0.75, 0.04, Z + 0.5]} s={[1.6, 0.1, 0.9]} c="#8e5a36" /><Box p={[-0.75, 0.1, Z + 0.42]} s={[0.8, 0.02, 0.4]} c="#8a6a3a" />
-    <FrontDoor p={[-0.75, 0.05, Z]} open={open} jolt={jolt} />
-    {/* второй этаж: фронтон, скаты, чердачное окно, труба */}
-    <Gable z={Z + 0.07} c="#46648f" />
-    {[-1, 1].map((k) => <React.Fragment key={k}><Box p={[k * 1.87, 4.22, Z + 0.2]} s={[4.5, 0.14, 1.1]} c="#4a3340" rot={[0, 0, -k * 0.538]} /><Box p={[k * 1.93, 4.34, Z + 0.2]} s={[4.5, 0.12, 1.14]} c="#f4f8ff" rot={[0, 0, -k * 0.538]} line={false} /></React.Fragment>)}
-    <Box p={[0, 3.92, Z + 0.1]} s={[0.9, 0.9, 0.06]} c="#f6f3ea" /><Glow p={[0, 3.92, Z + 0.14]} s={[0.74, 0.74, 0.02]} c="#c98a3a" k={0.9} />
-    {lurker ? <><Glow p={[0.19, 3.75, Z + 0.155]} s={[0.17, 0.4, 0.004]} c="#07060a" k={1} /><mesh position={[0.19, 4.06, Z + 0.158]}><circleGeometry args={[0.15, 24]} /><meshBasicMaterial color="#07060a" /></mesh>
-      {[-0.05, 0.05].map((x) => <mesh key={x} position={[0.19 + x * 1.2, 4.07, Z + 0.162]}><circleGeometry args={[0.022, 12]} /><meshBasicMaterial color="#ffffff" /></mesh>)}</> : null}
-    <Box p={[0, 3.92, Z + 0.17]} s={[0.04, 0.78, 0.02]} c="#f6f3ea" line={false} /><Box p={[0, 3.92, Z + 0.17]} s={[0.78, 0.04, 0.02]} c="#f6f3ea" line={false} />
-    <Box p={[2.1, 4.75, Z - 0.1]} s={[0.5, 1.3, 0.5]} c="#8a4630" /><Box p={[2.1, 5.43, Z - 0.1]} s={[0.6, 0.1, 0.6]} c="#f4f8ff" />
-    {/* гирлянда под крышей */}
-    {Array.from({ length: 22 }, (_, i) => <mesh key={i} position={[-3.4 + i * 0.324, 2.84 - Math.abs(Math.sin(i * 1.05)) * 0.09, Z + 0.88]}><sphereGeometry args={[0.032, 8, 6]} /><meshBasicMaterial color={new THREE.Color(["#ffd23f", "#ff5f5f", "#5fd08a", "#6fb3ff"][i % 4]).multiplyScalar(1.3)} toneMapped={false} /></mesh>)}
-    {/* венок на двери */}
-    {open < 0.05 ? <mesh position={[-0.75, 1.62, Z + 0.09]}><torusGeometry args={[0.13, 0.04, 8, 20]} /><meshStandardMaterial color="#2f7a4a" /></mesh> : null}
-    {open < 0.05 ? <Ball p={[-0.75, 1.5, Z + 0.13]} r={0.035} c="#d64545" /> : null}
-    {/* внутри */}
-    <Box p={[0, 1.4, -3.1]} s={[6, 2.9, 0.1]} c={WARM} e="#d98a3a" ei={0.35} /><Box p={[0, -0.02, -2.2]} s={[6, 0.06, 1.8]} c="#7a4a2c" line={false} />
-    <Sign p={[0.45, 1.75, -3.03]} w={0.34} h={0.34} text="♥" bg="#e46b2b" fg="#fff3d8" glow={0.3} sz={320} /><Shelf p={[1.55, 0, -2.85]} w={0.9} h={1.8} />
-    <pointLight position={[0.6, 2.2, -2.0]} intensity={5} decay={1.2} color="#ffc070" />
-    {inside}
-    {/* двор */}
-    <Tree p={[-3.1, 0, -0.6]} k={1.1} /><Tree p={[3.3, 0, -0.4]} k={1.25} />
-    <Ball p={[2.5, 0.05, -0.6]} r={0.4} s={[1.5, 0.6, 1]} c={SNOW} /><Ball p={[-2.1, 0.02, -0.7]} r={0.35} s={[1.4, 0.6, 1]} c={SNOW} />
-    {/* снеговик */}
-    <group position={[2.35, 0, -0.15]}><Ball p={[0, 0.24, 0]} r={0.27} c="#f4f8ff" /><Ball p={[0, 0.62, 0]} r={0.19} c="#f4f8ff" /><Cyl p={[0, 0.6, 0.24]} r={0.03} r2={0.004} h={0.16} c="#e46b2b" rot={[Math.PI / 2, 0, 0]} />
-      {[-0.06, 0.06].map((x) => <Ball key={x} p={[x, 0.68, 0.17]} r={0.02} c={INK} />)}<Cyl p={[0, 0.84, 0]} r={0.14} h={0.16} c={INK} /><Cyl p={[0, 0.77, 0]} r={0.21} h={0.02} c={INK} /><Box p={[0, 0.46, 0.1]} s={[0.34, 0.07, 0.24]} c="#d64545" line={false} /></group>
-    <Snowfall />
-    {children}
-  </>);
-};
-// двор глазами того, кто смотрит в глазок
-const YardView: React.FC = () => (<>
-  <Box p={[0, -0.05, -3]} s={[18, 0.1, 14]} c={SNOW} line={false} r={0.95} />
-  <Box p={[0, 0.02, 0.2]} s={[1.6, 0.1, 1.0]} c="#8e5a36" />
-  <Fence z={-3.2} /><Sky z={-9} /><Tree p={[-2.4, 0, -4.2]} k={1.5} /><Tree p={[2.7, 0, -4.6]} k={1.7} /><Tree p={[-4.3, 0, -5]} k={1.8} />
-  <StreetLight p={[1.5, 0, -2.7]} />
-  <Box p={[-1.3, 0.5, -2.4]} s={[0.07, 1.0, 0.07]} c="#7a4a2c" /><Box p={[-1.3, 1.05, -2.4]} s={[0.3, 0.24, 0.4]} c="#d64545" /><Ball p={[-1.3, 1.18, -2.4]} r={0.15} s={[1.1, 0.4, 1.3]} c="#f4f8ff" />
-  <pointLight position={[0.3, 1.9, 1.0]} intensity={2.6} decay={1.4} color="#ffc070" /><Snowfall n={80} />
+
+// ===================================================================== зал
+const Seat: React.FC<{ p: V3 }> = ({ p }) => (<group position={p}>
+  <Box p={[0, 0.3, 0]} s={[0.5, 0.14, 0.42]} c="#b82f3c" /><Box p={[0, 0.62, -0.2]} s={[0.5, 0.6, 0.1]} c="#d64545" />{[-1, 1].map((k) => <Box key={k} p={[k * 0.28, 0.42, 0]} s={[0.06, 0.1, 0.4]} c="#2a2d33" />)}</group>);
+const Hall: React.FC<{ children?: React.ReactNode }> = ({ children }) => (<>
+  <Room wall="#5a3f8f" floor="#3a2a5f" wain="#46307a" ceil="#2f2350" window={false} />
+  <ambientLight intensity={0.6} /><pointLight position={[0, 2.2, 1.2]} intensity={4} decay={1.2} color="#fff0d8" />
+  {[0, 1].map((r) => <Box key={r} p={[0, 0.12 + r * 0.14, -1.05 - r * 0.75]} s={[6, 0.24 + r * 0.28, 0.75]} c="#4a357a" />)}
+  {[0, 1].flatMap((r) => [-2, -1, 0, 1, 2].map((i) => <Seat key={r + "" + i} p={[i * 0.72 + r * 0.2, 0.24 + r * 0.28, -1.0 - r * 0.75]} />))}
+  <Box p={[0, 2.15, -1.97]} s={[0.9, 0.4, 0.05]} c={INK} /><mesh position={[0, 2.15, -1.93]}><circleGeometry args={[0.12, 24]} /><meshBasicMaterial color={[1.8, 1.7, 1.3]} toneMapped={false} /></mesh>
+  {[-1.7, 1.7].map((x) => <group key={x}><Sign p={[x, 2.2, -1.96]} w={0.5} h={0.2} text="EXIT" bg={GRN} fg={WHT} glow={0.9} sz={130} /></group>)}
+  {[-2.4, -1.1, 1.1, 2.4].map((x) => <mesh key={x} position={[x, 1.75, -1.93]}><coneGeometry args={[0.12, 0.2, 16]} /><meshBasicMaterial color={[1.4, 1.0, 0.5]} toneMapped={false} /></mesh>)}
+  <Rug p={[0, 0.006, 0.4]} s={[6, 1.1]} c={RED} /><Bulbs a={[-2.8, 0.05, -0.1]} b={[2.8, 0.05, -0.1]} n={25} />
+  {children}
 </>);
-const Peephole: React.FC = () => (<AbsoluteFill style={{ background: "radial-gradient(circle 620px at 50% 43%, rgba(0,0,0,0) 72%, rgba(20,10,4,0.65) 86%, #050306 97%)" }} />);
+// предмет, едущий вместе с идущим героем
+const Carry: React.FC<{ walk: K3[]; off: V3; children: React.ReactNode }> = ({ walk, off, children }) => {
+  const s = useSec(); let [x, z] = [walk[walk.length - 1][1], walk[walk.length - 1][2]];
+  if (s <= walk[0][0]) [x, z] = [walk[0][1], walk[0][2]];
+  else for (let i = 1; i < walk.length; i++) if (s <= walk[i][0]) { const a = walk[i - 1], b = walk[i], q = (s - a[0]) / (b[0] - a[0]), k = q * q * (3 - 2 * q); x = a[1] + (b[1] - a[1]) * k; z = a[2] + (b[2] - a[2]) * k; break; }
+  const mv = s < walk[walk.length - 1][0] ? Math.abs(Math.sin(s * 11)) * 0.05 : 0;
+  return <group position={[x + off[0], off[1] + mv, z + off[2]]}>{children}</group>;
+};
+
+// ===================================================================== фотозона
+const Softbox: React.FC<{ p: V3; ry: number }> = ({ p, ry }) => (<group position={p} rotation={[0, ry, 0]}><Cyl p={[0, 0.85, 0]} r={0.02} h={1.7} c={INK} /><Box p={[0, 1.8, 0]} s={[0.55, 0.55, 0.12]} c={INK} />
+  <mesh position={[0, 1.8, 0.065]}><planeGeometry args={[0.48, 0.48]} /><meshBasicMaterial color={[1.15, 1.1, 1.0]} toneMapped={false} /></mesh></group>);
+const Photo: React.FC<{ children?: React.ReactNode }> = ({ children }) => (<>
+  <Room wall="#7fd6cf" floor="#e8b98a" wain="#4fb0a8" ceil="#ffffff" window={false} />
+  <ambientLight intensity={0.6} /><pointLight position={[0, 2.2, 1.0]} intensity={3.6} decay={1.2} color="#fff6ea" />
+  <Box p={[0, 1.35, -1.6]} s={[2.9, 2.3, 0.04]} c={YEL} /><Box p={[0, 0.01, -0.7]} s={[2.9, 0.02, 1.8]} c={YEL} line={false} />
+  {Array.from({ length: 15 }, (_, i) => <Ball key={i} p={[-1.2 + (i % 5) * 0.6, 0.75 + Math.floor(i / 5) * 0.62, -1.575]} r={0.09} c={["#ff8fbf", "#ffffff", "#e46b2b"][i % 3]} s={[1, 1, 0.1]} />)}
+  <Softbox p={[-1.75, 0, -0.9]} ry={0.5} /><Softbox p={[1.75, 0, -0.9]} ry={-0.5} />
+  <Sign p={[0, 2.82, -1.55]} w={1.6} h={0.26} text="PHOTO CORNER" bg="#ff5fa2" fg={WHT} glow={0.5} sz={52} />
+  <Balloons p={[-1.35, 1.0, -1.3]} /><Balloons p={[1.35, 1.0, -1.3]} cs={["#2fe0c8", "#ff5fa2", "#8e6bd6"]} />
+  <Plant p={[-2.5, 0, -1.6]} h={0.9} /><Plant p={[2.5, 0, -1.6]} h={0.9} />
+  <Frame p={[-2.2, 1.7, -1.97]} w={0.5} h={0.6} bg="#8e6bd6" fg={WHT} text="☺" sz={260} /><Frame p={[2.2, 1.7, -1.97]} w={0.5} h={0.6} bg={RED} fg={WHT} text="★" sz={260} />
+  {children}
+</>);
+// рамка полароида вокруг пары
+const Polaroid: React.FC<{ t: number }> = ({ t }) => {
+  const s = useSec(); if (s < t) return null; const k = bonkAt(s, t, 0.12);
+  return (<group position={[0, 0.92, 0.12]} rotation={[0, 0, -0.03]} scale={[k, k, 1]}>
+    <Box p={[0, 0.84, 0]} s={[1.44, 0.08, 0.02]} c={WHT} /><Box p={[0, -0.72, 0]} s={[1.44, 0.34, 0.02]} c={WHT} />
+    {[-1, 1].map((q) => <Box key={q} p={[q * 0.69, 0.12, 0]} s={[0.07, 1.5, 0.02]} c={WHT} line={false} />)}</group>);
+};
+
+// ===================================================================== лаборатория
+const Bar: React.FC<{ x: number; t: number; v: number; c: string; txt: string; cap: string }> = ({ x, t, v, c, txt, cap }) => {
+  const s = useSec(), h = Math.max(0.02, v * interpolate(s, [t - 0.25, t + 0.15], [0, 1], clamp) * bonkAt(s, t + 0.15, 0.1));
+  return (<group position={[x, 1.45, -1.83]}>
+    <Box p={[0, h / 2, 0]} s={[0.46, h, 0.1]} c={c} e={c} ei={0.25} />
+    <Pop at={t} p={[0, h + 0.15, 0.03]} amt={0.5}><Sign p={[0, 0, 0]} w={0.5} h={0.24} text={txt} bg={WHT} fg={c} glow={0.6} sz={190} /></Pop>
+    <Sign p={[0, -0.12, 0.03]} w={0.66} h={0.16} text={cap} bg={INK} fg={WHT} glow={0.5} sz={66} /></group>);
+};
+const Mag: React.FC<{ p: V3; c: string; t: string; rot?: V3 }> = ({ p, c, t, rot = [0, 0, 0] }) => (<group position={p} rotation={rot}><Box p={[0, 0, 0]} s={[0.27, 0.36, 0.02]} c={c} />
+  <Sign p={[0, 0.11, 0.012]} w={0.25} h={0.09} text={t} bg={c} fg={WHT} glow={0.5} sz={130} /><Ball p={[0, -0.05, 0.012]} r={0.07} c={YEL} s={[1, 1, 0.1]} /></group>);
+const Lab: React.FC<{ children?: React.ReactNode }> = ({ children }) => (<>
+  <Room wall="#bfe3c4" floor="#d9e2ea" wain="#7cb68a" ceil="#ffffff" window={false} />
+  <ambientLight intensity={0.55} /><pointLight position={[0, 2.3, 0.9]} intensity={3.4} decay={1.2} color="#ffffff" />
+  <Lamp p={[-1, 2.97, -0.4]} glow={1.4} /><Lamp p={[1, 2.97, -0.4]} glow={1.4} />
+  <Box p={[0, 1.72, -1.95]} s={[2.5, 1.65, 0.05]} c="#9aa3ad" /><Box p={[0, 1.72, -1.92]} s={[2.4, 1.55, 0.02]} c={WHT} line={false} />
+  <Sign p={[0, 2.38, -1.9]} w={2.2} h={0.17} text="WHO PICKED THE EXPENSIVE ONE?" bg={WHT} fg={INK} glow={0.4} sz={26} />
+  {/* стеллаж с журналами */}
+  {[-2.1, 2.1].map((x, j) => <group key={x} position={[x, 0, -1.7]}><Box p={[0, 0.95, -0.1]} s={[1.0, 1.9, 0.06]} c="#b8784a" />
+    {[0.35, 0.9, 1.45].map((y, r) => <group key={y}><Box p={[0, y - 0.2, 0]} s={[1.0, 0.04, 0.2]} c="#b8784a" />{[-0.3, 0, 0.3].map((q, i) => <Mag key={q} p={[q, y, 0]} c={["#d64545", "#2f6fd6", "#8e6bd6", "#e46b2b", "#3f8a4b"][(i + r * 2 + j) % 5]} t={["NEWS", "CATS", "FOOD", "CARS", "SPACE"][(i * 2 + r + j) % 5]} rot={[-0.15, 0, 0]} />)}</group>)}</group>)}
+  <Box p={[1.25, 0.5, -0.9]} s={[0.8, 0.04, 0.5]} c={WHT} /><Box p={[1.25, 0.25, -0.9]} s={[0.6, 0.5, 0.3]} c="#9aa3ad" /><Monitor p={[1.3, 0.52, -0.95]} />
+  <Box p={[-1.3, 0.5, -0.9]} s={[0.8, 0.04, 0.5]} c={WHT} /><Box p={[-1.3, 0.25, -0.9]} s={[0.6, 0.5, 0.3]} c="#9aa3ad" />
+  {["#2fe0c8", "#ff5fa2", YEL].map((c, i) => <Cyl key={c} p={[-1.5 + i * 0.16, 0.62, -0.9]} r={0.05} h={0.2} c={c} rough={0.2} />)}
+  <Plant p={[-2.7, 0, -0.6]} h={0.7} /><Plant p={[2.7, 0, -0.6]} h={0.7} />
+  {children}
+</>);
+
+// ===================================================================== лимонадный ларёк с тремя стаканами
+const Lemon: React.FC<{ p: V3; r: number; h: number }> = ({ p, r, h }) => (<group position={p}>
+  <mesh position={[0, h / 2, 0]} castShadow><cylinderGeometry args={[r, r * 0.78, h, 24]} /><meshStandardMaterial color="#ffe34d" roughness={0.25} emissive="#ffd23f" emissiveIntensity={0.25} /></mesh>
+  {[0, h].map((y) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[y ? r : r * 0.78, 0.009, 8, 24]} /><meshStandardMaterial color="#20180f" /></mesh>)}
+  <Cyl p={[r * 0.3, h + 0.06, 0]} r={0.012} h={h * 0.5 + 0.1} c={RED} rot={[0, 0, -0.2]} /><Ball p={[-r * 0.85, h, 0.02]} r={r * 0.5} c="#f2e33a" s={[1, 1, 0.25]} /></group>);
+const CUPS: [number, number, number][] = [[-0.56, 0.065, 0.14], [0.22, 0.085, 0.23], [0.6, 0.12, 0.33]];
+const Stand3: React.FC<{ p: V3; show: number[]; tags: TagKeys[] }> = ({ p, show, tags }) => (<group position={p}>
+  <Box p={[0, 0.27, 0]} s={[1.6, 0.54, 0.5]} c={YEL} /><Box p={[0, 0.56, 0]} s={[1.7, 0.04, 0.58]} c="#b8784a" />
+  {[-1, 1].map((k) => <Box key={k} p={[k * 0.8, 1.05, -0.24]} s={[0.05, 1.6, 0.05]} c="#b8784a" />)}
+  <Sign p={[0, 1.62, -0.2]} w={1.5} h={0.3} text="LEMONADE" bg={RED} fg={WHT} glow={0.4} sz={76} />
+  {Array.from({ length: 7 }, (_, i) => <Box key={i} p={[-0.72 + i * 0.24, 1.86, -0.05]} s={[0.24, 0.05, 0.55]} c={i % 2 ? WHT : RED} rot={[0.35, 0, 0]} line={false} />)}
+  {CUPS.map(([x, r, h], i) => <React.Fragment key={x}><Pop at={show[i]} p={[x, 0.58, 0.08]} amt={0.5}><Lemon p={[0, 0, 0]} r={r} h={h} /></Pop>
+    <Flip p={[[-0.54, 0, 0.54][i], 0.28, 0.28]} w={0.46} h={0.26} keys={tags[i]} sz={150} /></React.Fragment>)}
+</group>);
 
 // ===================================================================== герои
-const ME = { body: "#6fb3e6", hair: "spiky" as const, stripes: "#f6f3ea" };
-const IT = { body: "#587a93", hair: "spiky" as const, stripes: "#b9c2bd", creepy: true };   // двойник: бледный, не моргает
-const MUG = "#ff5fa2";
-const CUP: [number, number] = [-0.2, HIP + 0.3];
-const D = (as: Actor[]) => as.map((a, i) => <Doodle key={i} a={a} />);
-const still = (t: number, p: [number, number]): K3[] => [[t, ...p]];
-const knocking = (hits: number[], x = 0.34, z = HIP + 0.62): K3[] => [[hits[0] - 0.4, ...REST_B], ...hits.flatMap((h) => [[h - 0.12, x - 0.1, z - 0.02], [h, x, z], [h + 0.1, x - 0.1, z - 0.02]] as K3[])];
-const hold = { handF: still(0, CUP), mug: MUG };
-const wave = (t0: number, t1: number, s: 1 | -1): K3[] => { const r: K3[] = []; for (let t = t0, i = 0; t < t1; t += 0.2, i++) r.push([t, s * (0.28 + (i % 2) * 0.16), HEAD_Z - 0.1 + (i % 2) * 0.14]); return r; };
+const HERO = { body: "#e46b2b", hair: "spiky" as const };
+const CLERK = { body: "#d64545", hair: "slick" as const, tie: "#ffd23f" };
+const LOOKS = [{ body: "#4a90d9", hair: "bowl" as const }, { body: "#d65a7a", hair: "long" as const }, { body: "#8e6bd6", hair: "spiky" as const }, { body: "#f2c230", hair: "slick" as const }, { body: "#2f9e9a", hair: "long" as const }];
+const start = (p: number) => Math.max(0, at(p, 0) - 0.1);
+const S = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(start).concat(END);
+const tag = (t: number, txt: string): TagKeys => [[t, txt, WHT, INK]];
+const shrug = (a: number, b: number, side: "f" | "b"): K3[] => { const r = side === "f" ? REST_F : REST_B, x = side === "f" ? -0.42 : 0.42; return [[a - 0.2, ...r], [a, x, HIP + 0.5], [b, x, HIP + 0.5], [b + 0.25, ...r]]; };
 
-type Shot = { t0: number; t1: number; cam: CamKey[]; focus: V3; light?: LightPreset; bg?: string; soft?: boolean; body: React.ReactNode; over?: React.ReactNode };
-const cam2 = (t0: number, t1: number, a: V3, c: V3, la: V3, lc: V3, f0 = 72, f1 = 68): CamKey[] => [[t0 - 0.4, a, la, f0], [t1 + 0.1, c, lc, f1]];
-const N = { light: "dark" as LightPreset, bg: NIGHT };
+const C1: Actor = { pos: [-0.75, 0, -1.5], seed: 2, look: CLERK, expr: [[0, "grin"], [at(0, 4), "smug"], [at(0, 8), "nervous"], [at(0, 10), "laugh"]] };
+const H1: Actor = { pos: [0.1, 0, -0.6], seed: 1, look: HERO,
+  expr: [[0, "grin"], [at(0, 2), "neutral"], [at(0, 6), "realize"], [at(0, 8), "nervous"], [at(0, 10), "shock"]], handF: pointKeys(at(0, 6), -0.5, 1.3, 0.8, "f"), handB: up(at(0, 10), at(0, 10) + 0.8, "b") };
+const H2: Actor = { pos: [0.05, 0, -0.3], seed: 1, look: HERO, walk: [[S[1], 1.5, -0.1], [S[1] + 1.1, 0.05, -0.3], [at(1, 14), 0.05, -0.3], [at(1, 17), -0.4, -0.5]],
+  expr: [[S[1], "grin"], [at(1, 4), "proud"], [at(1, 6), "smug"], [at(1, 7), "neutral"], [at(1, 8), "realize"], [at(1, 9), "shock"], [at(1, 11), "terror"], [at(1, 13), "stern"], [at(1, 17), "smug"]],
+  talk: [[at(1, 9), at(1, 12) + 0.5]], handF: [...shrug(at(1, 9), at(1, 12) + 0.3, "f"), ...pointKeys(at(1, 16) + 0.1, -0.7, 1.3, 1.6, "f").slice(1)], handB: shrug(at(1, 9), at(1, 12) + 0.3, "b") };
+const C2: Actor = { pos: [0.95, 0, -1.5], seed: 2, look: CLERK, expr: [[S[1], "grin"], [at(1, 7), "proud"], [at(1, 9), "nervous"], [at(1, 11), "blank"], [at(1, 14), "stern"], [at(1, 17), "smug"]] };
+const H3: Actor = { pos: [-0.4, 0, -0.5], seed: 1, look: HERO, walk: [[at(2, 6), -0.4, -0.6], [at(2, 8), 0.1, -0.6]],
+  expr: [[S[2], "smug"], [at(2, 2), "realize"], [at(2, 5), "neutral"], [at(2, 6), "shock"], [at(2, 8), "realize"], [at(2, 11), "grin"], [at(2, 13), "laugh"]],
+  handB: pointKeys(at(2, 8), 0.7, 1.3, 1.6, "b"), handF: up(at(2, 13), at(2, 13) + 0.8, "f"), talk: [[at(2, 6), at(2, 13) + 0.4]] };
+const C3: Actor = { pos: [-0.95, 0, -1.5], seed: 2, look: CLERK, expr: [[S[2], "neutral"], [at(2, 4), "grin"], [at(2, 6), "smug"], [at(2, 10), "holdlaugh"]] };
+const W4: K3[] = [[S[3], 1.5, 0.05], [at(3, 5), 0.0, 0.05]];
+const H4: Actor = { pos: [0, 0, 0], seed: 1, look: HERO, walk: W4, expr: [[S[3], "grin"], [at(3, 5), "proud"], [at(3, 10), "laugh"], [at(3, 11), "smug"], [at(3, 13), "proud"], [at(3, 16), "grin"]],
+  handF: [[0, -0.2, 0.62], [99, -0.2, 0.62]], handB: [[0, 0.2, 0.62], [at(3, 15), 0.2, 0.62], [at(3, 16), 0.42, HEAD_Z + 0.3], [99, 0.42, HEAD_Z + 0.3]] };
+const A4: Actor[] = [[-0.72, 0], [0.0, 0], [0.74, 0], [-0.5, 1], [0.95, 1]].map(([x, r], i) => ({ pos: [x as number, 0.2 + (r as number) * 0.28, -0.92 - (r as number) * 0.75] as V3, seed: 30 + i, look: LOOKS[i],
+  expr: [[S[3], "neutral"], [at(3, 3) + i * 0.15, "realize"], [at(3, 7) + i * 0.1, "shock"], [at(3, 11) + i * 0.15, "blank"], [at(3, 14) + i * 0.1, i % 2 ? "holdlaugh" : "stern"]] }));
+const C5: Actor = { pos: [-0.28, 0, -0.65], seed: 2, look: CLERK, expr: [[S[4], "neutral"], [at(4, 2), "smug"], [at(4, 4), "stern"], [at(4, 6), "holdlaugh"], [at(4, 8), "smug"], [at(4, 13), "grin"], [at(4, 15), "laugh"]],
+  handF: pointKeys(at(4, 2), 0.2, 1.5, 1.2, "f"), handB: pointKeys(at(4, 13), 0.9, 0.9, 1.2, "b"), shake: [[at(4, 3), at(4, 6)]], talk: [[at(4, 1), at(4, 6)], [at(4, 8), at(4, 15)]] };
+const BL = at(5, 10);
+const H6: Actor = { pos: [-0.36, 0, -0.35], seed: 1, look: HERO, expr: [[S[5], "grin"], [at(5, 4), "proud"], [BL, "grin"], [at(5, 11), "blank"], [at(5, 15), "nervous"], [at(5, 17), "realize"], [at(5, 19), "smug"], [at(5, 21), "proud"]],
+  handF: up(at(5, 4), BL + 0.5, "f", 0.36), handB: pointKeys(at(5, 21), 0.8, 0.8, 1.2, "b") };
+const F6: Actor = { pos: [0.4, 0, -0.35], seed: 4, look: { body: "#4a90d9", hair: "bowl" }, expr: [[S[5], "grin"], [at(5, 5), "proud"], [BL - 0.12, "sleep"], [at(5, 13), "realize"], [at(5, 16), "shock"], [at(5, 19), "stern"]],
+  handB: up(at(5, 4), BL + 0.5, "b", 0.36) };
+const P7: Actor = { pos: [0.0, 0, -0.8], seed: 5, look: { body: "#f6f3ea", hair: "slick", tie: "#2f6fd6", lanyard: true },
+  expr: [[S[6], "proud"], [at(6, 2), "grin"], [at(6, 5), "smug"], [at(6, 8), "realize"], [at(6, 12), "shock"], [at(6, 14), "grin"], [at(6, 17), "neutral"], [at(6, 19), "realize"], [at(6, 19) + 0.7, "smug"]],
+  handF: pointKeys(at(6, 12), -0.75, 0.8, 1.1, "f"), handB: pointKeys(at(6, 19), 0.75, 0.8, 0.9, "b"), talk: [[S[6], at(6, 5)], [at(6, 6), at(6, 16)]] };
+const ST: V3 = [-1.6, 0, -1.1];
+const H8: Actor = { pos: [-1.75, 0, -1.6], seed: 1, look: HERO, expr: [[S[7], "grin"], [at(7, 7), "proud"], [at(7, 10), "neutral"], [at(7, 12), "grin"], [at(7, 13), "smug"], [at(7, 15), "holdlaugh"], [at(7, 17), "smug"]],
+  handF: up(at(7, 5), at(7, 8), "f"), handB: up(at(7, 5), at(7, 8), "b") };
+const H9: Actor = { ...H8, expr: [[S[8], "smug"], [at(8, 1), "proud"], [at(8, 4), "grin"], [at(8, 8), "laugh"], [at(8, 8) + 1.0, "smug"]], handF: up(at(8, 8), at(8, 8) + 1.0, "f"), handB: undefined };
+const QP: [number, number][] = [[-0.5, -0.75], [0.0, -1.6], [0.58, -2.5], [1.28, -3.5], [2.0, -4.4]];
+const Q9: Actor[] = QP.map(([x, z], i) => ({ pos: [x, 0, z] as V3, seed: 10 + i, look: LOOKS[i % 5], handF: [[0, -0.12, 0.6], [99, -0.12, 0.6]], handB: [[0, 0.12, 0.6], [99, 0.12, 0.6]],
+  expr: [[S[8], "neutral"], [at(8, 2) + i * 0.1, "grin"], [at(8, 5) + i * 0.1, "proud"], [at(8, 8) + i * 0.12, i % 2 ? "laugh" : "smug"], [at(8, 8) + 1.1 + i * 0.1, "grin"]] }));
+const Flash: React.FC<{ t: number }> = ({ t }) => { const f = useCurrentFrame() / VFPS + S[5]; return <AbsoluteFill style={{ backgroundColor: "white", opacity: interpolate(f, [t - 0.06, t, t + 0.35], [0, 0.9, 0], clamp) }} />; };
 
-// 1–3: гостиная → дверь → герой один
-const SIT: V3 = [SOFA_X, 0.24, -1.2];
-const A1: Actor = { pos: SIT, seed: 1, look: ME, ...hold, lean: [[0, 0.04, 0]], expr: [[-5, "blank"], [0.75, "realize"]] };
-const A1b: Actor = { pos: SIT, seed: 1, look: ME, ...hold, lean: [[T.s1c, -0.1, 0], [T.alone, 0.05, 0]], expr: [[-5, "terror"], [T.s1c + 0.45, "nervous"], [T.alone, "realize"]] };
-// 5: выглядывает из окна
-const A2: Actor = { pos: [0.72, 0.1, -1.85], seed: 1, look: ME, lean: [[T.s2b, -0.1, 0], [T.prints + 0.4, 0.14, 0]], expr: [[-5, "nervous"], [T.prints + 0.4, "stern"], [7.2, "nervous"]] };
-// 6: идёт из гостиной к двери одним проездом
-const W0 = T.walk, W1 = T.s3 + 1.1, X0 = -4.95, X1 = 0.0;
-const A3: Actor = { pos: [0, 0, 0], seed: 1, look: ME, ...hold, walk: [[W0, X0, -0.55], [W1, X1, -1.05]],
-  expr: [[-5, "nervous"], [T.knocking2, "terror"], [T.knocking2 + 0.5, "nervous"], [T.note, "realize"], [T.dont, "terror"], [T.dont + 1.0, "nervous"]], lean: [[W0, 0.1, 0], [W1 - 0.3, 0.1, 0], [W1, 0, 0], [T.dont, -0.1, 0]] };
-const ease = (k: number) => k * k * (3 - 2 * k);
-const WALKCAM: CamKey[] = Array.from({ length: 13 }, (_, i) => { const u = i / 12, x = X0 + (X1 - X0) * ease(u);
-  return [W0 + (W1 - W0) * u, [x + 0.1 + 0.1 * u, 1.35, 1.75 - 0.35 * u], [x + 0.25, 1.14 , -1.3], 73] as CamKey; });
-const A4: Actor = { pos: [0.02, 0, -0.95], seed: 1, look: ME, lean: [[T.s4, 0, 0], [T.remember, -0.08, 0]],
-  handF: [[T.s4, ...REST_F], [T.remember - 0.2, ...REST_F], [T.remember, -0.34, HEAD_Z + 0.08]], expr: [[-5, "blank"], [T.remember, "nervous"]] };
-const A5: Actor = { pos: [-0.1, 0, -0.7], seed: 1, look: ME, lean: [[T.k2, 0, 0], [T.k2 + 0.12, -0.16, 0]], expr: [[-5, "nervous"], [T.k2, "terror"]], handB: [[T.k2, ...REST_B], [T.k2 + 0.12, 0.36, HEAD_Z - 0.1]], handF: [[T.k2, ...REST_F], [T.k2 + 0.12, -0.36, HEAD_Z - 0.1]] };
-const A5c: Actor = { pos: [0.05, 0, -1.1], seed: 1, look: ME, lean: [[T.k3, 0, 0], [T.k3 + 0.12, -0.18, 0]], expr: [[-5, "nervous"], [T.k3, "terror"]] };
-const A5d: Actor = { pos: [0.1, 0, -1.0], seed: 1, look: ME, walk: [[T.look, 0.1, -0.95], [T.peep, 0.42, -1.4]], lean: [[T.look, 0, 0], [T.peep, 0.16, 0]], expr: [[-5, "nervous"], [T.look, "stern"], [T.peep, "nervous"]] };
-// глазок: далеко у забора → вплотную
-const B0: Actor = { pos: [0.25, 0, -2.35], seed: 4, look: IT, expr: [[-5, "stare"]], tiltK: [[T.see, 0.12, 0]] };
-const B5: Actor = { pos: [0, 0.07, 0.1], seed: 4, look: IT, shake: [[T.shaking, T.s7]], tiltK: [[T.you, 0, 0], [T.pajamas, 0, 0], [T.pajamas + 0.25, 0.24, 0], [T.face, 0.24, 0], [T.face + 0.25, -0.2, 0], [T.shaking, 0, 0]],
-  expr: [[-5, "stare"], [T.shaking, "nervous"], [T.dontopen, "terror"]],
-  handF: [[T.see, ...REST_F], [T.shaking - 0.2, ...REST_F], ...wave(T.shaking, T.s7 + 0.5, -1)], handB: [[T.see, ...REST_B], [T.shaking - 0.2, ...REST_B], ...wave(T.shaking, T.s7 + 0.5, 1)], talk: [[T.dontopen, T.s7]] };
-const A7: Actor = { pos: [-0.6, 0.08, -0.6], seed: 1, look: ME, walk: [[T.s7 + 0.1, -0.72, -1.75], [T.nobody, -0.4, -0.6]], expr: [[-5, "nervous"], [T.s7 + 0.6, "stern"]] };
-const A7c: Actor = { pos: [-0.35, 0.08, -0.45], seed: 1, look: ME, expr: [[-5, "blank"], [T.locks, "terror"]], lean: [[T.then, 0.1, 0], [T.locks, 0, 0], [T.locks + 0.15, -0.16, 0]],
-  handF: [[T.locks, ...REST_F], [T.locks + 0.15, -0.38, HEAD_Z]], handB: [[T.locks, ...REST_B], [T.locks + 0.15, 0.38, HEAD_Z]] };
-const HITS8 = [T.knock8, T.knock8 + 0.22, T.knock8 + 0.44];
-const A8: Actor = { pos: [-0.2, 0.05, -0.35], seed: 1, look: ME, expr: [[-5, "nervous"], [T.someone, "realize"], [T.drinking + 0.4, "terror"]] };
-const A8c: Actor = { pos: [-0.78, 0.05, -0.6], seed: 1, look: ME, expr: [[-5, "terror"]], handB: knocking(HITS8) };
-const B8: Actor = { pos: [0.82, 0.12, -1.75], seed: 4, look: IT, mug: MUG, handF: [[T.s8, ...CUP], [T.drinking - 0.2, ...CUP], [T.drinking, -0.1, HEAD_Z - 0.22], [T.cocoa, -0.1, HEAD_Z - 0.22], [T.cocoa + 0.3, ...CUP]],
-  expr: [[-5, "stare"], [T.cocoa + 0.3, "creep"]] };
-const B8b: Actor = { pos: [0.6, 0.12, -1.55], seed: 4, look: IT, ...hold, expr: [[-5, "stare"], [T.he + 0.35, "creep"], [T.face8, "creepmax"]], tiltK: [[T.he, 0, 0], [T.face8 - 0.1, 0, 0], [T.face8 + 0.2, 0.3, 0]] };
-const B8c: Actor = { pos: [0.82, 0.12, -1.75], seed: 4, look: IT, ...hold, expr: [[-5, "creepmax"]], tiltK: [[0, 0.2, 0]], handB: [[T.so - 0.2, 0.28, HEAD_Z], [T.so, 0.4, HEAD_Z], [T.so + 0.25, 0.28, HEAD_Z + 0.04], [T.so + 0.5, 0.4, HEAD_Z], [T.so + 0.75, 0.28, HEAD_Z + 0.04], [T.so + 1.0, 0.38, HEAD_Z]] };
-const A9: Actor = { pos: [-0.12, 0, -0.45], seed: 4, look: IT, ...hold, expr: [[-5, "creep"], [T.sub + 0.2, "creepmax"], [T.before, "creep"]], tiltK: [[T.s9, 0, 0], [T.before, 0, 0], [T.before + 0.4, 0.18, 0]], handB: [[T.s9, ...REST_B], [T.like, 0.38, HEAD_Z + 0.1], [T.before, 0.38, HEAD_Z + 0.1], [T.before + 0.3, ...REST_B]] };
-const A9b: Actor = { pos: [0, 0, -0.3], seed: 4, look: IT, expr: [[-5, "stare"], [T.yours, "creepmax"]], tiltK: [[T.s9b, 0.1, 0], [T.yours - 0.05, 0.1, 0], [T.yours + 0.15, -0.28, 0]] };
-const flicker = (s: number) => (s > T.knocks9 ? (Math.sin(s * 47) > 0.1 ? 0.12 : 0.9) : 1);
-const jolt = (hits: number[]) => (s: number) => (hits.some((h) => s > h && s < h + 0.22) ? 0.25 : 1);
-
-const Porch: React.FC<{ a: Actor }> = ({ a }) => { const s = useSec();
-  const o = interpolate(s, [T.s7, T.s7 + 0.5, T.locks - 0.18, T.locks], [0.2, 1.75, 1.75, 0], clamp);
-  return <Outside open={o} jolt={knock(s, [T.locks])}>{D([a])}</Outside>; };
-const KnockShot: React.FC = () => { const s = useSec(); return <Outside jolt={knock(s, HITS8)} inside={D([B8c])}>{D([A8c])}</Outside>; };
-const KH = [T.s1b + 0.1, T.s1b + 0.4, T.s1b + 0.7, T.s1b + 1.35, T.s1b + 1.6];
-const WideYard: React.FC = () => (<><Outside lurker /><Sky z={-8} />
-  {Array.from({ length: 8 }, (_, i) => <React.Fragment key={i}>{[-1, 1].map((k) => <React.Fragment key={k}><Box p={[-0.6 + k * (1.15 + i * 0.4), 0.35, 2.6]} s={[0.13, 0.7, 0.05]} c="#c9b79a" /><Box p={[-0.6 + k * (1.15 + i * 0.4), 0.72, 2.6]} s={[0.16, 0.06, 0.09]} c="#f4f8ff" line={false} /></React.Fragment>)}</React.Fragment>)}
-  <StreetLight p={[-2.5, 0, 2.2]} /><Box p={[1.75, 0.5, 2.9]} s={[0.07, 1.0, 0.07]} c="#7a4a2c" /><Box p={[1.75, 1.05, 2.9]} s={[0.28, 0.24, 0.4]} c="#d64545" /><Ball p={[1.75, 1.18, 2.9]} r={0.15} s={[1.1, 0.4, 1.3]} c="#f4f8ff" />
-  <Tree p={[-4.4, 0, -2.4]} k={1.9} /><Tree p={[4.6, 0, -2.6]} k={2.1} /></>);
-
+type Shot = { t0: number; t1: number; cam: CamKey[]; focus: V3; light?: LightPreset; bg?: string; body: React.ReactNode; over?: React.ReactNode };
+const cam2 = (i: number, a: V3, b: V3, la: V3, lb: V3, f = 74, g = 72): CamKey[] => [[S[i], a, la, f], [S[i + 1], b, lb, g]];
+const SKY = "#9fd3ff", F0: V3 = [0, 1, -1];
 const SHOTS: Shot[] = [
-  // 1. гостиная, 3 часа ночи
-  { t0: 0, t1: T.s1b, focus: [SOFA_X, 1, -1], ...N, cam: cam2(0, T.s1b, [-5.25, 1.45, 2.0], [-5.35, 1.4, 1.5], [-5.35, 1.2, -1.4], [-5.4, 1.2, -1.4], 74, 72), body: <Hall full note={false}>{D([A1])}</Hall> },
-  // 2. дверь трясётся, под ней тень ног
-  { t0: T.s1b, t1: T.s1c, focus: [0.75, 1, -1.9], ...N, cam: cam2(T.s1b, T.s1c, [0.35, 0.6, 0.7], [0.55, 0.65, 0.1], [0.72, 0.62, -1.9], [0.75, 0.5, -1.9], 74, 72), body: <Hall hits={KH} note={false} feet lamp={jolt(KH)} /> },
-  // 3. «ты живёшь один»: герой маленький в пустом доме
-  { t0: T.s1c, t1: T.s2, focus: [SOFA_X, 1, -1], ...N, cam: cam2(T.s1c, T.s2, [-5.75, 1.2, 0.35], [-5.85, 1.45, 1.75], [-5.6, 1.1, -1.4], [-5.75, 1.25, -1.4], 70, 74), body: <Hall full note={false}>{D([A1b])}</Hall> },
-  // 4. весь дом снаружи: ни машины
-  { t0: T.s2, t1: T.s2b, focus: [0, 2, -1], ...N, cam: cam2(T.s2, T.s2b, [1.3, 1.9, 9.0], [0.9, 1.7, 8.2], [0.0, 2.35, -1.2], [0.0, 2.3, -1.2], 70, 70), body: <WideYard /> },
-  // 5. выглядывает в окно: ни следов
-  { t0: T.s2b, t1: T.walk, focus: [0.8, 1, -1.5], ...N, cam: cam2(T.s2b, T.walk, [1.3, 1.5, 2.3], [1.05, 1.35, 1.7], [0.5, 0.95, -1.2], [0.55, 1.05, -1.2], 70, 66), body: <Outside inside={D([A2])} /> },
-  // 6. проход: гостиная → арка → лестница → дверь с запиской
-  { t0: T.walk, t1: T.s3c, focus: [0, 1, -1], ...N, cam: [...WALKCAM], body: <Hall full hits={[T.knocking2, T.knocking2 + 0.28, T.knocking2 + 0.56]}>{D([A3])}</Hall> },
-  // 7. записка и лицо
-  { t0: T.s3c, t1: T.s4, focus: [0.3, 1, -1.2], ...N, cam: cam2(T.s3c, T.s4, [0.3, 1.3, 1.05], [0.33, 1.28, 0.8], [0.3, 1.12, -1.5], [0.32, 1.12, -1.5], 70, 69), body: <Hall pulse={[1e9, T.dont]}>{D([A3])}</Hall> },
-  // 8. «не помнишь, как писал»
-  { t0: T.s4, t1: T.s4b, focus: [0, 1, -1], ...N, cam: cam2(T.s4, T.s4b, [-0.45, 1.4, 0.8], [-0.2, 1.36, 0.65], [0.1, 1.2, -1.4], [0.18, 1.2, -1.4], 72, 70), body: <Hall>{D([A4])}</Hall> },
-  // 9. список покупок и записка: один почерк
-  { t0: T.s4b, t1: T.s5, focus: [0.4, 1.3, -1.9], ...N, cam: cam2(T.s4b, T.s5, [0.2, 1.36, 0.25], [0.42, 1.34, -0.05], [0.38, 1.32, -1.95], [0.42, 1.3, -1.95], 66, 64), body: <Hall pulse={[T.s4b + 0.45, T.hand]} /> },
-  // 10–12. три удара — три склейки
-  { t0: T.s5, t1: T.s5b, focus: [0.75, 1, -1.9], ...N, cam: cam2(T.s5, T.s5b, [1.05, 0.5, 0.0], [0.98, 0.5, -0.2], [0.74, 0.6, -1.95], [0.74, 0.55, -1.95], 76, 74), body: <Hall hits={[T.k1, T.k1 + 0.18]} feet lamp={jolt([T.k1])} /> },
-  { t0: T.s5b, t1: T.s5c, focus: [-0.1, 1, -0.7], ...N, cam: cam2(T.s5b, T.s5c, [-0.25, 1.15, 0.55], [-0.22, 1.12, 0.35], [-0.1, 1.05, -0.9], [-0.1, 1.05, -0.9], 68, 64), body: <Hall hits={[T.k2, T.k2 + 0.18]} lamp={jolt([T.k2])}>{D([A5])}</Hall> },
-  { t0: T.s5c, t1: T.s5d, focus: [0, 1, -1], ...N, cam: cam2(T.s5c, T.s5d, [-0.2, 2.35, 1.9], [-0.15, 2.25, 1.7], [0.2, 0.95, -1.3], [0.2, 0.95, -1.3], 76, 74), body: <Hall hits={[T.k3, T.k3 + 0.18]} lamp={jolt([T.k3, T.k3 + 0.35])}>{D([A5c])}</Hall> },
-  // 13. к глазку
-  { t0: T.s5d, t1: T.see, focus: [0.3, 1, -1], ...N, cam: cam2(T.s5d, T.see, [-0.35, 1.35, 0.9], [0.0, 1.35, 0.25], [0.4, 1.15, -1.5], [0.5, 1.2, -1.6], 72, 66), body: <Hall>{D([A5d])}</Hall> },
-  // 14. глазок: фигура вдалеке → вплотную
-  { t0: T.see, t1: T.you, focus: [0, 1, -2], ...N, cam: cam2(T.see, T.you, [0, 1.3, 1.95], [0, 1.28, 1.8], [0, 1.0, 0], [0, 1.0, 0], 80, 78), body: <><YardView />{D([B0])}</>, over: <Peephole /> },
-  { t0: T.you, t1: T.shaking, focus: [0, 1, 0], ...N, cam: cam2(T.you, T.shaking, [0, 1.12, 1.15], [0, 1.12, 1.4], [0, 1.0, 0], [0, 1.0, 0], 80, 80), body: <><YardView />{D([B5])}</>, over: <Peephole /> },
-  { t0: T.shaking, t1: T.s7, focus: [0, 1, 0], ...N, cam: cam2(T.shaking, T.s7, [0.05, 1.12, 1.35], [0, 1.08, 1.05], [0, 0.95, 0], [0, 0.95, 0], 84, 84), body: <><YardView />{D([B5])}</>, over: <Peephole /> },
-  // 15–17. вышел, никого, дверь захлопнулась
-  { t0: T.s7, t1: T.nobody - 0.1, focus: [-0.4, 1, -0.5], ...N, cam: cam2(T.s7, T.nobody, [0.5, 1.4, 2.0], [0.3, 1.36, 1.7], [-0.5, 1.15, -1.0], [-0.5, 1.12, -1.0], 72, 70), body: <Porch a={A7} /> },
-  { t0: T.nobody - 0.1, t1: T.then, focus: [0, 1, -3], ...N, cam: cam2(T.nobody, T.then, [-0.35, 1.3, 1.6], [0.35, 1.3, 1.5], [-0.2, 1.1, -3], [0.2, 1.1, -3], 76, 76), body: <YardView /> },
-  { t0: T.then, t1: T.s8, focus: [-0.4, 1, -0.5], ...N, cam: cam2(T.then, T.s8, [-0.15, 1.35, 1.35], [0.05, 1.35, 1.75], [-0.5, 1.15, -1.0], [-0.45, 1.12, -1.0], 70, 70), body: <Porch a={A7c} /> },
-  // 18–20. за окном он
-  { t0: T.s8, t1: T.he, focus: [0.2, 1, -1], ...N, soft: true, cam: cam2(T.s8, T.he, [0.3, 1.35, 2.1], [0.4, 1.32, 1.8], [0.3, 1.1, -1.2], [0.36, 1.1, -1.2], 72, 70), body: <Outside inside={D([B8])}>{D([A8])}</Outside> },
-  { t0: T.he, t1: T.so, focus: [0.6, 1, -1.5], ...N, cam: cam2(T.he, T.so, [0.62, 1.2, 0.1], [0.6, 1.17, -0.3], [0.6, 1.13, -1.6], [0.6, 1.13, -1.6], 62, 60), body: <Outside inside={D([B8b])} /> },
-  { t0: T.so, t1: T.s9, focus: [0, 1, -1], ...N, cam: cam2(T.so, T.s9, [0.1, 1.35, 2.25], [0.08, 1.35, 2.4], [-0.02, 1.1, -1.2], [-0.04, 1.1, -1.2], 72, 72), body: <KnockShot /> },
-  // 21–22. подписка и финальный взгляд
-  { t0: T.s9, t1: T.s9b, focus: [-0.1, 1, -0.4], ...N, cam: cam2(T.s9, T.s9b, [0.05, 1.38, 1.75], [0.05, 1.36, 1.55], [0.05, 1.22, -0.8], [0.05, 1.22, -0.8], 72, 72), body: <Hall lamp={flicker} hits={[T.knocks9, T.knocks9 + 0.2]}>
-    <Pop at={T.like} p={[-0.3, 1.86, -0.6]}><Sign p={[0, 0, 0]} w={0.46} h={0.2} text="LIKE" bg="#2f6fd6" fg="#ffffff" glow={0.8} sz={150} /></Pop>
-    <Pop at={T.sub} p={[0.33, 1.63, -0.6]}><Sign p={[0, 0, 0]} w={0.6} h={0.18} text="SUBSCRIBE" bg="#e62e2e" fg="#ffffff" glow={0.8} sz={74} /></Pop>
-    {D([A9])}</Hall> },
-  { t0: T.s9b, t1: T.end, focus: [0, 1, -0.3], ...N, cam: cam2(T.s9b, T.end, [0, 1.12, 0.95], [0, 1.08, 0.5], [0, 1.02, -0.5], [0, 1.0, -0.5], 68, 64), body: <Hall lamp={flicker} hits={[T.yours, T.yours + 0.3, T.yours + 0.6]}>{D([A9b])}</Hall> },
+  { t0: S[0], t1: S[1], focus: F0, cam: cam2(0, [0.1, 1.45, 1.75], [-0.02, 1.46, 1.5], [0, 1.45, -1.4], [-0.04, 1.52, -1.4]), body: <Lobby sign={[[at(0, 10), "IT'S A TRAP!", RED, WHT, 62]]}>
+    <Slot k="S" tag={tag(0, "$4")} /><Slot k="M" tag={[[0, "$7.50", WHT, INK], [at(0, 6), "$7.50", YEL, RED]]} bonks={[at(0, 6)]}><Cage t={at(0, 10)} /></Slot><Slot k="L" tag={tag(0, "$8")} />
+    {D([C1, H1])}</Lobby> },
+  { t0: S[1], t1: S[2], focus: F0, cam: cam2(1, [0.3, 1.42, 1.85], [-0.05, 1.42, 1.5], [0.05, 1.4, -1.4], [-0.05, 1.42, -1.4], 76, 74), body: <Lobby sign={[[at(1, 9), "8 BUCKS?!", RED, WHT, 66], [at(1, 11), "FOR CORN?!", RED, WHT, 66], [at(1, 13), "SNACK BAR", "#fff6dc", RED, 56]]}>
+    <Slot k="S" tag={tag(at(1, 6), "$4")} show={at(1, 5)} bonks={[at(1, 17)]} /><Slot k="L" tag={[[at(1, 8), "$8", WHT, INK], [at(1, 9), "$8", RED, WHT]]} show={at(1, 7)} />
+    {D([C2, H2])}</Lobby> },
+  { t0: S[2], t1: S[3], focus: F0, cam: cam2(2, [-0.15, 1.42, 1.6], [0.08, 1.44, 1.5], [-0.05, 1.44, -1.4], [0.06, 1.48, -1.4]), body: <Lobby sign={[[at(2, 10), "ONLY +50¢", YEL, RED, 66]]}>
+    <Slot k="S" tag={tag(0, "$4")} /><Slot k="M" show={at(2, 4) - 0.1} tag={[[at(2, 5), "$7.50", YEL, INK]]} /><Slot k="L" tag={[[0, "$8", WHT, INK], [at(2, 8), "$8", "#7cc243", WHT]]} bonks={[at(2, 8)]} />
+    {D([C3, H3])}</Lobby> },
+  { t0: S[3], t1: S[4], focus: F0, cam: cam2(3, [0.35, 1.32, 2.0], [-0.1, 1.28, 1.8], [0.1, 1.15, -0.9], [0, 1.18, -0.9]), body: <Hall>{D(A4)}{D([H4])}
+    <Carry walk={W4} off={[0, 0.2, 0.2]}><Bucket r={0.24} h={0.36} letter="L" /></Carry>
+    <Pop at={at(3, 16)} p={[0, 1.72, 0]} amt={0.6}><Sign p={[0, 0, 0]} w={0.78} h={0.22} text="GENIUS" bg={YEL} fg={INK} glow={0.8} sz={100} /></Pop></Hall> },
+  { t0: S[4], t1: S[5], focus: F0, cam: cam2(4, [-0.35, 1.45, 1.55], [0.08, 1.44, 1.45], [-0.1, 1.44, -1.4], [0.1, 1.46, -1.4]), body: <Lobby sign={[[at(4, 6), "DECOY", INK, YEL, 70], [at(4, 15), "LARGE = CHEAP!", GRN, WHT, 50]]}>
+    <Slot k="S" tag={tag(0, "$4")} /><Slot k="M" dusty bonks={[at(4, 2)]} tag={[[0, "$7.50", WHT, INK], [at(4, 6), "NOPE", INK, WHT]]} /><Slot k="L" tag={[[0, "$8", WHT, INK], [at(4, 13), "$8", YEL, RED]]} bonks={[at(4, 13)]} />
+    {D([C5])}</Lobby> },
+  { t0: S[5], t1: S[6], focus: F0, cam: cam2(5, [0.1, 1.2, 2.25], [0, 1.15, 1.95], [0, 1.12, -0.6], [0, 1.1, -0.6], 72, 70), over: <Flash t={BL} />, body: <Photo>{D([H6, F6])}<Polaroid t={BL + 0.05} />
+    <Flip p={[-0.36, 1.5, -0.3]} w={0.46} h={0.2} sz={150} keys={[[at(5, 11), "6/10", WHT, INK], [at(5, 15), "6/10", "#c9ccd1", INK], [at(5, 21), "6/10 ★", YEL, RED]]} />
+    <Flip p={[0.4, 1.5, -0.3]} w={0.46} h={0.2} sz={150} keys={[[at(5, 18), "2/10", RED, WHT]]} /></Photo> },
+  { t0: S[6], t1: S[7], focus: F0, cam: cam2(6, [-0.2, 1.42, 1.8], [0.1, 1.44, 1.5], [0, 1.45, -1.3], [0.02, 1.5, -1.3]), body: <Lab>
+    {["NEWS", "CATS", "FOOD"].map((t, i) => <Pop key={t} at={at(6, 4) + i * 0.12} until={at(6, 8)} p={[-0.6 + i * 0.6, 1.75, -1.7]} amt={0.5}><group scale={1.5}><Mag p={[0, 0, 0]} c={[RED, "#2f6fd6", "#8e6bd6"][i]} t={t} /></group></Pop>)}
+    <Bar x={-0.5} t={at(6, 12)} v={0.56} c={RED} txt="84%" cap="WITH DECOY" /><Bar x={0.5} t={at(6, 19)} v={0.213} c="#2f6fd6" txt="32%" cap="NO DECOY" />{D([P7])}</Lab> },
+  { t0: S[7], t1: S[8], focus: F0, bg: SKY, cam: cam2(7, [-0.75, 1.3, 1.25], [-1.35, 1.2, 0.85], [-1.45, 0.72, -1.4], [-1.55, 0.62, -1.4], 76, 76), body: <Street>
+    <Stand3 p={ST} show={[at(7, 9), at(7, 15), at(7, 11)]} tags={[tag(at(7, 10), "$1"), [[at(7, 17), "$2.90", YEL, RED]], tag(at(7, 12), "$3")]} /><Balloons p={[-2.4, 1.7, -1.3]} />{D([H8])}</Street> },
+  { t0: S[8], t1: S[9], focus: F0, bg: "#ffd9b0", cam: cam2(8, [-1.15, 1.4, 1.9], [-0.9, 1.45, 2.3], [-0.85, 0.82, -1.8], [-0.75, 0.82, -1.8], 74, 76), body: <Street>
+    <Stand3 p={ST} show={[0, 0, 0]} tags={[tag(0, "$1"), [[0, "$2.90", YEL, RED], [at(8, 8) + 0.7, "NOPE", INK, WHT]], [[0, "$3", WHT, INK], [at(8, 8), "$3", "#7cc243", WHT]]]} /><Balloons p={[-2.4, 1.7, -1.3]} />
+    {D(Q9)}{QP.map(([x, z], i) => <Pop key={i} at={at(8, 6) + i * 0.1} p={[x - 0.02, 0.4, z + 0.12]} amt={0.5}><Lemon p={[0, 0, 0]} r={0.12} h={0.3} /></Pop>)}{D([H9])}</Street> },
 ];
 
 // ===================================================================== субтитры
@@ -382,25 +283,14 @@ const Caption: React.FC = () => {
 };
 
 const RF = (t: number) => Math.round(t * VFPS);
-const OV = 0.35;   // мягкий наплыв между шотами, с (только soft: true, остальное — жёсткие склейки)
-const Fade: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
-  const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: dur ? interpolate(f, [0, dur], [0, 1], clamp) : 1 }}>{children}</AbsoluteFill>;
-};
-export const TOTAL = RF(T.end);
+export const TOTAL = RF(END);
 export const Video: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
     {SHOTS.map((s, i) => {
-      const ov = i && s.soft ? OV : 0;
-      const from = RF(s.t0 - ov), to = RF(s.t1);
-      return (
-        <Sequence key={i} from={from} durationInFrames={to - from}>
-          <Fade dur={RF(ov)}>
-            <Scene3D t0={from / VFPS} cam={s.cam} focus={s.focus} light={s.light} bg={s.bg}>{s.body}</Scene3D>
-            {s.over}
-          </Fade>
-        </Sequence>
-      );
+      const from = RF(s.t0), to = RF(s.t1);
+      return (<Sequence key={i} from={from} durationInFrames={to - from}>
+        <Scene3D t0={from / VFPS} cam={s.cam} focus={s.focus} light={s.light} bg={s.bg}>{s.body}</Scene3D>{s.over}
+      </Sequence>);
     })}
     <Caption />
   </AbsoluteFill>

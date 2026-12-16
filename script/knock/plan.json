@@ -1,0 +1,849 @@
+{
+ "fps": 30,
+ "total": 1241,
+ "video": "video.mp4",
+ "voice": "voice.mp3",
+ "music": "music.wav",
+ "mix": {
+  "voice": 1,
+  "music": 0.11
+ },
+ "caption": {
+  "size": 92,
+  "stroke": 16,
+  "bottom": 600,
+  "highlight": null
+ },
+ "groups": [
+  {
+   "text": "It's 3 a.m.",
+   "start": 0,
+   "end": 35,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "text": "3",
+     "start": 12,
+     "end": 23
+    },
+    {
+     "text": "a.m.",
+     "start": 23,
+     "end": 35
+    }
+   ]
+  },
+  {
+   "text": "Someone is knocking",
+   "start": 35,
+   "end": 70,
+   "words": [
+    {
+     "text": "Someone",
+     "start": 35,
+     "end": 53
+    },
+    {
+     "text": "is",
+     "start": 53,
+     "end": 58
+    },
+    {
+     "text": "knocking",
+     "start": 58,
+     "end": 70
+    }
+   ]
+  },
+  {
+   "text": "on your door.",
+   "start": 70,
+   "end": 92,
+   "words": [
+    {
+     "text": "on",
+     "start": 70,
+     "end": 74
+    },
+    {
+     "text": "your",
+     "start": 74,
+     "end": 80
+    },
+    {
+     "text": "door.",
+     "start": 80,
+     "end": 92
+    }
+   ]
+  },
+  {
+   "text": "And you live",
+   "start": 92,
+   "end": 114,
+   "words": [
+    {
+     "text": "And",
+     "start": 92,
+     "end": 98
+    },
+    {
+     "text": "you",
+     "start": 98,
+     "end": 106
+    },
+    {
+     "text": "live",
+     "start": 106,
+     "end": 114
+    }
+   ]
+  },
+  {
+   "text": "alone.",
+   "start": 114,
+   "end": 133,
+   "words": [
+    {
+     "text": "alone.",
+     "start": 114,
+     "end": 133
+    }
+   ]
+  },
+  {
+   "text": "No car outside.",
+   "start": 133,
+   "end": 174,
+   "words": [
+    {
+     "text": "No",
+     "start": 133,
+     "end": 142
+    },
+    {
+     "text": "car",
+     "start": 142,
+     "end": 154
+    },
+    {
+     "text": "outside.",
+     "start": 154,
+     "end": 174
+    }
+   ]
+  },
+  {
+   "text": "No footprints in",
+   "start": 174,
+   "end": 208,
+   "words": [
+    {
+     "text": "No",
+     "start": 174,
+     "end": 182
+    },
+    {
+     "text": "footprints",
+     "start": 182,
+     "end": 204
+    },
+    {
+     "text": "in",
+     "start": 204,
+     "end": 208
+    }
+   ]
+  },
+  {
+   "text": "the snow.",
+   "start": 208,
+   "end": 233,
+   "words": [
+    {
+     "text": "the",
+     "start": 208,
+     "end": 212
+    },
+    {
+     "text": "snow.",
+     "start": 212,
+     "end": 233
+    }
+   ]
+  },
+  {
+   "text": "Just...",
+   "start": 233,
+   "end": 252,
+   "words": [
+    {
+     "text": "Just...",
+     "start": 233,
+     "end": 252
+    }
+   ]
+  },
+  {
+   "text": "knocking.",
+   "start": 252,
+   "end": 278,
+   "words": [
+    {
+     "text": "knocking.",
+     "start": 252,
+     "end": 278
+    }
+   ]
+  },
+  {
+   "text": "Then you see",
+   "start": 278,
+   "end": 300,
+   "words": [
+    {
+     "text": "Then",
+     "start": 278,
+     "end": 288
+    },
+    {
+     "text": "you",
+     "start": 288,
+     "end": 294
+    },
+    {
+     "text": "see",
+     "start": 294,
+     "end": 300
+    }
+   ]
+  },
+  {
+   "text": "a note taped",
+   "start": 300,
+   "end": 322,
+   "words": [
+    {
+     "text": "a",
+     "start": 300,
+     "end": 305
+    },
+    {
+     "text": "note",
+     "start": 305,
+     "end": 313
+    },
+    {
+     "text": "taped",
+     "start": 313,
+     "end": 322
+    }
+   ]
+  },
+  {
+   "text": "to the door.",
+   "start": 322,
+   "end": 346,
+   "words": [
+    {
+     "text": "to",
+     "start": 322,
+     "end": 325
+    },
+    {
+     "text": "the",
+     "start": 325,
+     "end": 331
+    },
+    {
+     "text": "door.",
+     "start": 331,
+     "end": 346
+    }
+   ]
+  },
+  {
+   "text": "Don't answer the",
+   "start": 346,
+   "end": 378,
+   "words": [
+    {
+     "text": "Don't",
+     "start": 346,
+     "end": 361
+    },
+    {
+     "text": "answer",
+     "start": 361,
+     "end": 371
+    },
+    {
+     "text": "the",
+     "start": 371,
+     "end": 378
+    }
+   ]
+  },
+  {
+   "text": "knock.",
+   "start": 378,
+   "end": 401,
+   "words": [
+    {
+     "text": "knock.",
+     "start": 378,
+     "end": 401
+    }
+   ]
+  },
+  {
+   "text": "Weird.",
+   "start": 401,
+   "end": 420,
+   "words": [
+    {
+     "text": "Weird.",
+     "start": 401,
+     "end": 420
+    }
+   ]
+  },
+  {
+   "text": "You don't remember",
+   "start": 420,
+   "end": 451,
+   "words": [
+    {
+     "text": "You",
+     "start": 420,
+     "end": 430
+    },
+    {
+     "text": "don't",
+     "start": 430,
+     "end": 437
+    },
+    {
+     "text": "remember",
+     "start": 437,
+     "end": 451
+    }
+   ]
+  },
+  {
+   "text": "writing it.",
+   "start": 451,
+   "end": 470,
+   "words": [
+    {
+     "text": "writing",
+     "start": 451,
+     "end": 463
+    },
+    {
+     "text": "it.",
+     "start": 463,
+     "end": 470
+    }
+   ]
+  },
+  {
+   "text": "But that's your",
+   "start": 470,
+   "end": 499,
+   "words": [
+    {
+     "text": "But",
+     "start": 470,
+     "end": 478
+    },
+    {
+     "text": "that's",
+     "start": 478,
+     "end": 488
+    },
+    {
+     "text": "your",
+     "start": 488,
+     "end": 499
+    }
+   ]
+  },
+  {
+   "text": "handwriting.",
+   "start": 499,
+   "end": 528,
+   "words": [
+    {
+     "text": "handwriting.",
+     "start": 499,
+     "end": 528
+    }
+   ]
+  },
+  {
+   "text": "Knock.",
+   "start": 528,
+   "end": 550,
+   "words": [
+    {
+     "text": "Knock.",
+     "start": 528,
+     "end": 550
+    }
+   ]
+  },
+  {
+   "text": "Knock.",
+   "start": 550,
+   "end": 574,
+   "words": [
+    {
+     "text": "Knock.",
+     "start": 550,
+     "end": 574
+    }
+   ]
+  },
+  {
+   "text": "Knock.",
+   "start": 574,
+   "end": 599,
+   "words": [
+    {
+     "text": "Knock.",
+     "start": 574,
+     "end": 599
+    }
+   ]
+  },
+  {
+   "text": "You look through",
+   "start": 599,
+   "end": 622,
+   "words": [
+    {
+     "text": "You",
+     "start": 599,
+     "end": 610
+    },
+    {
+     "text": "look",
+     "start": 610,
+     "end": 617
+    },
+    {
+     "text": "through",
+     "start": 617,
+     "end": 622
+    }
+   ]
+  },
+  {
+   "text": "the peephole.",
+   "start": 622,
+   "end": 646,
+   "words": [
+    {
+     "text": "the",
+     "start": 622,
+     "end": 627
+    },
+    {
+     "text": "peephole.",
+     "start": 627,
+     "end": 646
+    }
+   ]
+  },
+  {
+   "text": "And you see...",
+   "start": 646,
+   "end": 684,
+   "words": [
+    {
+     "text": "And",
+     "start": 646,
+     "end": 654
+    },
+    {
+     "text": "you",
+     "start": 654,
+     "end": 663
+    },
+    {
+     "text": "see...",
+     "start": 663,
+     "end": 684
+    }
+   ]
+  },
+  {
+   "text": "you.",
+   "start": 684,
+   "end": 711,
+   "words": [
+    {
+     "text": "you.",
+     "start": 684,
+     "end": 711
+    }
+   ]
+  },
+  {
+   "text": "Same pajamas.",
+   "start": 711,
+   "end": 752,
+   "words": [
+    {
+     "text": "Same",
+     "start": 711,
+     "end": 723
+    },
+    {
+     "text": "pajamas.",
+     "start": 723,
+     "end": 752
+    }
+   ]
+  },
+  {
+   "text": "Same face.",
+   "start": 752,
+   "end": 780,
+   "words": [
+    {
+     "text": "Same",
+     "start": 752,
+     "end": 765
+    },
+    {
+     "text": "face.",
+     "start": 765,
+     "end": 780
+    }
+   ]
+  },
+  {
+   "text": "He's shaking his",
+   "start": 780,
+   "end": 812,
+   "words": [
+    {
+     "text": "He's",
+     "start": 780,
+     "end": 791
+    },
+    {
+     "text": "shaking",
+     "start": 791,
+     "end": 804
+    },
+    {
+     "text": "his",
+     "start": 804,
+     "end": 812
+    }
+   ]
+  },
+  {
+   "text": "head:",
+   "start": 812,
+   "end": 821,
+   "words": [
+    {
+     "text": "head:",
+     "start": 812,
+     "end": 821
+    }
+   ]
+  },
+  {
+   "text": "Don't open it!",
+   "start": 821,
+   "end": 855,
+   "words": [
+    {
+     "text": "Don't",
+     "start": 821,
+     "end": 833
+    },
+    {
+     "text": "open",
+     "start": 833,
+     "end": 843
+    },
+    {
+     "text": "it!",
+     "start": 843,
+     "end": 855
+    }
+   ]
+  },
+  {
+   "text": "You open it.",
+   "start": 855,
+   "end": 886,
+   "words": [
+    {
+     "text": "You",
+     "start": 855,
+     "end": 864
+    },
+    {
+     "text": "open",
+     "start": 864,
+     "end": 876
+    },
+    {
+     "text": "it.",
+     "start": 876,
+     "end": 886
+    }
+   ]
+  },
+  {
+   "text": "Nobody's there.",
+   "start": 886,
+   "end": 922,
+   "words": [
+    {
+     "text": "Nobody's",
+     "start": 886,
+     "end": 911
+    },
+    {
+     "text": "there.",
+     "start": 911,
+     "end": 922
+    }
+   ]
+  },
+  {
+   "text": "Then the door",
+   "start": 922,
+   "end": 946,
+   "words": [
+    {
+     "text": "Then",
+     "start": 922,
+     "end": 932
+    },
+    {
+     "text": "the",
+     "start": 932,
+     "end": 936
+    },
+    {
+     "text": "door",
+     "start": 936,
+     "end": 946
+    }
+   ]
+  },
+  {
+   "text": "locks behind you.",
+   "start": 946,
+   "end": 980,
+   "words": [
+    {
+     "text": "locks",
+     "start": 946,
+     "end": 957
+    },
+    {
+     "text": "behind",
+     "start": 957,
+     "end": 969
+    },
+    {
+     "text": "you.",
+     "start": 969,
+     "end": 980
+    }
+   ]
+  },
+  {
+   "text": "Through the window,",
+   "start": 980,
+   "end": 1006,
+   "words": [
+    {
+     "text": "Through",
+     "start": 980,
+     "end": 987
+    },
+    {
+     "text": "the",
+     "start": 987,
+     "end": 993
+    },
+    {
+     "text": "window,",
+     "start": 993,
+     "end": 1006
+    }
+   ]
+  },
+  {
+   "text": "someone is drinking",
+   "start": 1006,
+   "end": 1035,
+   "words": [
+    {
+     "text": "someone",
+     "start": 1006,
+     "end": 1018
+    },
+    {
+     "text": "is",
+     "start": 1018,
+     "end": 1023
+    },
+    {
+     "text": "drinking",
+     "start": 1023,
+     "end": 1035
+    }
+   ]
+  },
+  {
+   "text": "your cocoa.",
+   "start": 1035,
+   "end": 1059,
+   "words": [
+    {
+     "text": "your",
+     "start": 1035,
+     "end": 1040
+    },
+    {
+     "text": "cocoa.",
+     "start": 1040,
+     "end": 1059
+    }
+   ]
+  },
+  {
+   "text": "He has your",
+   "start": 1059,
+   "end": 1085,
+   "words": [
+    {
+     "text": "He",
+     "start": 1059,
+     "end": 1067
+    },
+    {
+     "text": "has",
+     "start": 1067,
+     "end": 1074
+    },
+    {
+     "text": "your",
+     "start": 1074,
+     "end": 1085
+    }
+   ]
+  },
+  {
+   "text": "face.",
+   "start": 1085,
+   "end": 1103,
+   "words": [
+    {
+     "text": "face.",
+     "start": 1085,
+     "end": 1103
+    }
+   ]
+  },
+  {
+   "text": "So you knock.",
+   "start": 1103,
+   "end": 1138,
+   "words": [
+    {
+     "text": "So",
+     "start": 1103,
+     "end": 1110
+    },
+    {
+     "text": "you",
+     "start": 1110,
+     "end": 1116
+    },
+    {
+     "text": "knock.",
+     "start": 1116,
+     "end": 1138
+    }
+   ]
+  },
+  {
+   "text": "Like and subscribe...",
+   "start": 1138,
+   "end": 1178,
+   "words": [
+    {
+     "text": "Like",
+     "start": 1138,
+     "end": 1148
+    },
+    {
+     "text": "and",
+     "start": 1148,
+     "end": 1152
+    },
+    {
+     "text": "subscribe...",
+     "start": 1152,
+     "end": 1178
+    }
+   ]
+  },
+  {
+   "text": "before he knocks",
+   "start": 1178,
+   "end": 1202,
+   "words": [
+    {
+     "text": "before",
+     "start": 1178,
+     "end": 1185
+    },
+    {
+     "text": "he",
+     "start": 1185,
+     "end": 1190
+    },
+    {
+     "text": "knocks",
+     "start": 1190,
+     "end": 1202
+    }
+   ]
+  },
+  {
+   "text": "on yours.",
+   "start": 1202,
+   "end": 1226,
+   "words": [
+    {
+     "text": "on",
+     "start": 1202,
+     "end": 1208
+    },
+    {
+     "text": "yours.",
+     "start": 1208,
+     "end": 1226
+    }
+   ]
+  }
+ ]
+}
