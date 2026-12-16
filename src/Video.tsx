@@ -226,7 +226,7 @@ const shrug = (a: number, b: number, side: "f" | "b"): K3[] => { const r = side 
 
 const C1: Actor = { pos: [-0.75, 0, -1.5], seed: 2, look: CLERK, expr: [[0, "grin"], [at(0, 4), "smug"], [at(0, 8), "nervous"], [at(0, 10), "laugh"]] };
 const H1: Actor = { pos: [0.1, 0, -0.6], seed: 1, look: HERO,
-  expr: [[0, "grin"], [at(0, 2), "neutral"], [at(0, 6), "realize"], [at(0, 8), "nervous"], [at(0, 10), "shock"]], handF: pointKeys(at(0, 6), -0.5, 1.3, 0.8, "f"), handB: up(at(0, 10), at(0, 10) + 0.8, "b") };
+  expr: [[0, "grin"], [at(0, 2), "neutral"], [at(0, 6), "realize"], [at(0, 8), "nervous"], [at(0, 10), "shock"]], handB: up(at(0, 10), at(0, 10) + 0.8, "b") };
 const H2: Actor = { pos: [0.05, 0, -0.3], seed: 1, look: HERO, walk: [[S[1], 1.5, -0.1], [S[1] + 1.1, 0.05, -0.3], [at(1, 14), 0.05, -0.3], [at(1, 17), -0.4, -0.5]],
   expr: [[S[1], "grin"], [at(1, 4), "proud"], [at(1, 6), "smug"], [at(1, 7), "neutral"], [at(1, 8), "realize"], [at(1, 9), "shock"], [at(1, 11), "terror"], [at(1, 13), "stern"], [at(1, 17), "smug"]],
   talk: [[at(1, 9), at(1, 12) + 0.5]], handF: [...shrug(at(1, 9), at(1, 12) + 0.3, "f"), ...pointKeys(at(1, 16) + 0.1, -0.7, 1.3, 1.6, "f").slice(1)], handB: shrug(at(1, 9), at(1, 12) + 0.3, "b") };

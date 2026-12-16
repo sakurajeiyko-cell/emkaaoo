@@ -824,7 +824,7 @@
   {
    "text": "this with magazine",
    "start": 1035,
-   "end": 1110,
+   "end": 1060,
    "words": [
     {
      "text": "this",
@@ -839,18 +839,18 @@
     {
      "text": "magazine",
      "start": 1045,
-     "end": 1619
+     "end": 1060
     }
    ]
   },
   {
    "text": "subscriptions.",
-   "start": 1619,
+   "start": 1060,
    "end": 1082,
    "words": [
     {
      "text": "subscriptions.",
-     "start": 1619,
+     "start": 1060,
      "end": 1082
     }
    ]
