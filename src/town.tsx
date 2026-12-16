@@ -128,8 +128,8 @@ export const CinemaNight: React.FC<{ children?: React.ReactNode }> = ({ children
     <Drive axis="x" lane={1.75} from={-6} to={6} v={3.6} off={4.87} kind="taxi" /><Drive axis="x" lane={1.75} from={-6} to={6} v={3.6} off={8.37} kind="car" c="#2fe0c8" />
     {children}</>);
 };
-export const Cursor: React.FC<{ t: number; p: V3 }> = ({ t, p }) => { const s = useSec(); if (s < t - 0.7) return null;
-  const k = interpolate(s, [t - 0.7, t - 0.08], [0, 1], clamp), e = 1 - (1 - k) ** 3, press = s > t - 0.05 && s < t + 0.12 ? 0.8 : 1; const tex = useCursor();
+export const Cursor: React.FC<{ t: number; p: V3 }> = ({ t, p }) => { const s = useSec(), tex = useCursor(); if (s < t - 0.7) return null;
+  const k = interpolate(s, [t - 0.7, t - 0.08], [0, 1], clamp), e = 1 - (1 - k) ** 3, press = s > t - 0.05 && s < t + 0.12 ? 0.8 : 1;
   return <mesh position={[p[0] + (1 - e) * 0.7, p[1] - (1 - e) * 0.7, p[2]]} scale={press * bonkAt(s, t, 0.1)}><planeGeometry args={[0.24, 0.3]} /><meshBasicMaterial map={tex} transparent toneMapped={false} /></mesh>; };
 const useCursor = () => useMemo(() => { const c = document.createElement("canvas"); c.width = 200; c.height = 250; const g = c.getContext("2d")!; g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = INK; g.fillStyle = WHT;
   g.beginPath(); [[30, 15], [30, 195], [75, 155], [105, 225], [140, 210], [110, 142], [170, 140]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }, []);
