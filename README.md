@@ -4,7 +4,7 @@
 Пуш в `main` с правками в `src/` или `public/` запускает рендер сам; готовое видео — в **Releases** (и в артефакте **final-video**).
 
 Локально: `npm ci`, затем `REMOTION_VFPS=15 npx remotion render src/index.ts Video out/preview.mp4 --scale=0.5`.
-Шоты — `src/Video.tsx`, моменты — по словам голоса: `at(абзац, слово)` из `src/words.json` (`node tools/words.mjs` после `plan.mjs`); голос `public/voice.mp3` (ElevenLabs, Brian, ×1.08), субтитры `src/plan.json` (`node tools/plan.mjs`), музыка `node tools/music.mjs 57 playful`. Тайминги слов: `python3 tools/asr_sherpa.py public/voice.mp3 ~/asr/sherpa-onnx-zipformer-en-2023-06-26`.
+Шоты — `src/Video.tsx` (массив SHOTS: время начала и камера каждой склейки), улица с машинами — `src/town.tsx`, моменты — по словам голоса: `at(абзац, слово)` из `src/words.json` (`node tools/words.mjs` после `plan.mjs`); голос `public/voice.mp3` (ElevenLabs, Brian, ×1.08), субтитры `src/plan.json` (`node tools/plan.mjs`), музыка `node tools/music.mjs 63 playful`. Тайминги слов: `python3 tools/asr_sherpa.py public/voice.mp3 ~/asr/sherpa-onnx-zipformer-en-2023-06-26`.
 Прошлый ролик (стук в дверь): тексты, тайминги и Video.tsx в `script/knock/`.
 Прошлый ролик (сон 7 дней): тексты, тайминги и Video.tsx в `script/sleep/`.
 Прошлый ролик (Timmy): тексты, тайминги и Video.tsx в `script/timmy/`.

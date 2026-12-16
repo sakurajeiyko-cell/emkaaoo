@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1625,
+ "total": 1755,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -824,7 +824,7 @@
   {
    "text": "this with magazine",
    "start": 1035,
-   "end": 1060,
+   "end": 1110,
    "words": [
     {
      "text": "this",
@@ -839,18 +839,18 @@
     {
      "text": "magazine",
      "start": 1045,
-     "end": 1060
+     "end": 1619
     }
    ]
   },
   {
    "text": "subscriptions.",
-   "start": 1060,
+   "start": 1619,
    "end": 1082,
    "words": [
     {
      "text": "subscriptions.",
-     "start": 1060,
+     "start": 1619,
      "end": 1082
     }
    ]
@@ -1186,7 +1186,7 @@
   {
    "text": "the large.",
    "start": 1590,
-   "end": 1613,
+   "end": 1619,
    "words": [
     {
      "text": "the",
@@ -1196,7 +1196,107 @@
     {
      "text": "large.",
      "start": 1595,
-     "end": 1613
+     "end": 1619
+    }
+   ]
+  },
+  {
+   "text": "Subscribe and hit",
+   "start": 1619,
+   "end": 1653,
+   "words": [
+    {
+     "text": "Subscribe",
+     "start": 1619,
+     "end": 1638
+    },
+    {
+     "text": "and",
+     "start": 1638,
+     "end": 1644
+    },
+    {
+     "text": "hit",
+     "start": 1644,
+     "end": 1653
+    }
+   ]
+  },
+  {
+   "text": "like!",
+   "start": 1653,
+   "end": 1664,
+   "words": [
+    {
+     "text": "like!",
+     "start": 1653,
+     "end": 1664
+    }
+   ]
+  },
+  {
+   "text": "I've got a",
+   "start": 1664,
+   "end": 1683,
+   "words": [
+    {
+     "text": "I've",
+     "start": 1664,
+     "end": 1674
+    },
+    {
+     "text": "got",
+     "start": 1674,
+     "end": 1680
+    },
+    {
+     "text": "a",
+     "start": 1680,
+     "end": 1683
+    }
+   ]
+  },
+  {
+   "text": "lot more interesting",
+   "start": 1683,
+   "end": 1712,
+   "words": [
+    {
+     "text": "lot",
+     "start": 1683,
+     "end": 1692
+    },
+    {
+     "text": "more",
+     "start": 1692,
+     "end": 1697
+    },
+    {
+     "text": "interesting",
+     "start": 1697,
+     "end": 1712
+    }
+   ]
+  },
+  {
+   "text": "stuff for you.",
+   "start": 1712,
+   "end": 1743,
+   "words": [
+    {
+     "text": "stuff",
+     "start": 1712,
+     "end": 1721
+    },
+    {
+     "text": "for",
+     "start": 1721,
+     "end": 1725
+    },
+    {
+     "text": "you.",
+     "start": 1725,
+     "end": 1743
     }
    ]
   }
