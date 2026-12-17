@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1755,
+ "total": 1949,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -16,1287 +16,1221 @@
  },
  "groups": [
   {
-   "text": "Nobody is supposed",
+   "text": "Take the million",
    "start": 0,
-   "end": 28,
+   "end": 23,
    "words": [
     {
-     "text": "Nobody",
+     "text": "Take",
      "start": 0,
-     "end": 14
+     "end": 7
     },
     {
-     "text": "is",
-     "start": 14,
-     "end": 18
+     "text": "the",
+     "start": 7,
+     "end": 12
     },
     {
-     "text": "supposed",
-     "start": 18,
-     "end": 28
+     "text": "million",
+     "start": 12,
+     "end": 23
     }
    ]
   },
   {
-   "text": "to buy the",
-   "start": 28,
+   "text": "dollars,",
+   "start": 23,
    "end": 38,
    "words": [
     {
-     "text": "to",
-     "start": 28,
-     "end": 31
-    },
-    {
-     "text": "buy",
-     "start": 31,
-     "end": 36
-    },
-    {
-     "text": "the",
-     "start": 36,
+     "text": "dollars,",
+     "start": 23,
      "end": 38
     }
    ]
   },
   {
-   "text": "medium popcorn.",
+   "text": "and you just",
    "start": 38,
-   "end": 70,
+   "end": 59,
    "words": [
     {
-     "text": "medium",
+     "text": "and",
      "start": 38,
-     "end": 50
+     "end": 44
     },
     {
-     "text": "popcorn.",
-     "start": 50,
+     "text": "you",
+     "start": 44,
+     "end": 52
+    },
+    {
+     "text": "just",
+     "start": 52,
+     "end": 59
+    }
+   ]
+  },
+  {
+   "text": "lost 4 million.",
+   "start": 59,
+   "end": 96,
+   "words": [
+    {
+     "text": "lost",
+     "start": 59,
      "end": 70
-    }
-   ]
-  },
-  {
-   "text": "It's a trap.",
-   "start": 70,
-   "end": 104,
-   "words": [
+    },
     {
-     "text": "It's",
+     "text": "4",
      "start": 70,
-     "end": 79
+     "end": 78
     },
     {
-     "text": "a",
-     "start": 79,
-     "end": 85
-    },
-    {
-     "text": "trap.",
-     "start": 85,
-     "end": 104
+     "text": "million.",
+     "start": 78,
+     "end": 96
     }
    ]
   },
   {
-   "text": "Imagine you're at",
-   "start": 104,
-   "end": 137,
+   "text": "Here's the deal.",
+   "start": 96,
+   "end": 128,
    "words": [
     {
-     "text": "Imagine",
-     "start": 104,
-     "end": 126
+     "text": "Here's",
+     "start": 96,
+     "end": 110
     },
-    {
-     "text": "you're",
-     "start": 126,
-     "end": 133
-    },
-    {
-     "text": "at",
-     "start": 133,
-     "end": 137
-    }
-   ]
-  },
-  {
-   "text": "the movies.",
-   "start": 137,
-   "end": 164,
-   "words": [
     {
      "text": "the",
-     "start": 137,
-     "end": 139
+     "start": 110,
+     "end": 115
     },
     {
-     "text": "movies.",
-     "start": 139,
-     "end": 164
+     "text": "deal.",
+     "start": 115,
+     "end": 128
     }
    ]
   },
   {
-   "text": "Small:",
-   "start": 164,
-   "end": 182,
+   "text": "A million dollars,",
+   "start": 128,
+   "end": 166,
    "words": [
     {
-     "text": "Small:",
-     "start": 164,
-     "end": 182
-    }
-   ]
-  },
-  {
-   "text": "$4.",
-   "start": 182,
-   "end": 218,
-   "words": [
-    {
-     "text": "$4.",
-     "start": 182,
-     "end": 218
-    }
-   ]
-  },
-  {
-   "text": "Large:",
-   "start": 218,
-   "end": 238,
-   "words": [
-    {
-     "text": "Large:",
-     "start": 218,
-     "end": 238
-    }
-   ]
-  },
-  {
-   "text": "$8.",
-   "start": 238,
-   "end": 257,
-   "words": [
-    {
-     "text": "$8.",
-     "start": 238,
-     "end": 257
-    }
-   ]
-  },
-  {
-   "text": "Eight bucks?",
-   "start": 257,
-   "end": 290,
-   "words": [
-    {
-     "text": "Eight",
-     "start": 257,
-     "end": 271
+     "text": "A",
+     "start": 128,
+     "end": 134
     },
     {
-     "text": "bucks?",
-     "start": 271,
-     "end": 290
+     "text": "million",
+     "start": 134,
+     "end": 149
+    },
+    {
+     "text": "dollars,",
+     "start": 149,
+     "end": 166
     }
    ]
   },
   {
-   "text": "For corn?!",
-   "start": 290,
+   "text": "right now.",
+   "start": 166,
+   "end": 192,
+   "words": [
+    {
+     "text": "right",
+     "start": 166,
+     "end": 175
+    },
+    {
+     "text": "now.",
+     "start": 175,
+     "end": 192
+    }
+   ]
+  },
+  {
+   "text": "Or one penny",
+   "start": 192,
+   "end": 227,
+   "words": [
+    {
+     "text": "Or",
+     "start": 192,
+     "end": 204
+    },
+    {
+     "text": "one",
+     "start": 204,
+     "end": 216
+    },
+    {
+     "text": "penny",
+     "start": 216,
+     "end": 227
+    }
+   ]
+  },
+  {
+   "text": "that doubles every",
+   "start": 227,
+   "end": 253,
+   "words": [
+    {
+     "text": "that",
+     "start": 227,
+     "end": 233
+    },
+    {
+     "text": "doubles",
+     "start": 233,
+     "end": 246
+    },
+    {
+     "text": "every",
+     "start": 246,
+     "end": 253
+    }
+   ]
+  },
+  {
+   "text": "day for 30",
+   "start": 253,
+   "end": 276,
+   "words": [
+    {
+     "text": "day",
+     "start": 253,
+     "end": 259
+    },
+    {
+     "text": "for",
+     "start": 259,
+     "end": 264
+    },
+    {
+     "text": "30",
+     "start": 264,
+     "end": 276
+    }
+   ]
+  },
+  {
+   "text": "days.",
+   "start": 276,
+   "end": 293,
+   "words": [
+    {
+     "text": "days.",
+     "start": 276,
+     "end": 293
+    }
+   ]
+  },
+  {
+   "text": "Your buddy grabs",
+   "start": 293,
    "end": 319,
    "words": [
     {
-     "text": "For",
-     "start": 290,
-     "end": 299
+     "text": "Your",
+     "start": 293,
+     "end": 300
     },
     {
-     "text": "corn?!",
-     "start": 299,
+     "text": "buddy",
+     "start": 300,
+     "end": 310
+    },
+    {
+     "text": "grabs",
+     "start": 310,
      "end": 319
     }
    ]
   },
   {
-   "text": "You reach for",
+   "text": "the million.",
    "start": 319,
-   "end": 344,
+   "end": 361,
    "words": [
     {
-     "text": "You",
+     "text": "the",
      "start": 319,
-     "end": 329
+     "end": 324
     },
     {
-     "text": "reach",
-     "start": 329,
-     "end": 340
-    },
-    {
-     "text": "for",
-     "start": 340,
-     "end": 344
+     "text": "million.",
+     "start": 324,
+     "end": 361
     }
    ]
   },
   {
-   "text": "the small.",
-   "start": 344,
-   "end": 362,
+   "text": "Enjoy your penny!",
+   "start": 361,
+   "end": 406,
    "words": [
     {
-     "text": "the",
-     "start": 344,
-     "end": 348
+     "text": "Enjoy",
+     "start": 361,
+     "end": 378
     },
     {
-     "text": "small.",
-     "start": 348,
-     "end": 362
+     "text": "your",
+     "start": 378,
+     "end": 384
+    },
+    {
+     "text": "penny!",
+     "start": 384,
+     "end": 406
     }
    ]
   },
   {
-   "text": "Then you see",
-   "start": 362,
-   "end": 385,
+   "text": "Day 5.",
+   "start": 406,
+   "end": 433,
    "words": [
     {
-     "text": "Then",
-     "start": 362,
-     "end": 372
+     "text": "Day",
+     "start": 406,
+     "end": 418
     },
     {
-     "text": "you",
-     "start": 372,
-     "end": 379
-    },
-    {
-     "text": "see",
-     "start": 379,
-     "end": 385
+     "text": "5.",
+     "start": 418,
+     "end": 433
     }
    ]
   },
   {
-   "text": "the medium.",
-   "start": 385,
-   "end": 410,
-   "words": [
-    {
-     "text": "the",
-     "start": 385,
-     "end": 389
-    },
-    {
-     "text": "medium.",
-     "start": 389,
-     "end": 410
-    }
-   ]
-  },
-  {
-   "text": "$7.50.",
-   "start": 410,
-   "end": 454,
-   "words": [
-    {
-     "text": "$7.50.",
-     "start": 410,
-     "end": 454
-    }
-   ]
-  },
-  {
-   "text": "Wait...",
-   "start": 454,
-   "end": 469,
-   "words": [
-    {
-     "text": "Wait...",
-     "start": 454,
-     "end": 469
-    }
-   ]
-  },
-  {
-   "text": "the large is",
-   "start": 469,
-   "end": 490,
-   "words": [
-    {
-     "text": "the",
-     "start": 469,
-     "end": 476
-    },
-    {
-     "text": "large",
-     "start": 476,
-     "end": 485
-    },
-    {
-     "text": "is",
-     "start": 485,
-     "end": 490
-    }
-   ]
-  },
-  {
-   "text": "only 50 cents",
-   "start": 490,
-   "end": 518,
-   "words": [
-    {
-     "text": "only",
-     "start": 490,
-     "end": 496
-    },
-    {
-     "text": "50",
-     "start": 496,
-     "end": 506
-    },
-    {
-     "text": "cents",
-     "start": 506,
-     "end": 518
-    }
-   ]
-  },
-  {
-   "text": "more!",
-   "start": 518,
-   "end": 530,
-   "words": [
-    {
-     "text": "more!",
-     "start": 518,
-     "end": 530
-    }
-   ]
-  },
-  {
-   "text": "You walk away",
-   "start": 530,
-   "end": 559,
+   "text": "You have 16",
+   "start": 433,
+   "end": 467,
    "words": [
     {
      "text": "You",
-     "start": 530,
-     "end": 542
+     "start": 433,
+     "end": 440
     },
     {
-     "text": "walk",
-     "start": 542,
-     "end": 551
+     "text": "have",
+     "start": 440,
+     "end": 449
     },
     {
-     "text": "away",
-     "start": 551,
-     "end": 559
+     "text": "16",
+     "start": 449,
+     "end": 467
     }
    ]
   },
   {
-   "text": "with a bucket",
-   "start": 559,
-   "end": 578,
+   "text": "cents.",
+   "start": 467,
+   "end": 483,
    "words": [
     {
-     "text": "with",
-     "start": 559,
-     "end": 563
+     "text": "cents.",
+     "start": 467,
+     "end": 483
+    }
+   ]
+  },
+  {
+   "text": "Day 10.",
+   "start": 483,
+   "end": 514,
+   "words": [
+    {
+     "text": "Day",
+     "start": 483,
+     "end": 497
+    },
+    {
+     "text": "10.",
+     "start": 497,
+     "end": 514
+    }
+   ]
+  },
+  {
+   "text": "$5.12.",
+   "start": 514,
+   "end": 572,
+   "words": [
+    {
+     "text": "$5.12.",
+     "start": 514,
+     "end": 572
+    }
+   ]
+  },
+  {
+   "text": "He's buying a",
+   "start": 572,
+   "end": 594,
+   "words": [
+    {
+     "text": "He's",
+     "start": 572,
+     "end": 581
+    },
+    {
+     "text": "buying",
+     "start": 581,
+     "end": 591
     },
     {
      "text": "a",
-     "start": 563,
-     "end": 567
-    },
-    {
-     "text": "bucket",
-     "start": 567,
-     "end": 578
+     "start": 591,
+     "end": 594
     }
    ]
   },
   {
-   "text": "the size of",
-   "start": 578,
-   "end": 595,
+   "text": "yacht.",
+   "start": 594,
+   "end": 609,
    "words": [
     {
-     "text": "the",
-     "start": 578,
-     "end": 583
+     "text": "yacht.",
+     "start": 594,
+     "end": 609
+    }
+   ]
+  },
+  {
+   "text": "You're buying a",
+   "start": 609,
+   "end": 630,
+   "words": [
+    {
+     "text": "You're",
+     "start": 609,
+     "end": 617
     },
     {
-     "text": "size",
-     "start": 583,
-     "end": 590
+     "text": "buying",
+     "start": 617,
+     "end": 627
+    },
+    {
+     "text": "a",
+     "start": 627,
+     "end": 630
+    }
+   ]
+  },
+  {
+   "text": "sandwich.",
+   "start": 630,
+   "end": 652,
+   "words": [
+    {
+     "text": "sandwich.",
+     "start": 630,
+     "end": 652
+    }
+   ]
+  },
+  {
+   "text": "Day 20.",
+   "start": 652,
+   "end": 680,
+   "words": [
+    {
+     "text": "Day",
+     "start": 652,
+     "end": 660
+    },
+    {
+     "text": "20.",
+     "start": 660,
+     "end": 680
+    }
+   ]
+  },
+  {
+   "text": "$5,200.",
+   "start": 680,
+   "end": 740,
+   "words": [
+    {
+     "text": "$5,200.",
+     "start": 680,
+     "end": 740
+    }
+   ]
+  },
+  {
+   "text": "Two-thirds of the",
+   "start": 740,
+   "end": 766,
+   "words": [
+    {
+     "text": "Two-thirds",
+     "start": 740,
+     "end": 760
     },
     {
      "text": "of",
-     "start": 590,
-     "end": 595
-    }
-   ]
-  },
-  {
-   "text": "your head.",
-   "start": 595,
-   "end": 610,
-   "words": [
-    {
-     "text": "your",
-     "start": 595,
-     "end": 602
-    },
-    {
-     "text": "head.",
-     "start": 602,
-     "end": 610
-    }
-   ]
-  },
-  {
-   "text": "And you feel",
-   "start": 610,
-   "end": 633,
-   "words": [
-    {
-     "text": "And",
-     "start": 610,
-     "end": 616
-    },
-    {
-     "text": "you",
-     "start": 616,
-     "end": 623
-    },
-    {
-     "text": "feel",
-     "start": 623,
-     "end": 633
-    }
-   ]
-  },
-  {
-   "text": "like a genius.",
-   "start": 633,
-   "end": 663,
-   "words": [
-    {
-     "text": "like",
-     "start": 633,
-     "end": 638
-    },
-    {
-     "text": "a",
-     "start": 638,
-     "end": 643
-    },
-    {
-     "text": "genius.",
-     "start": 643,
-     "end": 663
-    }
-   ]
-  },
-  {
-   "text": "But the medium",
-   "start": 663,
-   "end": 693,
-   "words": [
-    {
-     "text": "But",
-     "start": 663,
-     "end": 670
+     "start": 760,
+     "end": 762
     },
     {
      "text": "the",
-     "start": 670,
-     "end": 677
-    },
-    {
-     "text": "medium",
-     "start": 677,
-     "end": 693
+     "start": 762,
+     "end": 766
     }
    ]
   },
   {
-   "text": "wasn't there to",
-   "start": 693,
-   "end": 713,
+   "text": "month is gone.",
+   "start": 766,
+   "end": 800,
    "words": [
     {
-     "text": "wasn't",
-     "start": 693,
-     "end": 703
+     "text": "month",
+     "start": 766,
+     "end": 776
     },
     {
-     "text": "there",
-     "start": 703,
-     "end": 709
+     "text": "is",
+     "start": 776,
+     "end": 782
     },
     {
-     "text": "to",
-     "start": 709,
-     "end": 713
+     "text": "gone.",
+     "start": 782,
+     "end": 800
     }
    ]
   },
   {
-   "text": "sell.",
-   "start": 713,
-   "end": 725,
+   "text": "So how does",
+   "start": 800,
+   "end": 830,
    "words": [
     {
-     "text": "sell.",
-     "start": 713,
-     "end": 725
+     "text": "So",
+     "start": 800,
+     "end": 814
+    },
+    {
+     "text": "how",
+     "start": 814,
+     "end": 821
+    },
+    {
+     "text": "does",
+     "start": 821,
+     "end": 830
     }
    ]
   },
   {
-   "text": "It was there",
-   "start": 725,
-   "end": 746,
+   "text": "the penny win?",
+   "start": 830,
+   "end": 860,
    "words": [
-    {
-     "text": "It",
-     "start": 725,
-     "end": 731
-    },
-    {
-     "text": "was",
-     "start": 731,
-     "end": 739
-    },
-    {
-     "text": "there",
-     "start": 739,
-     "end": 746
-    }
-   ]
-  },
-  {
-   "text": "to make the",
-   "start": 746,
-   "end": 761,
-   "words": [
-    {
-     "text": "to",
-     "start": 746,
-     "end": 751
-    },
-    {
-     "text": "make",
-     "start": 751,
-     "end": 757
-    },
     {
      "text": "the",
-     "start": 757,
-     "end": 761
+     "start": 830,
+     "end": 833
+    },
+    {
+     "text": "penny",
+     "start": 833,
+     "end": 845
+    },
+    {
+     "text": "win?",
+     "start": 845,
+     "end": 860
     }
    ]
   },
   {
-   "text": "large look cheap.",
-   "start": 761,
-   "end": 795,
+   "text": "Think about folding",
+   "start": 860,
+   "end": 892,
    "words": [
     {
-     "text": "large",
-     "start": 761,
-     "end": 772
+     "text": "Think",
+     "start": 860,
+     "end": 869
     },
     {
-     "text": "look",
-     "start": 772,
-     "end": 779
+     "text": "about",
+     "start": 869,
+     "end": 878
     },
     {
-     "text": "cheap.",
-     "start": 779,
-     "end": 795
+     "text": "folding",
+     "start": 878,
+     "end": 892
     }
    ]
   },
   {
-   "text": "It's like taking",
-   "start": 795,
-   "end": 820,
+   "text": "paper.",
+   "start": 892,
+   "end": 910,
+   "words": [
+    {
+     "text": "paper.",
+     "start": 892,
+     "end": 910
+    }
+   ]
+  },
+  {
+   "text": "One fold?",
+   "start": 910,
+   "end": 940,
+   "words": [
+    {
+     "text": "One",
+     "start": 910,
+     "end": 920
+    },
+    {
+     "text": "fold?",
+     "start": 920,
+     "end": 940
+    }
+   ]
+  },
+  {
+   "text": "Nothing.",
+   "start": 940,
+   "end": 963,
+   "words": [
+    {
+     "text": "Nothing.",
+     "start": 940,
+     "end": 963
+    }
+   ]
+  },
+  {
+   "text": "Seven?",
+   "start": 963,
+   "end": 981,
+   "words": [
+    {
+     "text": "Seven?",
+     "start": 963,
+     "end": 981
+    }
+   ]
+  },
+  {
+   "text": "It's a brick.",
+   "start": 981,
+   "end": 1016,
    "words": [
     {
      "text": "It's",
-     "start": 795,
-     "end": 805
-    },
-    {
-     "text": "like",
-     "start": 805,
-     "end": 812
-    },
-    {
-     "text": "taking",
-     "start": 812,
-     "end": 820
-    }
-   ]
-  },
-  {
-   "text": "a photo next",
-   "start": 820,
-   "end": 844,
-   "words": [
-    {
-     "text": "a",
-     "start": 820,
-     "end": 825
-    },
-    {
-     "text": "photo",
-     "start": 825,
-     "end": 837
-    },
-    {
-     "text": "next",
-     "start": 837,
-     "end": 844
-    }
-   ]
-  },
-  {
-   "text": "to a friend",
-   "start": 844,
-   "end": 857,
-   "words": [
-    {
-     "text": "to",
-     "start": 844,
-     "end": 848
+     "start": 981,
+     "end": 993
     },
     {
      "text": "a",
-     "start": 848,
-     "end": 851
+     "start": 993,
+     "end": 996
     },
     {
-     "text": "friend",
-     "start": 851,
-     "end": 857
+     "text": "brick.",
+     "start": 996,
+     "end": 1016
     }
    ]
   },
   {
-   "text": "who blinked.",
-   "start": 857,
-   "end": 880,
+   "text": "Forty-two,",
+   "start": 1016,
+   "end": 1042,
    "words": [
     {
-     "text": "who",
-     "start": 857,
-     "end": 863
-    },
-    {
-     "text": "blinked.",
-     "start": 863,
-     "end": 880
+     "text": "Forty-two,",
+     "start": 1016,
+     "end": 1042
     }
    ]
   },
   {
-   "text": "You didn't get",
-   "start": 880,
-   "end": 904,
+   "text": "if you could?",
+   "start": 1042,
+   "end": 1064,
    "words": [
     {
-     "text": "You",
-     "start": 880,
-     "end": 887
+     "text": "if",
+     "start": 1042,
+     "end": 1048
     },
     {
-     "text": "didn't",
-     "start": 887,
-     "end": 898
+     "text": "you",
+     "start": 1048,
+     "end": 1054
     },
     {
-     "text": "get",
-     "start": 898,
-     "end": 904
+     "text": "could?",
+     "start": 1054,
+     "end": 1064
     }
    ]
   },
   {
-   "text": "better looking.",
-   "start": 904,
-   "end": 926,
+   "text": "It reaches the",
+   "start": 1064,
+   "end": 1095,
    "words": [
     {
-     "text": "better",
-     "start": 904,
-     "end": 914
+     "text": "It",
+     "start": 1064,
+     "end": 1073
     },
     {
-     "text": "looking.",
-     "start": 914,
-     "end": 926
+     "text": "reaches",
+     "start": 1073,
+     "end": 1089
+    },
+    {
+     "text": "the",
+     "start": 1089,
+     "end": 1095
     }
    ]
   },
   {
-   "text": "You just got",
-   "start": 926,
-   "end": 947,
-   "words": [
-    {
-     "text": "You",
-     "start": 926,
-     "end": 933
-    },
-    {
-     "text": "just",
-     "start": 933,
-     "end": 940
-    },
-    {
-     "text": "got",
-     "start": 940,
-     "end": 947
-    }
-   ]
-  },
-  {
-   "text": "something to compare",
-   "start": 947,
-   "end": 977,
-   "words": [
-    {
-     "text": "something",
-     "start": 947,
-     "end": 957
-    },
-    {
-     "text": "to",
-     "start": 957,
-     "end": 962
-    },
-    {
-     "text": "compare",
-     "start": 962,
-     "end": 977
-    }
-   ]
-  },
-  {
-   "text": "to.",
-   "start": 977,
-   "end": 995,
-   "words": [
-    {
-     "text": "to.",
-     "start": 977,
-     "end": 995
-    }
-   ]
-  },
-  {
-   "text": "Researchers tested",
-   "start": 995,
-   "end": 1035,
-   "words": [
-    {
-     "text": "Researchers",
-     "start": 995,
-     "end": 1022
-    },
-    {
-     "text": "tested",
-     "start": 1022,
-     "end": 1035
-    }
-   ]
-  },
-  {
-   "text": "this with magazine",
-   "start": 1035,
-   "end": 1060,
-   "words": [
-    {
-     "text": "this",
-     "start": 1035,
-     "end": 1040
-    },
-    {
-     "text": "with",
-     "start": 1040,
-     "end": 1045
-    },
-    {
-     "text": "magazine",
-     "start": 1045,
-     "end": 1060
-    }
-   ]
-  },
-  {
-   "text": "subscriptions.",
-   "start": 1060,
-   "end": 1082,
-   "words": [
-    {
-     "text": "subscriptions.",
-     "start": 1060,
-     "end": 1082
-    }
-   ]
-  },
-  {
-   "text": "With a decoy",
-   "start": 1082,
+   "text": "Moon.",
+   "start": 1095,
    "end": 1113,
    "words": [
     {
-     "text": "With",
-     "start": 1082,
-     "end": 1091
-    },
-    {
-     "text": "a",
-     "start": 1091,
-     "end": 1097
-    },
-    {
-     "text": "decoy",
-     "start": 1097,
+     "text": "Moon.",
+     "start": 1095,
      "end": 1113
     }
    ]
   },
   {
-   "text": "on the menu,",
+   "text": "Doubling looks like",
    "start": 1113,
-   "end": 1133,
+   "end": 1148,
    "words": [
     {
-     "text": "on",
+     "text": "Doubling",
      "start": 1113,
-     "end": 1115
+     "end": 1132
     },
     {
-     "text": "the",
-     "start": 1115,
-     "end": 1120
+     "text": "looks",
+     "start": 1132,
+     "end": 1140
     },
     {
-     "text": "menu,",
-     "start": 1120,
-     "end": 1133
+     "text": "like",
+     "start": 1140,
+     "end": 1148
     }
    ]
   },
   {
-   "text": "84% picked the",
-   "start": 1133,
-   "end": 1175,
+   "text": "nothing...",
+   "start": 1148,
+   "end": 1163,
    "words": [
     {
-     "text": "84%",
-     "start": 1133,
-     "end": 1164
+     "text": "nothing...",
+     "start": 1148,
+     "end": 1163
+    }
+   ]
+  },
+  {
+   "text": "until it's everything.",
+   "start": 1163,
+   "end": 1208,
+   "words": [
+    {
+     "text": "until",
+     "start": 1163,
+     "end": 1173
     },
     {
-     "text": "picked",
-     "start": 1164,
-     "end": 1172
+     "text": "it's",
+     "start": 1173,
+     "end": 1184
     },
     {
-     "text": "the",
-     "start": 1172,
-     "end": 1175
+     "text": "everything.",
+     "start": 1184,
+     "end": 1208
     }
    ]
   },
   {
-   "text": "expensive one.",
-   "start": 1175,
-   "end": 1205,
+   "text": "Day 25:",
+   "start": 1208,
+   "end": 1248,
    "words": [
     {
-     "text": "expensive",
-     "start": 1175,
-     "end": 1192
+     "text": "Day",
+     "start": 1208,
+     "end": 1218
     },
     {
-     "text": "one.",
-     "start": 1192,
-     "end": 1205
+     "text": "25:",
+     "start": 1218,
+     "end": 1248
     }
    ]
   },
   {
-   "text": "Without it?",
-   "start": 1205,
-   "end": 1226,
+   "text": "$167,000.",
+   "start": 1248,
+   "end": 1311,
    "words": [
     {
-     "text": "Without",
-     "start": 1205,
-     "end": 1217
+     "text": "$167,000.",
+     "start": 1248,
+     "end": 1311
+    }
+   ]
+  },
+  {
+   "text": "Day 28:",
+   "start": 1311,
+   "end": 1345,
+   "words": [
+    {
+     "text": "Day",
+     "start": 1311,
+     "end": 1320
     },
     {
-     "text": "it?",
-     "start": 1217,
-     "end": 1226
+     "text": "28:",
+     "start": 1320,
+     "end": 1345
     }
    ]
   },
   {
-   "text": "32%.",
-   "start": 1226,
-   "end": 1266,
+   "text": "$1.3 million.",
+   "start": 1345,
+   "end": 1399,
    "words": [
     {
-     "text": "32%.",
-     "start": 1226,
-     "end": 1266
-    }
-   ]
-  },
-  {
-   "text": "So the next",
-   "start": 1266,
-   "end": 1293,
-   "words": [
-    {
-     "text": "So",
-     "start": 1266,
-     "end": 1276
+     "text": "$1.3",
+     "start": 1345,
+     "end": 1376
     },
     {
-     "text": "the",
-     "start": 1276,
-     "end": 1281
+     "text": "million.",
+     "start": 1376,
+     "end": 1399
+    }
+   ]
+  },
+  {
+   "text": "Day 30:",
+   "start": 1399,
+   "end": 1429,
+   "words": [
+    {
+     "text": "Day",
+     "start": 1399,
+     "end": 1407
     },
     {
-     "text": "next",
-     "start": 1281,
-     "end": 1293
+     "text": "30:",
+     "start": 1407,
+     "end": 1429
     }
    ]
   },
   {
-   "text": "day,",
-   "start": 1293,
-   "end": 1299,
+   "text": "$5.3 million.",
+   "start": 1429,
+   "end": 1491,
    "words": [
     {
-     "text": "day,",
-     "start": 1293,
-     "end": 1299
-    }
-   ]
-  },
-  {
-   "text": "you open a",
-   "start": 1299,
-   "end": 1317,
-   "words": [
-    {
-     "text": "you",
-     "start": 1299,
-     "end": 1306
+     "text": "$5.3",
+     "start": 1429,
+     "end": 1460
     },
     {
-     "text": "open",
-     "start": 1306,
-     "end": 1313
-    },
-    {
-     "text": "a",
-     "start": 1313,
-     "end": 1317
+     "text": "million.",
+     "start": 1460,
+     "end": 1491
     }
    ]
   },
   {
-   "text": "lemonade stand.",
-   "start": 1317,
-   "end": 1352,
-   "words": [
-    {
-     "text": "lemonade",
-     "start": 1317,
-     "end": 1334
-    },
-    {
-     "text": "stand.",
-     "start": 1334,
-     "end": 1352
-    }
-   ]
-  },
-  {
-   "text": "Small:",
-   "start": 1352,
-   "end": 1370,
-   "words": [
-    {
-     "text": "Small:",
-     "start": 1352,
-     "end": 1370
-    }
-   ]
-  },
-  {
-   "text": "$1.",
-   "start": 1370,
-   "end": 1403,
-   "words": [
-    {
-     "text": "$1.",
-     "start": 1370,
-     "end": 1403
-    }
-   ]
-  },
-  {
-   "text": "Large:",
-   "start": 1403,
-   "end": 1424,
-   "words": [
-    {
-     "text": "Large:",
-     "start": 1403,
-     "end": 1424
-    }
-   ]
-  },
-  {
-   "text": "$3.",
-   "start": 1424,
-   "end": 1442,
-   "words": [
-    {
-     "text": "$3.",
-     "start": 1424,
-     "end": 1442
-    }
-   ]
-  },
-  {
-   "text": "And a medium...",
-   "start": 1442,
-   "end": 1475,
+   "text": "And half of",
+   "start": 1491,
+   "end": 1509,
    "words": [
     {
      "text": "And",
-     "start": 1442,
-     "end": 1449
+     "start": 1491,
+     "end": 1497
     },
     {
-     "text": "a",
-     "start": 1449,
-     "end": 1454
+     "text": "half",
+     "start": 1497,
+     "end": 1506
     },
     {
-     "text": "medium...",
-     "start": 1454,
-     "end": 1475
+     "text": "of",
+     "start": 1506,
+     "end": 1509
     }
    ]
   },
   {
-   "text": "for $2.90.",
-   "start": 1475,
-   "end": 1512,
+   "text": "it showed up",
+   "start": 1509,
+   "end": 1527,
    "words": [
     {
-     "text": "for",
-     "start": 1475,
-     "end": 1482
+     "text": "it",
+     "start": 1509,
+     "end": 1514
     },
     {
-     "text": "$2.90.",
-     "start": 1482,
-     "end": 1512
-    }
-   ]
-  },
-  {
-   "text": "Line around the",
-   "start": 1512,
-   "end": 1538,
-   "words": [
-    {
-     "text": "Line",
-     "start": 1512,
+     "text": "showed",
+     "start": 1514,
      "end": 1523
     },
     {
-     "text": "around",
+     "text": "up",
      "start": 1523,
-     "end": 1534
+     "end": 1527
+    }
+   ]
+  },
+  {
+   "text": "on the last",
+   "start": 1527,
+   "end": 1545,
+   "words": [
+    {
+     "text": "on",
+     "start": 1527,
+     "end": 1531
     },
     {
      "text": "the",
-     "start": 1534,
-     "end": 1538
+     "start": 1531,
+     "end": 1535
+    },
+    {
+     "text": "last",
+     "start": 1535,
+     "end": 1545
     }
    ]
   },
   {
-   "text": "block.",
-   "start": 1538,
-   "end": 1553,
+   "text": "day.",
+   "start": 1545,
+   "end": 1557,
    "words": [
     {
-     "text": "block.",
-     "start": 1538,
-     "end": 1553
+     "text": "day.",
+     "start": 1545,
+     "end": 1557
     }
    ]
   },
   {
-   "text": "And everybody gets",
-   "start": 1553,
+   "text": "Your brain expects",
+   "start": 1557,
    "end": 1590,
    "words": [
     {
-     "text": "And",
-     "start": 1553,
-     "end": 1560
+     "text": "Your",
+     "start": 1557,
+     "end": 1565
     },
     {
-     "text": "everybody",
-     "start": 1560,
-     "end": 1581
+     "text": "brain",
+     "start": 1565,
+     "end": 1577
     },
     {
-     "text": "gets",
-     "start": 1581,
+     "text": "expects",
+     "start": 1577,
      "end": 1590
     }
    ]
   },
   {
-   "text": "the large.",
+   "text": "a straight line.",
    "start": 1590,
-   "end": 1619,
+   "end": 1620,
    "words": [
     {
-     "text": "the",
+     "text": "a",
      "start": 1590,
      "end": 1595
     },
     {
-     "text": "large.",
+     "text": "straight",
      "start": 1595,
-     "end": 1619
+     "end": 1606
+    },
+    {
+     "text": "line.",
+     "start": 1606,
+     "end": 1620
+    }
+   ]
+  },
+  {
+   "text": "Scientists call",
+   "start": 1620,
+   "end": 1649,
+   "words": [
+    {
+     "text": "Scientists",
+     "start": 1620,
+     "end": 1643
+    },
+    {
+     "text": "call",
+     "start": 1643,
+     "end": 1649
+    }
+   ]
+  },
+  {
+   "text": "it exponential growth",
+   "start": 1649,
+   "end": 1684,
+   "words": [
+    {
+     "text": "it",
+     "start": 1649,
+     "end": 1654
+    },
+    {
+     "text": "exponential",
+     "start": 1654,
+     "end": 1674
+    },
+    {
+     "text": "growth",
+     "start": 1674,
+     "end": 1684
+    }
+   ]
+  },
+  {
+   "text": "bias.",
+   "start": 1684,
+   "end": 1702,
+   "words": [
+    {
+     "text": "bias.",
+     "start": 1684,
+     "end": 1702
+    }
+   ]
+  },
+  {
+   "text": "Then your buddy",
+   "start": 1702,
+   "end": 1726,
+   "words": [
+    {
+     "text": "Then",
+     "start": 1702,
+     "end": 1710
+    },
+    {
+     "text": "your",
+     "start": 1710,
+     "end": 1716
+    },
+    {
+     "text": "buddy",
+     "start": 1716,
+     "end": 1726
+    }
+   ]
+  },
+  {
+   "text": "knocks.",
+   "start": 1726,
+   "end": 1746,
+   "words": [
+    {
+     "text": "knocks.",
+     "start": 1726,
+     "end": 1746
+    }
+   ]
+  },
+  {
+   "text": "Hey...",
+   "start": 1746,
+   "end": 1766,
+   "words": [
+    {
+     "text": "Hey...",
+     "start": 1746,
+     "end": 1766
+    }
+   ]
+  },
+  {
+   "text": "can I borrow",
+   "start": 1766,
+   "end": 1790,
+   "words": [
+    {
+     "text": "can",
+     "start": 1766,
+     "end": 1773
+    },
+    {
+     "text": "I",
+     "start": 1773,
+     "end": 1779
+    },
+    {
+     "text": "borrow",
+     "start": 1779,
+     "end": 1790
+    }
+   ]
+  },
+  {
+   "text": "a penny?",
+   "start": 1790,
+   "end": 1811,
+   "words": [
+    {
+     "text": "a",
+     "start": 1790,
+     "end": 1794
+    },
+    {
+     "text": "penny?",
+     "start": 1794,
+     "end": 1811
     }
    ]
   },
   {
    "text": "Subscribe and hit",
-   "start": 1619,
-   "end": 1653,
+   "start": 1811,
+   "end": 1850,
    "words": [
     {
      "text": "Subscribe",
-     "start": 1619,
-     "end": 1638
+     "start": 1811,
+     "end": 1834
     },
     {
      "text": "and",
-     "start": 1638,
-     "end": 1644
+     "start": 1834,
+     "end": 1840
     },
     {
      "text": "hit",
-     "start": 1644,
-     "end": 1653
+     "start": 1840,
+     "end": 1850
     }
    ]
   },
   {
    "text": "like!",
-   "start": 1653,
-   "end": 1664,
+   "start": 1850,
+   "end": 1859,
    "words": [
     {
      "text": "like!",
-     "start": 1653,
-     "end": 1664
+     "start": 1850,
+     "end": 1859
     }
    ]
   },
   {
    "text": "I've got a",
-   "start": 1664,
-   "end": 1683,
+   "start": 1859,
+   "end": 1878,
    "words": [
     {
      "text": "I've",
-     "start": 1664,
-     "end": 1674
+     "start": 1859,
+     "end": 1869
     },
     {
      "text": "got",
-     "start": 1674,
-     "end": 1680
+     "start": 1869,
+     "end": 1875
     },
     {
      "text": "a",
-     "start": 1680,
-     "end": 1683
+     "start": 1875,
+     "end": 1878
     }
    ]
   },
   {
    "text": "lot more interesting",
-   "start": 1683,
-   "end": 1712,
+   "start": 1878,
+   "end": 1905,
    "words": [
     {
      "text": "lot",
-     "start": 1683,
-     "end": 1692
+     "start": 1878,
+     "end": 1886
     },
     {
      "text": "more",
-     "start": 1692,
-     "end": 1697
+     "start": 1886,
+     "end": 1890
     },
     {
      "text": "interesting",
-     "start": 1697,
-     "end": 1712
+     "start": 1890,
+     "end": 1905
     }
    ]
   },
   {
    "text": "stuff for you.",
-   "start": 1712,
-   "end": 1743,
+   "start": 1905,
+   "end": 1937,
    "words": [
     {
      "text": "stuff",
-     "start": 1712,
-     "end": 1721
+     "start": 1905,
+     "end": 1914
     },
     {
      "text": "for",
-     "start": 1721,
-     "end": 1725
+     "start": 1914,
+     "end": 1919
     },
     {
      "text": "you.",
-     "start": 1725,
-     "end": 1743
+     "start": 1919,
+     "end": 1937
     }
    ]
   }
