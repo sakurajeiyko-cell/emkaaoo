@@ -1,10 +1,8 @@
 # Сливает произнесённые числа в audio/words.json в тот вид, как они написаны в voice_display.txt (точное время субтитров-цифр).
 #   python3 tools/numfix.py   (после asr_sherpa.py, до plan.mjs)
 import json
-R = [("DAY TWENTY FIVE THOUSAND TWO HUNDRED DOLLARS", "DAY 20 $5,200"), ("FIVE THOUSAND TWO HUNDRED DOLLARS", "$5,200"), ("A HUNDRED AND SIXTY SEVEN THOUSAND", "$167,000"), ("FIVE DOLLARS AND TWELVE CENTS", "$5.12"),
-     ("FIVE POINT THREE MILLION DOLLARS", "$5.3 million"), ("ONE POINT THREE MILLION", "$1.3 million"), ("DAY TWENTY FIVE", "DAY 25"), ("DAY TWENTY EIGHT", "DAY 28"),
-     ("DAY TWENTY", "DAY 20"), ("DAY THIRTY", "DAY 30"), ("DAY FIVE", "DAY 5"), ("DAY TEN", "DAY 10"), ("THIRTY DAYS", "30 DAYS"), ("FOUR MILLION", "4 MILLION"),
-     ("SIXTEEN", "16"), ("TWO THIRDS", "Two-thirds"), ("FORTY TWO", "Forty-two"), ("BY US", "bias"), ("YOUR BODY", "your buddy")]
+R = [("NINETEEN EIGHTY FIVE", "1985"), ("A DOLLAR FIFTY", "$1.50"), ("DOLLAR FIFTY", "$1.50"), ("FOUR SIXTY", "$4.60"), ("TO DAY", "today"),
+     ("TWO HUNDRED MILLION", "200 million"), ("THREE HUNDRED DOLLAR", "$300"), ("FORTY", "40"), ("KOSGO", "Costco"), ("COSCO", "Costco"), ("COSGO", "Costco")]
 w = json.load(open("audio/words.json")); i = 0; out = []
 while i < len(w):
     for a, b in R:
