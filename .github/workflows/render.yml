@@ -1,11 +1,11 @@
-# Рендер шортса на GitHub Actions: кадры делятся на N частей и рендерятся параллельно,
+# Рендер шортса на GitHub Actions. По умолчанию (и при пуше) — ПРЕВЬЮ 540x960, 30 к/с; финал: Run workflow с fps=60, scale=1.
 # затем склеиваются и сводятся с голосом и музыкой. Запуск: Actions → Render short → Run workflow.
 name: Render short
 on:
   workflow_dispatch:
     inputs:
-      fps:   { description: "Частота кадров (15 = быстро, 60 = финал)", default: "60" }
-      scale: { description: "Масштаб (1 = 1080x1920, 0.5 = превью)", default: "1" }
+      fps:   { description: "Частота кадров (30 = превью, 60 = финал)", default: "30" }
+      scale: { description: "Масштаб (0.5 = превью 540x960, 1 = финал 1080x1920)", default: "0.5" }
       parts: { description: "Сколько параллельных машин", default: "20" }
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - id: m
-        env: { REMOTION_VFPS: "${{ inputs.fps || '60' }}" }
+        env: { REMOTION_VFPS: "${{ inputs.fps || '30' }}" }
         run: |
           TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk '$1=="Video"{print $4}')
           N=${{ inputs.parts || '20' }}
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
-    env: { REMOTION_VFPS: "${{ inputs.fps || '60' }}" }
+    env: { REMOTION_VFPS: "${{ inputs.fps || '30' }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -51,7 +51,7 @@ jobs:
           S=$(( I * T / N )); E=$(( (I + 1) * T / N - 1 ))
           P=$(printf "%03d" $I)
           npx remotion render src/index.ts Video out/part_$P.mp4 --frames=$S-$E --muted \
-            --scale=${{ inputs.scale || '1' }} --concurrency=4 --gl=swiftshader --crf=16 --timeout=360000
+            --scale=${{ inputs.scale || '0.5' }} --concurrency=4 --gl=swiftshader --crf=16 --timeout=360000
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.part }}", path: out/*.mp4, retention-days: 3 }
 
@@ -71,7 +71,7 @@ jobs:
           V=$(node -e "console.log(require('./script/edit.json').voice)")
           ffmpeg -y -loglevel error -i video.mp4 -i public/$V -i public/music.wav -filter_complex \
             "[2:a]atrim=0:$D,volume=0.11,afade=t=in:d=0.7,afade=t=out:st=$(echo "$D-1.5" | bc):d=1.5[m];[1:a]apad=whole_dur=$D[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]" \
-            -map 0:v -map "[a]" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -r ${{ inputs.fps || '60' }} -c:a aac -b:a 192k -movflags faststart final.mp4
+            -map 0:v -map "[a]" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -r ${{ inputs.fps || '30' }} -c:a aac -b:a 192k -movflags faststart final.mp4
           ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration -of compact final.mp4
       - uses: actions/upload-artifact@v4
         with: { name: final-video, path: final.mp4, retention-days: 30 }

@@ -1,6 +1,6 @@
 # Short: why the Costco hot dog is still $1.50 (doodles in 3D, Remotion)
 
-Рендер на GitHub: вкладка **Actions → Render short → Run workflow** (по умолчанию 1080×1920, 60 к/с, 20 параллельных машин).
+Порядок: пуш → превью (540×960, 30 к/с, ~10–15 мин) → правки → финал: **Actions → Render short → Run workflow** с fps=60, scale=1 (1080×1920, ~1 ч).
 Пуш в `main` с правками в `src/` или `public/` запускает рендер сам; готовое видео — в **Releases** (и в артефакте **final-video**).
 
 Локально: `npm ci`, затем `REMOTION_VFPS=15 npx remotion render src/index.ts Video out/preview.mp4 --scale=0.5`.
