@@ -50,7 +50,7 @@ const cardTex = () => canvasTex(512, 320, (g) => { g.fillStyle = WHT; g.fillRect
   g.fillStyle = WHT; g.font = "900 64px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("MEMBER", 256, 50);
   g.fillStyle = "#e8eef5"; g.fillRect(36, 150, 120, 140); g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(36, 150, 120, 140);
   g.fillStyle = "#f5f1ea"; g.beginPath(); g.arc(96, 205, 34, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#e46b2b"; g.fillRect(64, 248, 64, 42);
-  g.fillStyle = INK; g.font = "900 40px Arial Black, Arial"; g.textAlign = "left"; g.fillText("GOLD STAR", 180, 190); g.font = "700 30px Arial"; g.fillText("Valid: 1 year", 180, 240); g.fillText("No. 1985 0150", 180, 280);
+  g.fillStyle = INK; g.font = "900 40px Arial Black, Arial"; g.textAlign = "left"; g.fillText("GOLD STAR", 180, 190); g.font = "700 30px Arial"; g.fillText("$65 / year", 180, 240); g.fillText("No. 1985 0150", 180, 280);
   g.strokeStyle = INK; g.lineWidth = 14; g.strokeRect(0, 0, 512, 320); });
 const Card: React.FC<{ p: V3; k?: number; spin?: number; rz?: number }> = ({ p, k = 1, spin = 0, rz = 0 }) => { const s = useSec(), tex = useMemo(cardTex, []);
   return (<group position={p} scale={k} rotation={[0, spin ? Math.sin(s * spin) * 0.45 : 0, rz]}><Box p={[0, 0, -0.006]} s={[0.58, 0.37, 0.01]} c={INK} line={false} />
@@ -60,6 +60,26 @@ const Pow: React.FC<{ t: number; p: V3; text: string; rz?: number; w?: number; b
   <Pop at={t} until={until ?? t + 1.2} p={p} amt={0.6}><group rotation={[0, 0, rz]}><Box p={[0, 0, -0.02]} s={[w + 0.05, 0.22, 0.02]} c={INK} /><Sign p={[0, 0, 0]} w={w} h={0.17} text={text} bg={bg} fg={fg} glow={0.7} sz={sz} /></group></Pop>;
 // красный крест «нет»
 const Nope: React.FC<{ t: number; p: V3; k?: number }> = ({ t, p, k = 1 }) => <Pop at={t} p={p} amt={0.6}><group scale={k}>{[1, -1].map((r) => <Box key={r} p={[0, 0, 0]} s={[0.5, 0.08, 0.03]} rot={[0, 0, r * 0.78]} c={RED} e={RED} ei={0.4} />)}</group></Pop>;
+
+
+// подвесная вывеска на тросах (качается)
+const HangSign: React.FC<{ p: V3; text: string; bg: string }> = ({ p, text, bg }) => { const s = useSec();
+  return (<group position={p} rotation={[0, 0, Math.sin(s * 1.3 + p[0]) * 0.04]}>{[-0.32, 0.32].map((x) => <Box key={x} p={[x, 0.45, 0]} s={[0.01, 0.9, 0.01]} c={INK} line={false} />)}
+    <Box p={[0, 0, -0.01]} s={[0.9, 0.26, 0.03]} c={INK} /><Sign p={[0, 0, 0.01]} w={0.86} h={0.22} text={text} bg={bg} fg={WHT} glow={0.6} sz={64} /></group>); };
+// бутылка соуса
+const Bottle: React.FC<{ p: V3; c: string; k?: number }> = ({ p, c, k = 1 }) => (<group position={p} scale={k}>
+  <mesh position={[0, 0.16, 0]} castShadow><cylinderGeometry args={[0.07, 0.08, 0.32, 18]} /><meshStandardMaterial color={c} roughness={0.35} /></mesh>
+  <mesh position={[0, 0.36, 0]}><coneGeometry args={[0.07, 0.1, 18]} /><meshStandardMaterial color={WHT} /></mesh><Cyl p={[0, 0.16, 0]} r={0.081} h={0.12} c={WHT} /></group>);
+// паллета с товаром: туалетная бумага или кетчуп/горчица
+const Pallet: React.FC<{ p: V3; kind: "tp" | "sauce" }> = ({ p, kind }) => (<group position={p}>
+  <Box p={[0, 0.06, 0]} s={[0.9, 0.12, 0.9]} c="#c98a4b" />
+  {kind === "tp" ? Array.from({ length: 12 }, (_, i) => <group key={i}><Cyl p={[-0.3 + (i % 3) * 0.3, 0.29 + Math.floor(i / 6) * 0.34, -0.15 + (Math.floor(i / 3) % 2) * 0.3]} r={0.14} h={0.32} c={WHT} /><Cyl p={[-0.3 + (i % 3) * 0.3, 0.29 + Math.floor(i / 6) * 0.34, -0.15 + (Math.floor(i / 3) % 2) * 0.3]} r={0.142} h={0.1} c="#5aa0ff" /></group>)
+    : Array.from({ length: 12 }, (_, i) => <Bottle key={i} p={[-0.3 + (i % 4) * 0.2, 0.12 + Math.floor(i / 8) * 0.0, -0.25 + Math.floor(i / 4) * 0.25]} c={i % 2 ? RED : YEL} />)}
+  <Sign p={[0, 0.06, 0.455]} w={0.7} h={0.1} text={kind === "tp" ? "30 ROLLS" : "KETCHUP + MUSTARD"} bg={YEL} fg={INK} glow={0.4} sz={kind === "tp" ? 70 : 40} /></group>);
+// неоновые лампочки по периметру
+const Bulbs: React.FC<{ a: V3; b: V3; n: number }> = ({ a, b, n }) => { const s = useSec();
+  return <>{Array.from({ length: n }, (_, i) => { const k = i / (n - 1), on = (i + Math.floor(s * 5)) % 3 ? 1.6 : 0.7;
+    return <mesh key={i} position={[a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]}><sphereGeometry args={[0.025, 10, 8]} /><meshBasicMaterial color={[on, on * 0.85, on * 0.45]} toneMapped={false} /></mesh>; })}</>; };
 
 // ===================================================================== склад-магазин (общая основа)
 const RackRow: React.FC<{ p: V3; w?: number; ry?: number }> = ({ p, w = 2.2, ry = 0 }) => {
@@ -72,8 +92,13 @@ const RackRow: React.FC<{ p: V3; w?: number; ry?: number }> = ({ p, w = 2.2, ry 
   </group>);
 };
 const Warehouse: React.FC<{ title?: string; children?: React.ReactNode }> = ({ title = "WAREHOUSE", children }) => (<>
-  <Room w={7} d={5} h={3.4} wall="#dfe6ee" floor="#b9bfc7" wain="#9aa3ad" ceil="#eef2f6" window={false} />
-  <ambientLight intensity={0.6} /><pointLight position={[0, 2.9, 0.8]} intensity={3.4} decay={1.2} color="#fff8ea" />
+  <Room w={7} d={5} h={3.4} wall="#f7f9fc" floor="#dfe3ea" wain="#5aa0ff" ceil="#ffffff" window={false} />
+  <ambientLight intensity={1.0} /><hemisphereLight args={["#ffffff", "#ffe9c4", 0.8]} /><pointLight position={[0, 2.9, 0.8]} intensity={4.2} decay={1.2} color="#fff8ea" />
+  {/* праздничные флажки, подвесные вывески, шарики */}
+  <Bunting a={[-3.3, 3.25, -1.6]} b={[3.3, 3.25, -1.6]} n={24} sag={0.22} size={0.13} /><Bunting a={[-3.3, 3.25, 0.2]} b={[3.3, 3.25, 0.2]} n={24} sag={0.18} size={0.12} />
+  <HangSign p={[-1.9, 2.55, -1.0]} text="BULK SAVINGS" bg={GRN} /><HangSign p={[1.9, 2.55, -1.0]} text="LOW PRICES" bg={"#ff5fa2"} />
+  <Balloons p={[-3.1, 1.6, -2.0]} cs={[YEL, "#ff5fa2", "#2fe0c8"]} /><Balloons p={[3.1, 1.6, -2.0]} cs={[RED, YEL, BLU]} />
+  <Pallet p={[-3.0, 0, -0.9]} kind="tp" /><Pallet p={[3.0, 0, -0.9]} kind="sauce" />
   {[-2.2, 0, 2.2].flatMap((x) => [-1.2, 0.6].map((z) => <Box key={x + "" + z} p={[x, 3.34, z]} s={[1.4, 0.04, 0.16]} c="#fffbe8" e="#fffbe8" ei={1.2} line={false} />))}
   <Box p={[0, 3.32, -2.45]} s={[7, 0.12, 0.04]} c={RED} line={false} /><Box p={[0, 3.22, -2.45]} s={[7, 0.05, 0.04]} c={BLU} line={false} />
   <RackRow p={[-2.2, 0, -2.1]} /><RackRow p={[2.2, 0, -2.1]} />
@@ -85,15 +110,15 @@ const Umbrella: React.FC<{ p: V3; c: string }> = ({ p, c }) => (<group position=
   <Box p={[0, 0.72, 0]} s={[0.8, 0.04, 0.8]} c={WHT} /><Cyl p={[0, 0.36, 0]} r={0.04} h={0.72} c="#9aa3ad" /><Cyl p={[0, 1.2, 0]} r={0.02} h={0.95} c="#9aa3ad" />
   <mesh position={[0, 1.72, 0]}><coneGeometry args={[0.7, 0.28, 8]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
   {[-0.55, 0.55].map((x) => <Box key={x} p={[x, 0.24, 0]} s={[0.25, 0.04, 0.7]} c={WHT} />)}</group>);
-const Court: React.FC<{ menu?: Keys; price?: Keys; children?: React.ReactNode }> = ({ menu = [[-9, "HOT DOG + SODA", WHT, RED]], price = [[-9, "$1.50", YEL, RED]], children }) => (<Warehouse title="FOOD COURT">
+const Court: React.FC<{ menu?: Keys; price?: Keys; children?: React.ReactNode }> = ({ menu = [[-9, "1/4 LB ALL-BEEF HOT DOG", WHT, RED]], price = [[-9, "$1.50", YEL, RED]], children }) => (<Warehouse title="FOOD COURT">
   {/* стойка */}
   <Box p={[0, 0.5, -1.35]} s={[2.6, 1.0, 0.5]} c={RED} /><Box p={[0, 1.02, -1.35]} s={[2.7, 0.05, 0.6]} c="#e8eef5" />
   <Box p={[0, 0.5, -1.095]} s={[2.4, 0.18, 0.01]} c={WHT} line={false} /><Sign p={[0, 0.5, -1.09]} w={1.2} h={0.16} text="ORDER HERE" bg={WHT} fg={BLU} glow={0.3} sz={80} />
-  <Box p={[0, 1.95, -1.75]} s={[2.3, 0.95, 0.06]} c={INK} />
-  <Flip p={[0, 2.2, -1.71]} w={2.15} h={0.32} keys={menu} sz={52} /><Flip p={[0, 1.78, -1.71]} w={1.0} h={0.42} keys={price} sz={150} />
-  {[-0.85, 0.85].map((x, i) => <Sign key={x} p={[x, 1.78, -1.71]} w={0.48} h={0.38} text={i ? "PIZZA" : "SODA"} bg={i ? "#e46b2b" : BLU} fg={WHT} glow={0.3} sz={110} />)}
+  <Box p={[0, 1.98, -1.75]} s={[2.3, 1.1, 0.06]} c={INK} /><Sign p={[0, 2.44, -1.71]} w={2.15} h={0.14} text="KIRKLAND SIGNATURE" bg={RED} fg={WHT} glow={0.7} sz={40} /><Bulbs a={[-1.16, 2.56, -1.7]} b={[1.16, 2.56, -1.7]} n={18} /><Bulbs a={[-1.16, 1.42, -1.7]} b={[1.16, 1.42, -1.7]} n={18} />
+  <Flip p={[0, 2.2, -1.71]} w={2.15} h={0.32} keys={menu} sz={38} /><Flip p={[0, 1.78, -1.71]} w={1.0} h={0.42} keys={price} sz={150} />
+  {[-0.85, 0.85].map((x, i) => <Sign key={x} p={[x, 1.78, -1.71]} w={0.48} h={0.38} text={i ? "REFILLS!" : "20 OZ SODA"} bg={i ? "#e46b2b" : BLU} fg={WHT} glow={0.4} sz={i ? 90 : 76} />)}
   <Soda p={[-0.9, 1.05, -1.4]} k={0.9} /><Soda p={[-0.7, 1.05, -1.45]} k={0.9} /><HotDog p={[0.75, 1.1, -1.35]} k={1.1} /><HotDog p={[1.0, 1.1, -1.4]} k={1.1} />
-  <Umbrella p={[-2.1, 0, -0.3]} c={RED} /><Umbrella p={[2.1, 0, -0.3]} c={BLU} />
+  <Umbrella p={[-2.1, 0, -0.3]} c={RED} /><Umbrella p={[2.1, 0, -0.3]} c={BLU} /><Bottle p={[-0.35, 1.04, -1.4]} c={RED} k={0.7} /><Bottle p={[-0.2, 1.04, -1.42]} c={YEL} k={0.7} />
   <Balloons p={[-1.5, 1.3, -1.6]} cs={[RED, YEL, BLU]} /><Plant p={[3.0, 0, -1.2]} h={0.8} />
   {children}</Warehouse>);
 
@@ -130,15 +155,15 @@ const BigCart: React.FC<{ p: V3; ry?: number; full?: number }> = ({ p, ry = 0, f
 
 // ===================================================================== фабрика
 const Factory: React.FC<{ children?: React.ReactNode }> = ({ children }) => { const s = useSec(); return (<>
-  <Room w={7} d={5} h={3.4} wall="#c9e4d0" floor="#8d939b" wain="#5aa860" ceil="#eef2f6" window={false} />
-  <ambientLight intensity={0.6} /><pointLight position={[0, 2.8, 0.9]} intensity={3.6} decay={1.2} color="#fff8ea" />
+  <Room w={7} d={5} h={3.4} wall="#d9f7e2" floor="#cfd5dc" wain="#5aa860" ceil="#eef2f6" window={false} />
+  <ambientLight intensity={1.0} /><hemisphereLight args={["#ffffff", "#ffe9c4", 0.8]} /><pointLight position={[0, 2.8, 0.9]} intensity={4.2} decay={1.2} color="#fff8ea" />
   <Sign p={[0, 2.75, -2.44]} w={1.9} h={0.32} text="HOT DOG FACTORY" bg={RED} fg={YEL} glow={0.5} sz={52} />
   {/* машина с трубами и конвейер */}
   <Box p={[-1.9, 0.9, -1.6]} s={[1.1, 1.8, 0.9]} c="#9aa3ad" metal={0.4} r={0.4} /><Box p={[-1.9, 1.3, -1.14]} s={[0.5, 0.3, 0.02]} c="#2a2d33" /><Sign p={[-1.9, 1.3, -1.12]} w={0.44} h={0.24} text="●●●" bg="#2a2d33" fg={["#7cc243", YEL, RED][Math.floor(s * 3) % 3]} glow={1.0} sz={110} />
   {[-2.2, -1.6].map((x) => <Cyl key={x} p={[x, 2.4, -1.6]} r={0.08} h={1.2} c="#c9ccd1" />)}
   <Box p={[0.3, 0.7, -1.4]} s={[3.6, 0.1, 0.5]} c="#2a2d33" />{[-1.2, 0, 1.2, 1.9].map((x) => <Box key={x} p={[x, 0.33, -1.4]} s={[0.08, 0.66, 0.4]} c="#9aa3ad" />)}
   {Array.from({ length: 12 }, (_, i) => { const x = ((s * 0.6 + i * 0.3) % 3.6) - 1.5; return <HotDog key={i} p={[x, 0.8, -1.4]} k={0.9} rot={[0, 0.2, 0]} />; })}
-  <Box p={[2.5, 0.3, -1.3]} s={[0.9, 0.6, 0.7]} c="#c98a4b" /><Sign p={[2.5, 0.3, -0.94]} w={0.7} h={0.2} text="1,000,000+" bg={YEL} fg={INK} glow={0.4} sz={70} />
+  {[[2.5, 0.3], [2.5, 0.9], [-2.9, 0.3]].map(([x, y], i) => <group key={i}><Box p={[x, y, -1.3]} s={[0.9, 0.6, 0.7]} c="#c98a4b" /><Sign p={[x, y, -0.94]} w={0.8} h={0.16} text="KIRKLAND SIGNATURE" bg={RED} fg={WHT} glow={0.4} sz={36} /></group>)}<Bottle p={[1.3, 0.75, -1.15]} c={RED} k={0.9} /><Bottle p={[1.45, 0.75, -1.15]} c={YEL} k={0.9} />
   {[0.6, 1.6].map((x) => <HangLamp key={x} p={[x - 1, 2.6, -0.8]} len={0.4} c={YEL} />)}<Bunting a={[-3.2, 3.1, -1.9]} b={[3.2, 3.1, -1.9]} n={20} sag={0.18} size={0.12} />
   {children}</>); };
 
@@ -146,9 +171,9 @@ const Factory: React.FC<{ children?: React.ReactNode }> = ({ children }) => { co
 const Billboard: React.FC<{ keys: Keys }> = ({ keys }) => (<group position={[0.1, 0, -2.6]}>
   {[-1, 1].map((k) => <Box key={k} p={[k * 0.7, 1.2, 0]} s={[0.1, 2.4, 0.1]} c="#9aa3ad" />)}
   <Box p={[0, 2.45, 0]} s={[1.9, 1.15, 0.1]} c={INK} /><Flip p={[0, 2.6, 0.07]} w={1.78} h={0.62} keys={keys} sz={96} />
-  <Sign p={[0, 2.06, 0.07]} w={1.78} h={0.2} text="SINCE 1985" bg={RED} fg={WHT} glow={0.6} sz={80} /></group>);
+  <Sign p={[0, 2.06, 0.07]} w={1.78} h={0.2} text="SINCE 1985" bg={RED} fg={WHT} glow={0.6} sz={80} /><HotDog p={[0, 3.25, 0.05]} k={4.5} /><Bulbs a={[-0.95, 3.03, 0.07]} b={[0.95, 3.03, 0.07]} n={16} /></group>);
 const Street: React.FC<{ keys: Keys; children?: React.ReactNode }> = ({ keys, children }) => (<>
-  <ambientLight intensity={0.45} /><Box p={[0, -0.05, -8]} s={[30, 0.1, 26]} c="#7cc243" line={false} r={0.9} />
+  <ambientLight intensity={0.8} /><Box p={[0, -0.05, -8]} s={[30, 0.1, 26]} c="#7cc243" line={false} r={0.9} />
   <Box p={[0, 0.005, -0.4]} s={[30, 0.02, 1.6]} c="#4a4f5a" line={false} />{Array.from({ length: 14 }, (_, i) => <Box key={i} p={[-7 + i * 1.1, 0.02, -0.4]} s={[0.5, 0.005, 0.08]} c={YEL} line={false} />)}
   <Box p={[0, 0.01, 0.75]} s={[30, 0.03, 0.7]} c="#d9d4c8" line={false} />
   <Billboard keys={keys} />
@@ -163,6 +188,8 @@ const Street: React.FC<{ keys: Keys; children?: React.ReactNode }> = ({ keys, ch
 const Mountain: React.FC<{ t0: number; t1: number }> = ({ t0, t1 }) => { const s = useSec(), n = Math.floor(interpolate(s, [t0, t1], [0, 70], clamp));
   return <>{Array.from({ length: n }, (_, i) => { const r = Math.floor(Math.sqrt(i)), a = rnd(i) * 6.28, rad = (1 - r / 9) * 1.1 * rnd(i + 3);
     return <HotDog key={i} p={[Math.cos(a) * rad, 0.05 + r * 0.075, -1.1 + Math.sin(a) * rad * 0.5]} k={1.2} rot={[0, a, rnd(i + 7) * 0.4 - 0.2]} />; })}</>; };
+const Rain: React.FC<{ t: number }> = ({ t }) => { const q = useSec() - t; if (q < 0) return null;
+  return <>{Array.from({ length: 18 }, (_, i) => { const y = 3.2 - ((q * 1.6 + rnd(i) * 3) % 3.4); return <HotDog key={i} p={[(rnd(i + 2) - 0.5) * 3, y, -1.6 + rnd(i + 5) * 1.6]} k={1.1} rot={[q * 2 + i, q * 3 + i, i]} />; })}</>; };
 const count = (s: number, t0: number, t1: number) => { const k = interpolate(s, [t0, t1], [0, 1], { ...clamp, easing: (q) => 1 - (1 - q) ** 3 }); return Math.round(200_000_000 * k).toLocaleString("en-US"); };
 const Counter: React.FC<{ p: V3; t0: number; t1: number }> = ({ p, t0, t1 }) => { const s = useSec(), done = s >= t1;
   return <group position={p} scale={done ? bonkAt(s, t1, 0.25) : 1}><Box p={[0, 0, -0.03]} s={[1.62, 0.4, 0.04]} c={INK} /><Sign p={[0, 0, 0]} w={1.55} h={0.33} text={count(s, t0, t1)} bg={done ? YEL : WHT} fg={done ? RED : INK} glow={0.6} sz={84} /></group>; };
@@ -215,10 +242,10 @@ const B13 = boss([0.55, 0, -0.9], [[0, "smug"], [at(7, 11), "grin"], [at(7, 13),
 
 const SHOTS: Shot[] = [
   // 1. хук: «этот хот-дог стоит $1.50 с 1985»
-  { t: 0, cam: [[-0.35, 1.35, 1.95], [0.1, 1.4, 1.7], [0.05, 1.25, -1.0], [0.05, 1.3, -1.0], 72, 70], body: <Court price={[[-9, "$1.50", YEL, RED]]} menu={[[-9, "HOT DOG + SODA", WHT, RED], [at(0, 7), "SINCE 1985!", YEL, RED]]}>
+  { t: 0, cam: [[-0.35, 1.35, 1.95], [0.1, 1.4, 1.7], [0.05, 1.25, -1.0], [0.05, 1.3, -1.0], 72, 70], body: <Court price={[[-9, "$1.50", YEL, RED]]} menu={[[-9, "1/4 LB ALL-BEEF HOT DOG", WHT, RED], [at(0, 7), "SINCE 1985!", YEL, RED]]}>
     {D([H1])}<HotDog p={inHand(H1, 0.74)} k={1.4} rot={[0, 0.3, 0]} /><Sparkle p={[inHand(H1)[0], 0.8, -0.4]} r={0.3} /><Pow t={at(0, 5)} p={[0.65, 1.45, -0.5]} text="$1.50" w={0.5} /></Court> },
   // 2. «И Costco отказывается его менять»
-  { t: at(0, 8) - 0.08, cam: [[0.4, 1.35, 2.0], [0.1, 1.35, 1.8], [0.0, 1.25, -1.0], [0.0, 1.25, -1.0], 70, 68], body: <Court menu={[[-9, "HOT DOG + SODA", WHT, RED], [at(0, 12), "NO CHANGE!", RED, WHT]]}>
+  { t: at(0, 8) - 0.08, cam: [[0.4, 1.35, 2.0], [0.1, 1.35, 1.8], [0.0, 1.25, -1.0], [0.0, 1.25, -1.0], 70, 68], body: <Court menu={[[-9, "1/4 LB ALL-BEEF HOT DOG", WHT, RED], [at(0, 12), "NO CHANGE!", RED, WHT]]}>
     {D([H2, B2])}<HotDog p={inHand(H2, 0.74)} k={1.4} rot={[0, 0.3, 0]} /><Pow t={at(0, 10)} p={[0.45, 1.65, -0.6]} text="PRICE UP?" w={0.66} until={at(0, 12)} /><Nope t={at(0, 12)} p={[0.45, 1.65, -0.58]} /></Court> },
   // 3. доска цен: «должен стоить $4.60» → бензин ×3 → аренда ×3 → хот-дог $1.50
   { t: S[1], cam: [[-0.15, 1.45, 2.4], [0.1, 1.45, 2.2], [0.0, 1.3, -2.4], [0.05, 1.3, -2.4], 70, 70], body: <Board rows={[at(1, 8), at(1, 10), at(1, 15)]}>
@@ -246,14 +273,14 @@ const SHOTS: Shot[] = [
   { t: S[4], bg: SKY, cam: [[-0.25, 1.45, 3.4], [0.2, 1.6, 3.15], [0.0, 1.55, -2.0], [0.1, 1.75, -2.6], 72, 72], body: <Street keys={[[-9, "$1.50", YEL, RED], [at(4, 15), "CHEAP PRICES?", WHT, BLU], [at(4, 22), "$1.50", YEL, RED], [at(4, 25), "40 YEARS!", RED, YEL]]}>
     {D([H8])}<HotDog p={inHand(H8, 0.66, -0.22)} k={1.3} rot={[0, 0.3, 0]} /><Confetti t={at(4, 25)} p={[0.1, 3.1, -2.2]} n={50} w={1.2} /></Street> },
   // 9. поставщик: «стало дорого — цену не подняли»
-  { t: S[5], cam: [[0.3, 1.35, 2.2], [0.0, 1.35, 2.0], [0.1, 1.2, -0.9], [0.1, 1.2, -0.9], 70, 68], body: <Court menu={[[-9, "HOT DOG + SODA", WHT, RED]]} price={[[-9, "$1.50", YEL, RED], [at(5, 7), "$1.50", GRN, WHT]]}>
+  { t: S[5], cam: [[0.3, 1.35, 2.2], [0.0, 1.35, 2.0], [0.1, 1.2, -0.9], [0.1, 1.2, -0.9], 70, 68], body: <Court price={[[-9, "$1.50", YEL, RED], [at(5, 7), "$1.50", GRN, WHT]]}>
     {D([SUPA, B9])}<Pop at={at(5, 2)} p={[0.55, 1.6, -0.5]} amt={0.5}><Box p={[0, 0, -0.02]} s={[0.5, 0.3, 0.02]} c={INK} /><Sign p={[0, 0, 0]} w={0.46} h={0.26} text="$$$ ↑" bg={RED} fg={WHT} glow={0.6} sz={120} /></Pop>
     <Box p={[0.95, 0.2, -0.1]} s={[0.5, 0.4, 0.4]} c="#c98a4b" /><Sign p={[0.95, 0.2, 0.11]} w={0.4} h={0.14} text="HOT DOGS" bg={WHT} fg={RED} glow={0.3} sz={70} /><Nope t={at(5, 7)} p={[0.55, 1.6, -0.45]} /></Court> },
   // 10. своя фабрика
   { t: at(5, 10) - 0.08, cam: [[-0.3, 1.5, 2.6], [0.2, 1.45, 2.4], [0, 1.25, -1.4], [0.05, 1.25, -1.4], 72, 70], body: <Factory>{D([B10])}<Pow t={at(5, 11)} p={[0.6, 1.8, -0.9]} text="OUR OWN!" w={0.62} until={99} /></Factory> },
   // 11. 200 миллионов в год
   { t: S[6], cam: [[0.1, 1.6, 2.7], [-0.1, 1.75, 2.45], [0, 1.2, -1.0], [0, 1.3, -1.0], 74, 74], body: <Warehouse title="EVERY YEAR">
-    <Mountain t0={at(6, 2)} t1={at(6, 8) + 0.5} /><Counter p={[0, 2.05, -1.6]} t0={at(6, 3)} t1={at(6, 5) + 0.1} /><Sign p={[0, 1.7, -1.6]} w={0.9} h={0.18} text="COMBOS" bg={RED} fg={WHT} glow={0.5} sz={90} />
+    <Mountain t0={at(6, 2)} t1={at(6, 8) + 0.5} /><Rain t={at(6, 3)} /><Counter p={[0, 2.05, -1.6]} t0={at(6, 3)} t1={at(6, 5) + 0.1} /><Sign p={[0, 1.7, -1.6]} w={0.9} h={0.18} text="COMBOS" bg={RED} fg={WHT} glow={0.5} sz={90} />
     {D([H11])}<Confetti t={at(6, 5) + 0.1} p={[0, 2.6, -0.6]} n={60} /></Warehouse> },
   // 12. «пришёл за хот-догом за $1.50»
   { t: S[7], cam: [[0.15, 1.4, 2.2], [0.0, 1.4, 2.0], [-0.25, 1.25, -0.8], [0.0, 1.25, -0.8], 70, 70], body: <Court>{D([H12])}<Pow t={at(7, 4)} p={[0.45, 1.2, 0.2]} text="$1.50" w={0.5} /></Court> },
@@ -292,7 +319,7 @@ export const Video: React.FC = () => (
     {SHOTS.map((s, i) => {
       const t1 = SHOTS[i + 1]?.t ?? END, from = RF(s.t), to = RF(t1), [p0, p1, l0, l1, f0, f1] = s.cam;
       return (<Sequence key={i} from={from} durationInFrames={to - from}>
-        <Scene3D t0={from / VFPS} cam={[[s.t, p0, l0, f0], [t1, p1, l1, f1]]} focus={[0, 1, -1]} light={s.light} bg={s.bg}>{s.body}</Scene3D>
+        <Scene3D t0={from / VFPS} cam={[[s.t, p0, l0, f0], [t1, p1, l1, f1]]} focus={[0, 1, -1]} light={s.light} bg={s.bg} exposure={1.45}>{s.body}</Scene3D>
       </Sequence>);
     })}
     <Caption />

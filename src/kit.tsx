@@ -296,8 +296,8 @@ const Lights: React.FC<{ preset: LightPreset; windowX: number }> = ({ preset, wi
 );
 
 // Сцена-шот: камера по ключам (в секундах голоса), свет-пресет, постобработка (размытие фона, свечение, виньетка).
-export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: number) => V3); light?: LightPreset; bg?: string; windowX?: number; blur?: number; children: React.ReactNode }> =
-  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, blur = 0, children }) => {
+export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: number) => V3); light?: LightPreset; bg?: string; windowX?: number; blur?: number; exposure?: number; children: React.ReactNode }> =
+  ({ t0, cam, focus, light = "day", bg = "#9fbfe0", windowX = -3, blur = 0, exposure = 1.25, children }) => {
     const frame = useCurrentFrame();
     const { width, height } = useVideoConfig();
     const t = MAP(t0 + frame / VFPS);
@@ -307,7 +307,7 @@ export const Scene3D: React.FC<{ t0: number; cam: CamKey[]; focus: V3 | ((t: num
     return (
       <ShotCtx.Provider value={{ t0, cam: pos }}>
         <ThreeCanvas width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap }}
-          gl={{ toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.25, antialias: false }} style={{ backgroundColor: bg }}>
+          gl={{ toneMapping: THREE.AgXToneMapping, toneMappingExposure: exposure, antialias: false }} style={{ backgroundColor: bg }}>
           <ShotCtx.Provider value={{ t0, cam: pos }}>
             <CamRig pos={pos} look={new THREE.Vector3(...l)} fov={fov ?? 74} />
             <Lights preset={light} windowX={windowX} />
