@@ -16,7 +16,11 @@ loadFont({ family: fontFamily, url: staticFile("fonts/montserrat-latin-900-norma
 const RED = "#d64545", YEL = "#ffd23f", INK = "#1d1f23", WHT = "#ffffff", GRN = "#3f8a4b", BLU = "#2f5fb8", STEEL = "#c9ccd1", ORG = "#e46b2b";
 type Keys = [number, string, string, string][];
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-const a = at;
+// индексы слов в Video.tsx написаны под короткий текст; REMAP переводит их в слова финального голоса
+const REMAP: ((w: number) => number)[] = [
+  (o) => (o < 4 ? o + 1 : o + 2), (o) => (o <= 3 ? o : o <= 15 ? o + 1 : o + 2), (o) => (o <= 9 ? o : o + 3), (o) => o,
+  (o) => (o <= 5 ? o : o <= 14 ? o + 1 : o <= 19 ? o + 2 : o + 3), (o) => (o <= 13 ? o : o + 2), (o) => (o <= 7 ? o : o + 1), (o) => o, (o) => o];
+const a = (p: number, w: number) => at(p, REMAP[p](w));
 
 // ===================================================================== мороженое и аппарат
 // рожок: вафля + завиток
@@ -189,7 +193,7 @@ const Office: React.FC<{ screen: Keys; children?: React.ReactNode }> = ({ screen
   <ambientLight intensity={0.9} /><hemisphereLight args={["#ffffff", "#dfe8ff", 0.6]} /><pointLight position={[0, 2.5, 0.6]} intensity={3.5} decay={1.2} color="#ffffff" />
   <Box p={[0.4, 1.7, -1.96]} s={[2.0, 1.15, 0.05]} c={INK} /><Box p={[0.4, 1.7, -1.93]} s={[1.9, 1.05, 0.01]} c="#eef2f7" line={false} />
   <Sign p={[0.4, 2.1, -1.92]} w={1.9} h={0.18} text="TO: ALL STORES" bg={BLU} fg={WHT} glow={0.5} sz={36} />
-  <Flip p={[0.4, 1.62, -1.91]} w={1.6} h={0.42} keys={screen} sz={90} />
+  <Flip p={[0.4, 1.62, -1.91]} w={1.6} h={0.42} keys={screen} sz={66} />
   <Desk p={[1.6, 0, -1.3]} w={1.4} /><Monitor p={[1.8, 0.77, -1.45]} screen="#3d7bd6" /><Chair p={[1.6, 0, -0.75]} c={INK} />
   <Shelf p={[-2.3, 0, -1.7]} w={1.0} h={1.8} /><Plant p={[2.6, 0, -1.5]} h={0.9} /><Plant p={[-2.6, 0, 0.3]} h={0.6} />
   <Frame p={[2.3, 2.1, -1.97]} w={0.6} h={0.45} bg={RED} fg={YEL} text="#1" sz={150} /><Sign p={[-1.3, 2.55, -1.97]} w={0.9} h={0.2} text="HQ" bg={RED} fg={YEL} glow={0.5} sz={60} />
@@ -216,7 +220,7 @@ const c1 = who(CASH1, 3), c2 = who(CASH2, 5), c3 = who(CASH3, 6), boss = who(BOS
 const eng1 = who({ body: "#2fe0c8", hair: "long" as const }, 8), eng2 = who({ body: "#7cc243", hair: "spiky" as const }, 9), owner = who({ body: RED, hair: "bowl" as const, tie: YEL }, 11);
 const tech = who({ body: "#5a606b", hair: "slick" as const, lanyard: true }, 12);
 const inHand = (p: V3, z = 0.66, dx = -0.22): V3 => [p[0] + dx, p[1] + z, p[2] + 0.08];
-const start = (p: number) => Math.max(0, a(p, 0) - 0.1);
+const start = (p: number) => Math.max(0, at(p, 0) - 0.1);
 const S = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(start).concat(END);
 type Shot = { t: number; cam: [V3, V3, V3, V3, number, number]; light?: LightPreset; bg?: string; body: React.ReactNode };
 const PHONE: K3[] = [[0, -0.2, 0.62], [99, -0.2, 0.62]];

@@ -1,16 +1,16 @@
-One machine in America breaks more than anything else. And every McDonald's has one.
+There's one machine in America that breaks more than anything else. And every McDonald's has one.
 
-Imagine it's 100 degrees. You walk into McDonald's and ask for ice cream. The cashier doesn't look up. "Machine's broken."
+Imagine it's 100 degrees out. You walk into McDonald's and ask for ice cream. The cashier doesn't even look up. "Machine's broken."
 
-Next McDonald's. "Broken." The third one. "Broken." There's even a live map of every broken machine in the country.
+Next McDonald's. "Broken." The third one. "Broken." There's even a website with a live map of every broken machine in the country.
 
 So how do you break ice cream this often?
 
-Every night, the machine heats itself to kill bacteria. That takes up to 4 hours. If anything goes wrong, it locks itself.
+Every night, the machine heats itself up to kill bacteria. That takes up to 4 hours. And if anything goes wrong, it just locks itself.
 
-Like a phone that sometimes won't turn on after charging, and only one repairman can fix it. For a fee.
+It's like your phone sometimes won't turn on after charging, and only one repairman is allowed to fix it. For a fee.
 
-Two engineers built a tiny box that showed what was wrong. Restaurant owners loved it.
+Two engineers built a tiny box that showed exactly what was wrong. Restaurant owners loved it.
 
 Then McDonald's emailed everyone: "Don't use it." The startup sued for $900 million.
 
