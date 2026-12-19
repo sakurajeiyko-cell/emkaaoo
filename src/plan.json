@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1620,
+ "total": 1761,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -16,1151 +16,1104 @@
  },
  "groups": [
   {
-   "text": "This hot dog",
-   "start": 0,
-   "end": 24,
+   "text": "One machine in",
+   "start": 3,
+   "end": 33,
    "words": [
     {
-     "text": "This",
-     "start": 0,
-     "end": 7
+     "text": "One",
+     "start": 3,
+     "end": 12
     },
     {
-     "text": "hot",
-     "start": 7,
-     "end": 14
+     "text": "machine",
+     "start": 12,
+     "end": 26
     },
     {
-     "text": "dog",
-     "start": 14,
-     "end": 24
+     "text": "in",
+     "start": 26,
+     "end": 33
     }
    ]
   },
   {
-   "text": "has cost $1.50",
-   "start": 24,
-   "end": 64,
+   "text": "America breaks more",
+   "start": 33,
+   "end": 69,
    "words": [
     {
-     "text": "has",
-     "start": 24,
-     "end": 29
+     "text": "America",
+     "start": 33,
+     "end": 47
     },
     {
-     "text": "cost",
-     "start": 29,
-     "end": 36
+     "text": "breaks",
+     "start": 47,
+     "end": 59
     },
     {
-     "text": "$1.50",
-     "start": 36,
-     "end": 64
+     "text": "more",
+     "start": 59,
+     "end": 69
     }
    ]
   },
   {
-   "text": "since 1985.",
-   "start": 64,
-   "end": 106,
+   "text": "than anything else.",
+   "start": 69,
+   "end": 110,
    "words": [
     {
-     "text": "since",
-     "start": 64,
-     "end": 71
+     "text": "than",
+     "start": 69,
+     "end": 79
     },
     {
-     "text": "1985.",
-     "start": 71,
-     "end": 106
+     "text": "anything",
+     "start": 79,
+     "end": 94
+    },
+    {
+     "text": "else.",
+     "start": 94,
+     "end": 110
     }
    ]
   },
   {
-   "text": "And Costco refuses",
-   "start": 106,
-   "end": 149,
+   "text": "And every McDonald's",
+   "start": 110,
+   "end": 146,
    "words": [
     {
      "text": "And",
-     "start": 106,
-     "end": 114
+     "start": 110,
+     "end": 119
     },
     {
-     "text": "Costco",
-     "start": 114,
+     "text": "every",
+     "start": 119,
      "end": 130
     },
     {
-     "text": "refuses",
+     "text": "McDonald's",
      "start": 130,
-     "end": 149
+     "end": 146
     }
    ]
   },
   {
-   "text": "to change it.",
-   "start": 149,
-   "end": 175,
+   "text": "has one.",
+   "start": 146,
+   "end": 177,
    "words": [
     {
-     "text": "to",
-     "start": 149,
-     "end": 154
+     "text": "has",
+     "start": 146,
+     "end": 155
     },
     {
-     "text": "change",
-     "start": 154,
-     "end": 164
-    },
-    {
-     "text": "it.",
-     "start": 164,
-     "end": 175
+     "text": "one.",
+     "start": 155,
+     "end": 177
     }
    ]
   },
   {
-   "text": "With inflation,",
-   "start": 175,
-   "end": 204,
+   "text": "Imagine it's 100",
+   "start": 177,
+   "end": 219,
    "words": [
     {
-     "text": "With",
-     "start": 175,
-     "end": 182
+     "text": "Imagine",
+     "start": 177,
+     "end": 191
     },
     {
-     "text": "inflation,",
-     "start": 182,
-     "end": 204
+     "text": "it's",
+     "start": 191,
+     "end": 205
+    },
+    {
+     "text": "100",
+     "start": 205,
+     "end": 219
     }
    ]
   },
   {
-   "text": "it should cost",
-   "start": 204,
-   "end": 226,
+   "text": "degrees.",
+   "start": 219,
+   "end": 239,
    "words": [
     {
-     "text": "it",
-     "start": 204,
-     "end": 210
-    },
-    {
-     "text": "should",
-     "start": 210,
-     "end": 216
-    },
-    {
-     "text": "cost",
-     "start": 216,
-     "end": 226
+     "text": "degrees.",
+     "start": 219,
+     "end": 239
     }
    ]
   },
   {
-   "text": "$4.60 today.",
-   "start": 226,
-   "end": 266,
+   "text": "You walk into",
+   "start": 239,
+   "end": 267,
    "words": [
     {
-     "text": "$4.60",
-     "start": 226,
-     "end": 246
+     "text": "You",
+     "start": 239,
+     "end": 247
     },
     {
-     "text": "today.",
-     "start": 246,
-     "end": 266
+     "text": "walk",
+     "start": 247,
+     "end": 257
+    },
+    {
+     "text": "into",
+     "start": 257,
+     "end": 267
     }
    ]
   },
   {
-   "text": "Gas tripled.",
-   "start": 266,
+   "text": "McDonald's and ask",
+   "start": 267,
    "end": 301,
    "words": [
     {
-     "text": "Gas",
-     "start": 266,
-     "end": 281
+     "text": "McDonald's",
+     "start": 267,
+     "end": 284
     },
     {
-     "text": "tripled.",
-     "start": 281,
+     "text": "and",
+     "start": 284,
+     "end": 292
+    },
+    {
+     "text": "ask",
+     "start": 292,
      "end": 301
     }
    ]
   },
   {
-   "text": "Rent tripled.",
+   "text": "for ice cream.",
    "start": 301,
-   "end": 332,
-   "words": [
-    {
-     "text": "Rent",
-     "start": 301,
-     "end": 313
-    },
-    {
-     "text": "tripled.",
-     "start": 313,
-     "end": 332
-    }
-   ]
-  },
-  {
-   "text": "The hot dog?",
-   "start": 332,
-   "end": 364,
-   "words": [
-    {
-     "text": "The",
-     "start": 332,
-     "end": 338
-    },
-    {
-     "text": "hot",
-     "start": 338,
-     "end": 346
-    },
-    {
-     "text": "dog?",
-     "start": 346,
-     "end": 364
-    }
-   ]
-  },
-  {
-   "text": "Still $1.50.",
-   "start": 364,
-   "end": 403,
-   "words": [
-    {
-     "text": "Still",
-     "start": 364,
-     "end": 372
-    },
-    {
-     "text": "$1.50.",
-     "start": 372,
-     "end": 403
-    }
-   ]
-  },
-  {
-   "text": "And it comes",
-   "start": 403,
-   "end": 424,
-   "words": [
-    {
-     "text": "And",
-     "start": 403,
-     "end": 410
-    },
-    {
-     "text": "it",
-     "start": 410,
-     "end": 415
-    },
-    {
-     "text": "comes",
-     "start": 415,
-     "end": 424
-    }
-   ]
-  },
-  {
-   "text": "with a soda.",
-   "start": 424,
-   "end": 449,
-   "words": [
-    {
-     "text": "with",
-     "start": 424,
-     "end": 427
-    },
-    {
-     "text": "a",
-     "start": 427,
-     "end": 431
-    },
-    {
-     "text": "soda.",
-     "start": 431,
-     "end": 449
-    }
-   ]
-  },
-  {
-   "text": "So Costco loses",
-   "start": 449,
-   "end": 494,
-   "words": [
-    {
-     "text": "So",
-     "start": 449,
-     "end": 468
-    },
-    {
-     "text": "Costco",
-     "start": 468,
-     "end": 482
-    },
-    {
-     "text": "loses",
-     "start": 482,
-     "end": 494
-    }
-   ]
-  },
-  {
-   "text": "money on it,",
-   "start": 494,
-   "end": 512,
-   "words": [
-    {
-     "text": "money",
-     "start": 494,
-     "end": 503
-    },
-    {
-     "text": "on",
-     "start": 503,
-     "end": 508
-    },
-    {
-     "text": "it,",
-     "start": 508,
-     "end": 512
-    }
-   ]
-  },
-  {
-   "text": "right?",
-   "start": 512,
-   "end": 525,
-   "words": [
-    {
-     "text": "right?",
-     "start": 512,
-     "end": 525
-    }
-   ]
-  },
-  {
-   "text": "Not exactly.",
-   "start": 525,
-   "end": 569,
-   "words": [
-    {
-     "text": "Not",
-     "start": 525,
-     "end": 537
-    },
-    {
-     "text": "exactly.",
-     "start": 537,
-     "end": 569
-    }
-   ]
-  },
-  {
-   "text": "Costco doesn't really",
-   "start": 569,
-   "end": 601,
-   "words": [
-    {
-     "text": "Costco",
-     "start": 569,
-     "end": 583
-    },
-    {
-     "text": "doesn't",
-     "start": 583,
-     "end": 593
-    },
-    {
-     "text": "really",
-     "start": 593,
-     "end": 601
-    }
-   ]
-  },
-  {
-   "text": "make money selling",
-   "start": 601,
-   "end": 626,
-   "words": [
-    {
-     "text": "make",
-     "start": 601,
-     "end": 607
-    },
-    {
-     "text": "money",
-     "start": 607,
-     "end": 615
-    },
-    {
-     "text": "selling",
-     "start": 615,
-     "end": 626
-    }
-   ]
-  },
-  {
-   "text": "you stuff.",
-   "start": 626,
-   "end": 642,
-   "words": [
-    {
-     "text": "you",
-     "start": 626,
-     "end": 630
-    },
-    {
-     "text": "stuff.",
-     "start": 630,
-     "end": 642
-    }
-   ]
-  },
-  {
-   "text": "It makes money",
-   "start": 642,
-   "end": 669,
-   "words": [
-    {
-     "text": "It",
-     "start": 642,
-     "end": 650
-    },
-    {
-     "text": "makes",
-     "start": 650,
-     "end": 660
-    },
-    {
-     "text": "money",
-     "start": 660,
-     "end": 669
-    }
-   ]
-  },
-  {
-   "text": "from your membership",
-   "start": 669,
-   "end": 695,
-   "words": [
-    {
-     "text": "from",
-     "start": 669,
-     "end": 673
-    },
-    {
-     "text": "your",
-     "start": 673,
-     "end": 678
-    },
-    {
-     "text": "membership",
-     "start": 678,
-     "end": 695
-    }
-   ]
-  },
-  {
-   "text": "card.",
-   "start": 695,
-   "end": 710,
-   "words": [
-    {
-     "text": "card.",
-     "start": 695,
-     "end": 710
-    }
-   ]
-  },
-  {
-   "text": "About half its",
-   "start": 710,
-   "end": 734,
-   "words": [
-    {
-     "text": "About",
-     "start": 710,
-     "end": 720
-    },
-    {
-     "text": "half",
-     "start": 720,
-     "end": 727
-    },
-    {
-     "text": "its",
-     "start": 727,
-     "end": 734
-    }
-   ]
-  },
-  {
-   "text": "profit comes from",
-   "start": 734,
-   "end": 758,
-   "words": [
-    {
-     "text": "profit",
-     "start": 734,
-     "end": 747
-    },
-    {
-     "text": "comes",
-     "start": 747,
-     "end": 753
-    },
-    {
-     "text": "from",
-     "start": 753,
-     "end": 758
-    }
-   ]
-  },
-  {
-   "text": "fees alone.",
-   "start": 758,
-   "end": 786,
-   "words": [
-    {
-     "text": "fees",
-     "start": 758,
-     "end": 769
-    },
-    {
-     "text": "alone.",
-     "start": 769,
-     "end": 786
-    }
-   ]
-  },
-  {
-   "text": "And the $1.50",
-   "start": 786,
-   "end": 819,
-   "words": [
-    {
-     "text": "And",
-     "start": 786,
-     "end": 792
-    },
-    {
-     "text": "the",
-     "start": 792,
-     "end": 797
-    },
-    {
-     "text": "$1.50",
-     "start": 797,
-     "end": 819
-    }
-   ]
-  },
-  {
-   "text": "hot dog is",
-   "start": 819,
-   "end": 841,
-   "words": [
-    {
-     "text": "hot",
-     "start": 819,
-     "end": 825
-    },
-    {
-     "text": "dog",
-     "start": 825,
-     "end": 836
-    },
-    {
-     "text": "is",
-     "start": 836,
-     "end": 841
-    }
-   ]
-  },
-  {
-   "text": "the best ad",
-   "start": 841,
-   "end": 863,
-   "words": [
-    {
-     "text": "the",
-     "start": 841,
-     "end": 845
-    },
-    {
-     "text": "best",
-     "start": 845,
-     "end": 854
-    },
-    {
-     "text": "ad",
-     "start": 854,
-     "end": 863
-    }
-   ]
-  },
-  {
-   "text": "for that card.",
-   "start": 863,
-   "end": 888,
+   "end": 335,
    "words": [
     {
      "text": "for",
-     "start": 863,
-     "end": 867
+     "start": 301,
+     "end": 309
     },
     {
-     "text": "that",
-     "start": 867,
-     "end": 873
+     "text": "ice",
+     "start": 309,
+     "end": 318
     },
     {
-     "text": "card.",
-     "start": 873,
-     "end": 888
+     "text": "cream.",
+     "start": 318,
+     "end": 335
     }
    ]
   },
   {
-   "text": "You can't advertise",
-   "start": 888,
-   "end": 926,
+   "text": "The cashier doesn't",
+   "start": 335,
+   "end": 370,
    "words": [
     {
-     "text": "You",
-     "start": 888,
-     "end": 895
+     "text": "The",
+     "start": 335,
+     "end": 343
     },
     {
-     "text": "can't",
-     "start": 895,
-     "end": 906
+     "text": "cashier",
+     "start": 343,
+     "end": 357
     },
     {
-     "text": "advertise",
-     "start": 906,
-     "end": 926
+     "text": "doesn't",
+     "start": 357,
+     "end": 370
     }
    ]
   },
   {
-   "text": "cheap prices better",
-   "start": 926,
-   "end": 960,
+   "text": "look up.",
+   "start": 370,
+   "end": 393,
    "words": [
     {
-     "text": "cheap",
-     "start": 926,
-     "end": 936
+     "text": "look",
+     "start": 370,
+     "end": 380
     },
     {
-     "text": "prices",
-     "start": 936,
-     "end": 953
-    },
-    {
-     "text": "better",
-     "start": 953,
-     "end": 960
+     "text": "up.",
+     "start": 380,
+     "end": 393
     }
    ]
   },
   {
-   "text": "than a price",
-   "start": 960,
-   "end": 975,
+   "text": "Machine's broken.",
+   "start": 393,
+   "end": 434,
    "words": [
     {
-     "text": "than",
-     "start": 960,
-     "end": 965
+     "text": "Machine's",
+     "start": 393,
+     "end": 408
+    },
+    {
+     "text": "broken.",
+     "start": 408,
+     "end": 434
+    }
+   ]
+  },
+  {
+   "text": "Next McDonald's.",
+   "start": 434,
+   "end": 466,
+   "words": [
+    {
+     "text": "Next",
+     "start": 434,
+     "end": 444
+    },
+    {
+     "text": "McDonald's.",
+     "start": 444,
+     "end": 466
+    }
+   ]
+  },
+  {
+   "text": "Broken.",
+   "start": 466,
+   "end": 484,
+   "words": [
+    {
+     "text": "Broken.",
+     "start": 466,
+     "end": 484
+    }
+   ]
+  },
+  {
+   "text": "The third one.",
+   "start": 484,
+   "end": 518,
+   "words": [
+    {
+     "text": "The",
+     "start": 484,
+     "end": 493
+    },
+    {
+     "text": "third",
+     "start": 493,
+     "end": 504
+    },
+    {
+     "text": "one.",
+     "start": 504,
+     "end": 518
+    }
+   ]
+  },
+  {
+   "text": "Broken.",
+   "start": 518,
+   "end": 537,
+   "words": [
+    {
+     "text": "Broken.",
+     "start": 518,
+     "end": 537
+    }
+   ]
+  },
+  {
+   "text": "There's even a",
+   "start": 537,
+   "end": 565,
+   "words": [
+    {
+     "text": "There's",
+     "start": 537,
+     "end": 549
+    },
+    {
+     "text": "even",
+     "start": 549,
+     "end": 559
     },
     {
      "text": "a",
-     "start": 965,
-     "end": 967
-    },
-    {
-     "text": "price",
-     "start": 967,
-     "end": 975
+     "start": 559,
+     "end": 565
     }
    ]
   },
   {
-   "text": "that hasn't moved",
-   "start": 975,
-   "end": 996,
+   "text": "live map of",
+   "start": 565,
+   "end": 591,
    "words": [
     {
-     "text": "that",
-     "start": 975,
-     "end": 979
+     "text": "live",
+     "start": 565,
+     "end": 575
     },
     {
-     "text": "hasn't",
-     "start": 979,
-     "end": 990
+     "text": "map",
+     "start": 575,
+     "end": 584
     },
     {
-     "text": "moved",
-     "start": 990,
-     "end": 996
+     "text": "of",
+     "start": 584,
+     "end": 591
     }
    ]
   },
   {
-   "text": "in 40 years.",
-   "start": 996,
-   "end": 1029,
+   "text": "every broken machine",
+   "start": 591,
+   "end": 629,
+   "words": [
+    {
+     "text": "every",
+     "start": 591,
+     "end": 602
+    },
+    {
+     "text": "broken",
+     "start": 602,
+     "end": 614
+    },
+    {
+     "text": "machine",
+     "start": 614,
+     "end": 629
+    }
+   ]
+  },
+  {
+   "text": "in the country.",
+   "start": 629,
+   "end": 671,
    "words": [
     {
      "text": "in",
-     "start": 996,
-     "end": 1002
+     "start": 629,
+     "end": 636
     },
     {
-     "text": "40",
-     "start": 1002,
-     "end": 1013
+     "text": "the",
+     "start": 636,
+     "end": 644
     },
     {
-     "text": "years.",
-     "start": 1013,
-     "end": 1029
+     "text": "country.",
+     "start": 644,
+     "end": 671
     }
    ]
   },
   {
-   "text": "When suppliers got",
-   "start": 1029,
-   "end": 1063,
+   "text": "So how do",
+   "start": 671,
+   "end": 694,
    "words": [
     {
-     "text": "When",
-     "start": 1029,
-     "end": 1039
+     "text": "So",
+     "start": 671,
+     "end": 679
     },
     {
-     "text": "suppliers",
-     "start": 1039,
-     "end": 1057
+     "text": "how",
+     "start": 679,
+     "end": 687
     },
     {
-     "text": "got",
-     "start": 1057,
-     "end": 1063
+     "text": "do",
+     "start": 687,
+     "end": 694
     }
    ]
   },
   {
-   "text": "too expensive,",
-   "start": 1063,
-   "end": 1088,
+   "text": "you break ice",
+   "start": 694,
+   "end": 723,
    "words": [
     {
-     "text": "too",
-     "start": 1063,
-     "end": 1069
+     "text": "you",
+     "start": 694,
+     "end": 703
     },
     {
-     "text": "expensive,",
-     "start": 1069,
-     "end": 1088
+     "text": "break",
+     "start": 703,
+     "end": 714
+    },
+    {
+     "text": "ice",
+     "start": 714,
+     "end": 723
     }
    ]
   },
   {
-   "text": "Costco didn't raise",
-   "start": 1088,
-   "end": 1121,
+   "text": "cream this often?",
+   "start": 723,
+   "end": 768,
    "words": [
     {
-     "text": "Costco",
-     "start": 1088,
-     "end": 1104
+     "text": "cream",
+     "start": 723,
+     "end": 734
     },
     {
-     "text": "didn't",
-     "start": 1104,
-     "end": 1113
+     "text": "this",
+     "start": 734,
+     "end": 744
     },
     {
-     "text": "raise",
-     "start": 1113,
-     "end": 1121
+     "text": "often?",
+     "start": 744,
+     "end": 768
     }
    ]
   },
   {
-   "text": "the price.",
-   "start": 1121,
-   "end": 1139,
+   "text": "Every night,",
+   "start": 768,
+   "end": 791,
+   "words": [
+    {
+     "text": "Every",
+     "start": 768,
+     "end": 779
+    },
+    {
+     "text": "night,",
+     "start": 779,
+     "end": 791
+    }
+   ]
+  },
+  {
+   "text": "the machine heats",
+   "start": 791,
+   "end": 824,
    "words": [
     {
      "text": "the",
-     "start": 1121,
-     "end": 1125
+     "start": 791,
+     "end": 799
     },
     {
-     "text": "price.",
-     "start": 1125,
-     "end": 1139
+     "text": "machine",
+     "start": 799,
+     "end": 813
+    },
+    {
+     "text": "heats",
+     "start": 813,
+     "end": 824
     }
    ]
   },
   {
-   "text": "It built its",
-   "start": 1139,
-   "end": 1162,
+   "text": "itself to kill",
+   "start": 824,
+   "end": 854,
    "words": [
     {
-     "text": "It",
-     "start": 1139,
-     "end": 1145
+     "text": "itself",
+     "start": 824,
+     "end": 837
     },
     {
-     "text": "built",
-     "start": 1145,
-     "end": 1156
+     "text": "to",
+     "start": 837,
+     "end": 844
     },
     {
-     "text": "its",
-     "start": 1156,
-     "end": 1162
+     "text": "kill",
+     "start": 844,
+     "end": 854
     }
    ]
   },
   {
-   "text": "own hot dog",
-   "start": 1162,
-   "end": 1185,
+   "text": "bacteria.",
+   "start": 854,
+   "end": 875,
    "words": [
     {
-     "text": "own",
-     "start": 1162,
-     "end": 1169
+     "text": "bacteria.",
+     "start": 854,
+     "end": 875
+    }
+   ]
+  },
+  {
+   "text": "That takes up",
+   "start": 875,
+   "end": 904,
+   "words": [
+    {
+     "text": "That",
+     "start": 875,
+     "end": 885
     },
     {
-     "text": "hot",
-     "start": 1169,
+     "text": "takes",
+     "start": 885,
+     "end": 896
+    },
+    {
+     "text": "up",
+     "start": 896,
+     "end": 904
+    }
+   ]
+  },
+  {
+   "text": "to 4 hours.",
+   "start": 904,
+   "end": 938,
+   "words": [
+    {
+     "text": "to",
+     "start": 904,
+     "end": 912
+    },
+    {
+     "text": "4",
+     "start": 912,
+     "end": 921
+    },
+    {
+     "text": "hours.",
+     "start": 921,
+     "end": 938
+    }
+   ]
+  },
+  {
+   "text": "If anything goes",
+   "start": 938,
+   "end": 970,
+   "words": [
+    {
+     "text": "If",
+     "start": 938,
+     "end": 945
+    },
+    {
+     "text": "anything",
+     "start": 945,
+     "end": 960
+    },
+    {
+     "text": "goes",
+     "start": 960,
+     "end": 970
+    }
+   ]
+  },
+  {
+   "text": "wrong,",
+   "start": 970,
+   "end": 981,
+   "words": [
+    {
+     "text": "wrong,",
+     "start": 970,
+     "end": 981
+    }
+   ]
+  },
+  {
+   "text": "it locks itself.",
+   "start": 981,
+   "end": 1025,
+   "words": [
+    {
+     "text": "it",
+     "start": 981,
+     "end": 989
+    },
+    {
+     "text": "locks",
+     "start": 989,
+     "end": 1000
+    },
+    {
+     "text": "itself.",
+     "start": 1000,
+     "end": 1025
+    }
+   ]
+  },
+  {
+   "text": "Like a phone",
+   "start": 1025,
+   "end": 1052,
+   "words": [
+    {
+     "text": "Like",
+     "start": 1025,
+     "end": 1035
+    },
+    {
+     "text": "a",
+     "start": 1035,
+     "end": 1041
+    },
+    {
+     "text": "phone",
+     "start": 1041,
+     "end": 1052
+    }
+   ]
+  },
+  {
+   "text": "that sometimes won't",
+   "start": 1052,
+   "end": 1089,
+   "words": [
+    {
+     "text": "that",
+     "start": 1052,
+     "end": 1062
+    },
+    {
+     "text": "sometimes",
+     "start": 1062,
+     "end": 1079
+    },
+    {
+     "text": "won't",
+     "start": 1079,
+     "end": 1089
+    }
+   ]
+  },
+  {
+   "text": "turn on after",
+   "start": 1089,
+   "end": 1117,
+   "words": [
+    {
+     "text": "turn",
+     "start": 1089,
+     "end": 1099
+    },
+    {
+     "text": "on",
+     "start": 1099,
+     "end": 1106
+    },
+    {
+     "text": "after",
+     "start": 1106,
+     "end": 1117
+    }
+   ]
+  },
+  {
+   "text": "charging,",
+   "start": 1117,
+   "end": 1133,
+   "words": [
+    {
+     "text": "charging,",
+     "start": 1117,
+     "end": 1133
+    }
+   ]
+  },
+  {
+   "text": "and only one",
+   "start": 1133,
+   "end": 1160,
+   "words": [
+    {
+     "text": "and",
+     "start": 1133,
+     "end": 1141
+    },
+    {
+     "text": "only",
+     "start": 1141,
+     "end": 1151
+    },
+    {
+     "text": "one",
+     "start": 1151,
+     "end": 1160
+    }
+   ]
+  },
+  {
+   "text": "repairman can fix",
+   "start": 1160,
+   "end": 1193,
+   "words": [
+    {
+     "text": "repairman",
+     "start": 1160,
      "end": 1176
     },
     {
-     "text": "dog",
+     "text": "can",
      "start": 1176,
      "end": 1185
+    },
+    {
+     "text": "fix",
+     "start": 1185,
+     "end": 1193
     }
    ]
   },
   {
-   "text": "factories.",
-   "start": 1185,
+   "text": "it.",
+   "start": 1193,
    "end": 1206,
    "words": [
     {
-     "text": "factories.",
-     "start": 1185,
+     "text": "it.",
+     "start": 1193,
      "end": 1206
     }
    ]
   },
   {
-   "text": "Now it sells",
+   "text": "For a fee.",
    "start": 1206,
-   "end": 1233,
+   "end": 1242,
    "words": [
     {
-     "text": "Now",
+     "text": "For",
      "start": 1206,
      "end": 1215
     },
     {
-     "text": "it",
+     "text": "a",
      "start": 1215,
      "end": 1221
     },
     {
-     "text": "sells",
+     "text": "fee.",
      "start": 1221,
-     "end": 1233
+     "end": 1242
     }
    ]
   },
   {
-   "text": "over 200 million",
-   "start": 1233,
-   "end": 1268,
+   "text": "Two engineers built",
+   "start": 1242,
+   "end": 1279,
    "words": [
     {
-     "text": "over",
-     "start": 1233,
-     "end": 1240
+     "text": "Two",
+     "start": 1242,
+     "end": 1251
     },
     {
-     "text": "200",
-     "start": 1240,
-     "end": 1256
-    },
-    {
-     "text": "million",
-     "start": 1256,
+     "text": "engineers",
+     "start": 1251,
      "end": 1268
-    }
-   ]
-  },
-  {
-   "text": "combos a year.",
-   "start": 1268,
-   "end": 1301,
-   "words": [
+    },
     {
-     "text": "combos",
+     "text": "built",
      "start": 1268,
-     "end": 1282
-    },
-    {
-     "text": "a",
-     "start": 1282,
-     "end": 1287
-    },
-    {
-     "text": "year.",
-     "start": 1287,
-     "end": 1301
+     "end": 1279
     }
    ]
   },
   {
-   "text": "You came for",
-   "start": 1301,
-   "end": 1319,
+   "text": "a tiny box",
+   "start": 1279,
+   "end": 1303,
    "words": [
     {
-     "text": "You",
-     "start": 1301,
-     "end": 1310
+     "text": "a",
+     "start": 1279,
+     "end": 1285
     },
     {
-     "text": "came",
-     "start": 1310,
-     "end": 1317
+     "text": "tiny",
+     "start": 1285,
+     "end": 1295
     },
     {
-     "text": "for",
-     "start": 1317,
-     "end": 1319
+     "text": "box",
+     "start": 1295,
+     "end": 1303
     }
    ]
   },
   {
-   "text": "a $1.50 hot",
-   "start": 1319,
-   "end": 1352,
+   "text": "that showed what",
+   "start": 1303,
+   "end": 1336,
    "words": [
     {
-     "text": "a",
-     "start": 1319,
-     "end": 1320
+     "text": "that",
+     "start": 1303,
+     "end": 1313
     },
     {
-     "text": "$1.50",
-     "start": 1320,
+     "text": "showed",
+     "start": 1313,
+     "end": 1326
+    },
+    {
+     "text": "what",
+     "start": 1326,
+     "end": 1336
+    }
+   ]
+  },
+  {
+   "text": "was wrong.",
+   "start": 1336,
+   "end": 1361,
+   "words": [
+    {
+     "text": "was",
+     "start": 1336,
      "end": 1344
     },
     {
-     "text": "hot",
+     "text": "wrong.",
      "start": 1344,
-     "end": 1352
+     "end": 1361
     }
    ]
   },
   {
-   "text": "dog.",
-   "start": 1352,
-   "end": 1367,
+   "text": "Restaurant owners",
+   "start": 1361,
+   "end": 1392,
    "words": [
     {
-     "text": "dog.",
-     "start": 1352,
-     "end": 1367
+     "text": "Restaurant",
+     "start": 1361,
+     "end": 1379
+    },
+    {
+     "text": "owners",
+     "start": 1379,
+     "end": 1392
     }
    ]
   },
   {
-   "text": "You left with",
-   "start": 1367,
-   "end": 1390,
+   "text": "loved it.",
+   "start": 1392,
+   "end": 1423,
    "words": [
     {
-     "text": "You",
-     "start": 1367,
-     "end": 1376
+     "text": "loved",
+     "start": 1392,
+     "end": 1403
     },
     {
-     "text": "left",
-     "start": 1376,
-     "end": 1385
-    },
-    {
-     "text": "with",
-     "start": 1385,
-     "end": 1390
+     "text": "it.",
+     "start": 1403,
+     "end": 1423
     }
    ]
   },
   {
-   "text": "a $300 receipt.",
-   "start": 1390,
+   "text": "Then McDonald's",
+   "start": 1423,
    "end": 1450,
    "words": [
     {
-     "text": "a",
-     "start": 1390,
-     "end": 1395
+     "text": "Then",
+     "start": 1423,
+     "end": 1433
     },
     {
-     "text": "$300",
-     "start": 1395,
-     "end": 1419
-    },
-    {
-     "text": "receipt.",
-     "start": 1419,
+     "text": "McDonald's",
+     "start": 1433,
      "end": 1450
     }
    ]
   },
   {
-   "text": "That's the deal.",
+   "text": "emailed everyone:",
    "start": 1450,
    "end": 1485,
    "words": [
     {
-     "text": "That's",
+     "text": "emailed",
      "start": 1450,
      "end": 1464
     },
     {
-     "text": "the",
+     "text": "everyone:",
      "start": 1464,
-     "end": 1470
-    },
-    {
-     "text": "deal.",
-     "start": 1470,
      "end": 1485
     }
    ]
   },
   {
-   "text": "Subscribe and hit",
+   "text": "Don't use it.",
    "start": 1485,
-   "end": 1520,
+   "end": 1516,
    "words": [
     {
-     "text": "Subscribe",
+     "text": "Don't",
      "start": 1485,
-     "end": 1506
+     "end": 1495
     },
     {
-     "text": "and",
-     "start": 1506,
-     "end": 1511
+     "text": "use",
+     "start": 1495,
+     "end": 1503
     },
     {
-     "text": "hit",
-     "start": 1511,
-     "end": 1520
+     "text": "it.",
+     "start": 1503,
+     "end": 1516
     }
    ]
   },
   {
-   "text": "like!",
-   "start": 1520,
-   "end": 1530,
+   "text": "The startup sued",
+   "start": 1516,
+   "end": 1549,
    "words": [
     {
-     "text": "like!",
-     "start": 1520,
-     "end": 1530
+     "text": "The",
+     "start": 1516,
+     "end": 1525
+    },
+    {
+     "text": "startup",
+     "start": 1525,
+     "end": 1539
+    },
+    {
+     "text": "sued",
+     "start": 1539,
+     "end": 1549
     }
    ]
   },
   {
-   "text": "I've got a",
-   "start": 1530,
-   "end": 1548,
+   "text": "for $900 million.",
+   "start": 1549,
+   "end": 1622,
    "words": [
-    {
-     "text": "I've",
-     "start": 1530,
-     "end": 1540
-    },
-    {
-     "text": "got",
-     "start": 1540,
-     "end": 1545
-    },
-    {
-     "text": "a",
-     "start": 1545,
-     "end": 1548
-    }
-   ]
-  },
-  {
-   "text": "lot more interesting",
-   "start": 1548,
-   "end": 1577,
-   "words": [
-    {
-     "text": "lot",
-     "start": 1548,
-     "end": 1557
-    },
-    {
-     "text": "more",
-     "start": 1557,
-     "end": 1562
-    },
-    {
-     "text": "interesting",
-     "start": 1562,
-     "end": 1577
-    }
-   ]
-  },
-  {
-   "text": "stuff for you.",
-   "start": 1577,
-   "end": 1608,
-   "words": [
-    {
-     "text": "stuff",
-     "start": 1577,
-     "end": 1586
-    },
     {
      "text": "for",
-     "start": 1586,
-     "end": 1590
+     "start": 1549,
+     "end": 1565
     },
     {
-     "text": "you.",
-     "start": 1590,
-     "end": 1608
+     "text": "$900",
+     "start": 1565,
+     "end": 1581
+    },
+    {
+     "text": "million.",
+     "start": 1581,
+     "end": 1622
+    }
+   ]
+  },
+  {
+   "text": "And you're back",
+   "start": 1622,
+   "end": 1652,
+   "words": [
+    {
+     "text": "And",
+     "start": 1622,
+     "end": 1631
+    },
+    {
+     "text": "you're",
+     "start": 1631,
+     "end": 1642
+    },
+    {
+     "text": "back",
+     "start": 1642,
+     "end": 1652
+    }
+   ]
+  },
+  {
+   "text": "at the counter.",
+   "start": 1652,
+   "end": 1687,
+   "words": [
+    {
+     "text": "at",
+     "start": 1652,
+     "end": 1659
+    },
+    {
+     "text": "the",
+     "start": 1659,
+     "end": 1667
+    },
+    {
+     "text": "counter.",
+     "start": 1667,
+     "end": 1687
+    }
+   ]
+  },
+  {
+   "text": "Ice cream?",
+   "start": 1687,
+   "end": 1713,
+   "words": [
+    {
+     "text": "Ice",
+     "start": 1687,
+     "end": 1696
+    },
+    {
+     "text": "cream?",
+     "start": 1696,
+     "end": 1713
+    }
+   ]
+  },
+  {
+   "text": "Machine's broken.",
+   "start": 1713,
+   "end": 1746,
+   "words": [
+    {
+     "text": "Machine's",
+     "start": 1713,
+     "end": 1728
+    },
+    {
+     "text": "broken.",
+     "start": 1728,
+     "end": 1746
     }
    ]
   }
