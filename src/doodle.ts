@@ -1,6 +1,6 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
-export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean };
+export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean; cap?: string };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
@@ -114,6 +114,12 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   if (look.hair === "spiky") for (let i = 0; i < 6; i++) { const a = Math.PI * (1.08 + i * 0.17);
     ctx.beginPath(); ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r * 0.9); ctx.lineTo(Math.cos(a + 0.08) * r * 1.28, Math.sin(a + 0.08) * r * 1.22); ctx.lineTo(Math.cos(a + 0.17) * r, Math.sin(a + 0.17) * r * 0.9); ctx.fill(); }
   if (look.hair === "long") { ctx.fillRect(-r * 1.06, -r * 0.1, r * 0.22, r * 1.15); ctx.fillRect(r * 0.84, -r * 0.1, r * 0.22, r * 1.15); }
+  if (look.cap) {   // кепка работника: тулья + козырёк + жёлтая полоса
+    ctx.fillStyle = look.cap; ctx.beginPath(); ctx.arc(0, -r * 0.3, r * 1.02, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill(); stroke(0.022); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.fillRect(-r * 0.98, -r * 0.48, r * 1.96, r * 0.12);
+    ctx.fillStyle = look.cap; ctx.beginPath(); ctx.ellipse(r * 0.55, -r * 0.33, r * 0.62, r * 0.12, -0.05, 0, Math.PI * 2); ctx.fill(); stroke(0.02); ctx.stroke();
+    ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.arc(0, -r * 0.82, r * 0.13, 0, Math.PI * 2); ctx.fill(); stroke(0.012); ctx.stroke();
+  }
   stroke(0.012, "#ffffff"); ctx.beginPath(); ctx.arc(-r * 0.15, -r * 0.2, r * 0.75, Math.PI * 1.25, Math.PI * 1.5); ctx.stroke();
   // глаза
   let eyes = E.eyes;

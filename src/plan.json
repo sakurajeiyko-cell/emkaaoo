@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1610,
+ "total": 1748,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -872,11 +872,11 @@
     {
      "text": "fix",
      "start": 1097,
-     "end": 1106
+     "end": 1108
     },
     {
      "text": "it.",
-     "start": 1106,
+     "start": 1108,
      "end": 1116
     }
    ]
@@ -1062,7 +1062,7 @@
   {
    "text": "Don't use it.",
    "start": 1367,
-   "end": 1399,
+   "end": 1400,
    "words": [
     {
      "text": "Don't",
@@ -1077,18 +1077,18 @@
     {
      "text": "it.",
      "start": 1390,
-     "end": 1399
+     "end": 1400
     }
    ]
   },
   {
    "text": "The startup sued",
-   "start": 1399,
+   "start": 1400,
    "end": 1433,
    "words": [
     {
      "text": "The",
-     "start": 1399,
+     "start": 1400,
      "end": 1406
     },
     {
@@ -1160,11 +1160,11 @@
     {
      "text": "the",
      "start": 1511,
-     "end": 1515
+     "end": 1514
     },
     {
      "text": "counter.",
-     "start": 1515,
+     "start": 1514,
      "end": 1531
     }
    ]
@@ -1200,6 +1200,106 @@
      "text": "broken.",
      "start": 1577,
      "end": 1595
+    }
+   ]
+  },
+  {
+   "text": "Subscribe and hit",
+   "start": 1595,
+   "end": 1648,
+   "words": [
+    {
+     "text": "Subscribe",
+     "start": 1595,
+     "end": 1636
+    },
+    {
+     "text": "and",
+     "start": 1636,
+     "end": 1640
+    },
+    {
+     "text": "hit",
+     "start": 1640,
+     "end": 1648
+    }
+   ]
+  },
+  {
+   "text": "like!",
+   "start": 1648,
+   "end": 1658,
+   "words": [
+    {
+     "text": "like!",
+     "start": 1648,
+     "end": 1658
+    }
+   ]
+  },
+  {
+   "text": "I've got a",
+   "start": 1658,
+   "end": 1676,
+   "words": [
+    {
+     "text": "I've",
+     "start": 1658,
+     "end": 1668
+    },
+    {
+     "text": "got",
+     "start": 1668,
+     "end": 1674
+    },
+    {
+     "text": "a",
+     "start": 1674,
+     "end": 1676
+    }
+   ]
+  },
+  {
+   "text": "lot more interesting",
+   "start": 1676,
+   "end": 1704,
+   "words": [
+    {
+     "text": "lot",
+     "start": 1676,
+     "end": 1685
+    },
+    {
+     "text": "more",
+     "start": 1685,
+     "end": 1690
+    },
+    {
+     "text": "interesting",
+     "start": 1690,
+     "end": 1704
+    }
+   ]
+  },
+  {
+   "text": "stuff for you.",
+   "start": 1704,
+   "end": 1736,
+   "words": [
+    {
+     "text": "stuff",
+     "start": 1704,
+     "end": 1714
+    },
+    {
+     "text": "for",
+     "start": 1714,
+     "end": 1718
+    },
+    {
+     "text": "you.",
+     "start": 1718,
+     "end": 1736
     }
    ]
   }
