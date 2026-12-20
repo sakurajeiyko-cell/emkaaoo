@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1758,
+ "total": 1891,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -174,11 +174,11 @@
     {
      "text": "And",
      "start": 239,
-     "end": 246
+     "end": 247
     },
     {
      "text": "cross-country",
-     "start": 246,
+     "start": 247,
      "end": 270
     }
    ]
@@ -252,11 +252,11 @@
     {
      "text": "born",
      "start": 379,
-     "end": 389
+     "end": 388
     },
     {
      "text": "on",
-     "start": 389,
+     "start": 388,
      "end": 394
     },
     {
@@ -303,7 +303,7 @@
   {
    "text": "everyone skis the",
    "start": 451,
-   "end": 485,
+   "end": 484,
    "words": [
     {
      "text": "everyone",
@@ -313,93 +313,93 @@
     {
      "text": "skis",
      "start": 466,
-     "end": 480
+     "end": 479
     },
     {
      "text": "the",
-     "start": 480,
-     "end": 485
+     "start": 479,
+     "end": 484
     }
    ]
   },
   {
    "text": "same way.",
-   "start": 485,
-   "end": 504,
+   "start": 484,
+   "end": 500,
    "words": [
     {
      "text": "same",
-     "start": 485,
-     "end": 494
+     "start": 484,
+     "end": 493
     },
     {
      "text": "way.",
-     "start": 494,
-     "end": 504
+     "start": 493,
+     "end": 500
     }
    ]
   },
   {
    "text": "Skis parallel.",
-   "start": 504,
-   "end": 546,
+   "start": 500,
+   "end": 545,
    "words": [
     {
      "text": "Skis",
-     "start": 504,
-     "end": 522
+     "start": 500,
+     "end": 521
     },
     {
      "text": "parallel.",
-     "start": 522,
-     "end": 546
+     "start": 521,
+     "end": 545
     }
    ]
   },
   {
    "text": "Step,",
-   "start": 546,
-   "end": 564,
+   "start": 545,
+   "end": 562,
    "words": [
     {
      "text": "Step,",
-     "start": 546,
-     "end": 564
+     "start": 545,
+     "end": 562
     }
    ]
   },
   {
    "text": "step,",
-   "start": 564,
-   "end": 581,
+   "start": 562,
+   "end": 580,
    "words": [
     {
      "text": "step,",
-     "start": 564,
-     "end": 581
+     "start": 562,
+     "end": 580
     }
    ]
   },
   {
    "text": "step.",
-   "start": 581,
-   "end": 600,
+   "start": 580,
+   "end": 601,
    "words": [
     {
      "text": "step.",
-     "start": 581,
-     "end": 600
+     "start": 580,
+     "end": 601
     }
    ]
   },
   {
    "text": "But you point",
-   "start": 600,
-   "end": 624,
+   "start": 601,
+   "end": 625,
    "words": [
     {
      "text": "But",
-     "start": 600,
+     "start": 601,
      "end": 608
     },
     {
@@ -410,28 +410,28 @@
     {
      "text": "point",
      "start": 617,
-     "end": 624
+     "end": 625
     }
    ]
   },
   {
    "text": "your skis out",
-   "start": 624,
+   "start": 625,
    "end": 645,
    "words": [
     {
      "text": "your",
-     "start": 624,
-     "end": 630
+     "start": 625,
+     "end": 629
     },
     {
      "text": "skis",
-     "start": 630,
-     "end": 641
+     "start": 629,
+     "end": 640
     },
     {
      "text": "out",
-     "start": 641,
+     "start": 640,
      "end": 645
     }
    ]
@@ -444,16 +444,16 @@
     {
      "text": "in",
      "start": 645,
-     "end": 648
+     "end": 649
     },
     {
      "text": "a",
-     "start": 648,
-     "end": 653
+     "start": 649,
+     "end": 652
     },
     {
      "text": "V",
-     "start": 653,
+     "start": 652,
      "end": 661
     }
    ]
@@ -466,11 +466,11 @@
     {
      "text": "and",
      "start": 661,
-     "end": 666
+     "end": 665
     },
     {
      "text": "push",
-     "start": 666,
+     "start": 665,
      "end": 675
     },
     {
@@ -483,33 +483,33 @@
   {
    "text": "like a hockey",
    "start": 693,
-   "end": 714,
+   "end": 713,
    "words": [
     {
      "text": "like",
      "start": 693,
-     "end": 698
+     "end": 699
     },
     {
      "text": "a",
-     "start": 698,
+     "start": 699,
      "end": 703
     },
     {
      "text": "hockey",
      "start": 703,
-     "end": 714
+     "end": 713
     }
    ]
   },
   {
    "text": "player.",
-   "start": 714,
+   "start": 713,
    "end": 728,
    "words": [
     {
      "text": "player.",
-     "start": 714,
+     "start": 713,
      "end": 728
     }
    ]
@@ -517,50 +517,50 @@
   {
    "text": "The Norwegian next",
    "start": 728,
-   "end": 760,
+   "end": 759,
    "words": [
     {
      "text": "The",
      "start": 728,
-     "end": 737
+     "end": 736
     },
     {
      "text": "Norwegian",
-     "start": 737,
-     "end": 755
+     "start": 736,
+     "end": 754
     },
     {
      "text": "next",
-     "start": 755,
-     "end": 760
+     "start": 754,
+     "end": 759
     }
    ]
   },
   {
    "text": "to you:",
-   "start": 760,
-   "end": 775,
+   "start": 759,
+   "end": 776,
    "words": [
     {
      "text": "to",
-     "start": 760,
-     "end": 765
+     "start": 759,
+     "end": 764
     },
     {
      "text": "you:",
-     "start": 765,
-     "end": 775
+     "start": 764,
+     "end": 776
     }
    ]
   },
   {
    "text": "Did he confuse",
-   "start": 775,
-   "end": 804,
+   "start": 776,
+   "end": 803,
    "words": [
     {
      "text": "Did",
-     "start": 775,
+     "start": 776,
      "end": 783
     },
     {
@@ -571,23 +571,23 @@
     {
      "text": "confuse",
      "start": 789,
-     "end": 804
+     "end": 803
     }
    ]
   },
   {
    "text": "this with an",
-   "start": 804,
+   "start": 803,
    "end": 817,
    "words": [
     {
      "text": "this",
-     "start": 804,
-     "end": 809
+     "start": 803,
+     "end": 808
     },
     {
      "text": "with",
-     "start": 809,
+     "start": 808,
      "end": 812
     },
     {
@@ -622,16 +622,16 @@
     {
      "text": "And",
      "start": 837,
-     "end": 843
+     "end": 844
     },
     {
      "text": "you",
-     "start": 843,
-     "end": 851
+     "start": 844,
+     "end": 850
     },
     {
      "text": "pass",
-     "start": 851,
+     "start": 850,
      "end": 861
     }
    ]
@@ -639,33 +639,33 @@
   {
    "text": "all of them.",
    "start": 861,
-   "end": 883,
+   "end": 884,
    "words": [
     {
      "text": "all",
      "start": 861,
-     "end": 869
+     "end": 868
     },
     {
      "text": "of",
-     "start": 869,
+     "start": 868,
      "end": 873
     },
     {
      "text": "them.",
      "start": 873,
-     "end": 883
+     "end": 884
     }
    ]
   },
   {
    "text": "How is that",
-   "start": 883,
-   "end": 902,
+   "start": 884,
+   "end": 903,
    "words": [
     {
      "text": "How",
-     "start": 883,
+     "start": 884,
      "end": 891
     },
     {
@@ -676,108 +676,108 @@
     {
      "text": "that",
      "start": 896,
-     "end": 902
+     "end": 903
     }
    ]
   },
   {
    "text": "possible?",
-   "start": 902,
-   "end": 926,
+   "start": 903,
+   "end": 925,
    "words": [
     {
      "text": "possible?",
-     "start": 902,
-     "end": 926
+     "start": 903,
+     "end": 925
     }
    ]
   },
   {
    "text": "Try running on",
-   "start": 926,
-   "end": 953,
+   "start": 925,
+   "end": 951,
    "words": [
     {
      "text": "Try",
-     "start": 926,
+     "start": 925,
      "end": 937
     },
     {
      "text": "running",
      "start": 937,
-     "end": 948
+     "end": 947
     },
     {
      "text": "on",
-     "start": 948,
-     "end": 953
+     "start": 947,
+     "end": 951
     }
    ]
   },
   {
    "text": "ice in sneakers.",
-   "start": 953,
-   "end": 983,
+   "start": 951,
+   "end": 981,
    "words": [
     {
      "text": "ice",
-     "start": 953,
-     "end": 958
+     "start": 951,
+     "end": 957
     },
     {
      "text": "in",
-     "start": 958,
+     "start": 957,
      "end": 963
     },
     {
      "text": "sneakers.",
      "start": 963,
-     "end": 983
+     "end": 981
     }
    ]
   },
   {
    "text": "Your foot slides",
-   "start": 983,
-   "end": 1014,
+   "start": 981,
+   "end": 1012,
    "words": [
     {
      "text": "Your",
-     "start": 983,
-     "end": 989
+     "start": 981,
+     "end": 988
     },
     {
      "text": "foot",
-     "start": 989,
+     "start": 988,
      "end": 997
     },
     {
      "text": "slides",
      "start": 997,
-     "end": 1014
+     "end": 1012
     }
    ]
   },
   {
    "text": "back.",
-   "start": 1014,
-   "end": 1022,
+   "start": 1012,
+   "end": 1024,
    "words": [
     {
      "text": "back.",
-     "start": 1014,
-     "end": 1022
+     "start": 1012,
+     "end": 1024
     }
    ]
   },
   {
    "text": "But a skater",
-   "start": 1022,
-   "end": 1050,
+   "start": 1024,
+   "end": 1051,
    "words": [
     {
      "text": "But",
-     "start": 1022,
+     "start": 1024,
      "end": 1031
     },
     {
@@ -788,18 +788,18 @@
     {
      "text": "skater",
      "start": 1037,
-     "end": 1050
+     "end": 1051
     }
    ]
   },
   {
    "text": "pushes to the",
-   "start": 1050,
-   "end": 1073,
+   "start": 1051,
+   "end": 1072,
    "words": [
     {
      "text": "pushes",
-     "start": 1050,
+     "start": 1051,
      "end": 1063
     },
     {
@@ -810,18 +810,18 @@
     {
      "text": "the",
      "start": 1067,
-     "end": 1073
+     "end": 1072
     }
    ]
   },
   {
    "text": "side,",
-   "start": 1073,
+   "start": 1072,
    "end": 1082,
    "words": [
     {
      "text": "side,",
-     "start": 1073,
+     "start": 1072,
      "end": 1082
     }
    ]
@@ -839,11 +839,11 @@
     {
      "text": "the",
      "start": 1087,
-     "end": 1092
+     "end": 1091
     },
     {
      "text": "ice",
-     "start": 1092,
+     "start": 1091,
      "end": 1100
     }
    ]
@@ -856,16 +856,16 @@
     {
      "text": "can't",
      "start": 1100,
-     "end": 1109
+     "end": 1108
     },
     {
      "text": "slip",
-     "start": 1109,
-     "end": 1120
+     "start": 1108,
+     "end": 1119
     },
     {
      "text": "away.",
-     "start": 1120,
+     "start": 1119,
      "end": 1133
     }
    ]
@@ -873,43 +873,43 @@
   {
    "text": "A ski on",
    "start": 1133,
-   "end": 1157,
+   "end": 1156,
    "words": [
     {
      "text": "A",
      "start": 1133,
-     "end": 1140
+     "end": 1139
     },
     {
      "text": "ski",
-     "start": 1140,
+     "start": 1139,
      "end": 1151
     },
     {
      "text": "on",
      "start": 1151,
-     "end": 1157
+     "end": 1156
     }
    ]
   },
   {
    "text": "an angle works",
-   "start": 1157,
+   "start": 1156,
    "end": 1181,
    "words": [
     {
      "text": "an",
-     "start": 1157,
+     "start": 1156,
      "end": 1161
     },
     {
      "text": "angle",
      "start": 1161,
-     "end": 1172
+     "end": 1173
     },
     {
      "text": "works",
-     "start": 1172,
+     "start": 1173,
      "end": 1181
     }
    ]
@@ -922,16 +922,16 @@
     {
      "text": "like",
      "start": 1181,
-     "end": 1187
+     "end": 1186
     },
     {
      "text": "a",
-     "start": 1187,
-     "end": 1190
+     "start": 1186,
+     "end": 1191
     },
     {
      "text": "blade.",
-     "start": 1190,
+     "start": 1191,
      "end": 1207
     }
    ]
@@ -939,7 +939,7 @@
   {
    "text": "The new stride",
    "start": 1207,
-   "end": 1236,
+   "end": 1235,
    "words": [
     {
      "text": "The",
@@ -949,45 +949,45 @@
     {
      "text": "new",
      "start": 1214,
-     "end": 1223
+     "end": 1222
     },
     {
      "text": "stride",
-     "start": 1223,
-     "end": 1236
+     "start": 1222,
+     "end": 1235
     }
    ]
   },
   {
    "text": "made Koch about",
-   "start": 1236,
-   "end": 1259,
+   "start": 1235,
+   "end": 1258,
    "words": [
     {
      "text": "made",
-     "start": 1236,
-     "end": 1244
+     "start": 1235,
+     "end": 1243
     },
     {
      "text": "Koch",
-     "start": 1244,
+     "start": 1243,
      "end": 1251
     },
     {
      "text": "about",
      "start": 1251,
-     "end": 1259
+     "end": 1258
     }
    ]
   },
   {
    "text": "10% faster,",
-   "start": 1259,
+   "start": 1258,
    "end": 1295,
    "words": [
     {
      "text": "10%",
-     "start": 1259,
+     "start": 1258,
      "end": 1279
     },
     {
@@ -1000,33 +1000,33 @@
   {
    "text": "and in 1982",
    "start": 1295,
-   "end": 1339,
+   "end": 1340,
    "words": [
     {
      "text": "and",
      "start": 1295,
-     "end": 1301
+     "end": 1300
     },
     {
      "text": "in",
-     "start": 1301,
-     "end": 1305
+     "start": 1300,
+     "end": 1306
     },
     {
      "text": "1982",
-     "start": 1305,
-     "end": 1339
+     "start": 1306,
+     "end": 1340
     }
    ]
   },
   {
    "text": "he won the",
-   "start": 1339,
+   "start": 1340,
    "end": 1358,
    "words": [
     {
      "text": "he",
-     "start": 1339,
+     "start": 1340,
      "end": 1346
     },
     {
@@ -1049,11 +1049,11 @@
     {
      "text": "overall",
      "start": 1358,
-     "end": 1373
+     "end": 1372
     },
     {
      "text": "World",
-     "start": 1373,
+     "start": 1372,
      "end": 1381
     },
     {
@@ -1071,11 +1071,11 @@
     {
      "text": "Officials",
      "start": 1399,
-     "end": 1421
+     "end": 1420
     },
     {
      "text": "were",
-     "start": 1421,
+     "start": 1420,
      "end": 1427
     },
     {
@@ -1093,16 +1093,16 @@
     {
      "text": "They",
      "start": 1451,
-     "end": 1459
+     "end": 1460
     },
     {
      "text": "banned",
-     "start": 1459,
-     "end": 1470
+     "start": 1460,
+     "end": 1469
     },
     {
      "text": "skating",
-     "start": 1470,
+     "start": 1469,
      "end": 1483
     }
    ]
@@ -1115,11 +1115,11 @@
     {
      "text": "in",
      "start": 1483,
-     "end": 1485
+     "end": 1486
     },
     {
      "text": "the",
-     "start": 1485,
+     "start": 1486,
      "end": 1490
     },
     {
@@ -1132,116 +1132,116 @@
   {
    "text": "and last 200",
    "start": 1497,
-   "end": 1525,
+   "end": 1523,
    "words": [
     {
      "text": "and",
      "start": 1497,
-     "end": 1502
+     "end": 1503
     },
     {
      "text": "last",
-     "start": 1502,
-     "end": 1511
+     "start": 1503,
+     "end": 1510
     },
     {
      "text": "200",
-     "start": 1511,
-     "end": 1525
+     "start": 1510,
+     "end": 1523
     }
    ]
   },
   {
    "text": "meters,",
-   "start": 1525,
-   "end": 1541,
+   "start": 1523,
+   "end": 1538,
    "words": [
     {
      "text": "meters,",
-     "start": 1525,
-     "end": 1541
+     "start": 1523,
+     "end": 1538
     }
    ]
   },
   {
    "text": "and made the",
-   "start": 1541,
-   "end": 1558,
+   "start": 1538,
+   "end": 1557,
    "words": [
     {
      "text": "and",
-     "start": 1541,
-     "end": 1547
+     "start": 1538,
+     "end": 1544
     },
     {
      "text": "made",
-     "start": 1547,
-     "end": 1553
+     "start": 1544,
+     "end": 1552
     },
     {
      "text": "the",
-     "start": 1553,
-     "end": 1558
+     "start": 1552,
+     "end": 1557
     }
    ]
   },
   {
    "text": "courses steeper.",
-   "start": 1558,
-   "end": 1590,
+   "start": 1557,
+   "end": 1591,
    "words": [
     {
      "text": "courses",
-     "start": 1558,
-     "end": 1572
+     "start": 1557,
+     "end": 1571
     },
     {
      "text": "steeper.",
-     "start": 1572,
-     "end": 1590
+     "start": 1571,
+     "end": 1591
     }
    ]
   },
   {
    "text": "It didn't work.",
-   "start": 1590,
-   "end": 1626,
+   "start": 1591,
+   "end": 1627,
    "words": [
     {
      "text": "It",
-     "start": 1590,
-     "end": 1599
+     "start": 1591,
+     "end": 1600
     },
     {
      "text": "didn't",
-     "start": 1599,
-     "end": 1613
+     "start": 1600,
+     "end": 1612
     },
     {
      "text": "work.",
-     "start": 1613,
-     "end": 1626
+     "start": 1612,
+     "end": 1627
     }
    ]
   },
   {
    "text": "Today the whole",
-   "start": 1626,
+   "start": 1627,
    "end": 1657,
    "words": [
     {
      "text": "Today",
-     "start": 1626,
-     "end": 1641
+     "start": 1627,
+     "end": 1642
     },
     {
      "text": "the",
-     "start": 1641,
-     "end": 1647
+     "start": 1642,
+     "end": 1648
     },
     {
      "text": "whole",
-     "start": 1647,
+     "start": 1648,
      "end": 1657
     }
    ]
@@ -1249,7 +1249,7 @@
   {
    "text": "world skates.",
    "start": 1657,
-   "end": 1683,
+   "end": 1684,
    "words": [
     {
      "text": "world",
@@ -1259,63 +1259,163 @@
     {
      "text": "skates.",
      "start": 1665,
-     "end": 1683
+     "end": 1684
     }
    ]
   },
   {
    "text": "Even the Norwegians",
-   "start": 1683,
-   "end": 1717,
+   "start": 1684,
+   "end": 1718,
    "words": [
     {
      "text": "Even",
-     "start": 1683,
-     "end": 1692
+     "start": 1684,
+     "end": 1691
     },
     {
      "text": "the",
-     "start": 1692,
-     "end": 1698
+     "start": 1691,
+     "end": 1697
     },
     {
      "text": "Norwegians",
-     "start": 1698,
-     "end": 1717
+     "start": 1697,
+     "end": 1718
     }
    ]
   },
   {
    "text": "are on the",
-   "start": 1717,
-   "end": 1731,
+   "start": 1718,
+   "end": 1730,
    "words": [
     {
      "text": "are",
-     "start": 1717,
-     "end": 1722
+     "start": 1718,
+     "end": 1721
     },
     {
      "text": "on",
-     "start": 1722,
+     "start": 1721,
      "end": 1725
     },
     {
      "text": "the",
      "start": 1725,
-     "end": 1731
+     "end": 1730
     }
    ]
   },
   {
    "text": "rink.",
-   "start": 1731,
-   "end": 1749,
+   "start": 1730,
+   "end": 1753,
    "words": [
     {
      "text": "rink.",
-     "start": 1731,
-     "end": 1749
+     "start": 1730,
+     "end": 1753
+    }
+   ]
+  },
+  {
+   "text": "Subscribe and hit",
+   "start": 1753,
+   "end": 1790,
+   "words": [
+    {
+     "text": "Subscribe",
+     "start": 1753,
+     "end": 1778
+    },
+    {
+     "text": "and",
+     "start": 1778,
+     "end": 1783
+    },
+    {
+     "text": "hit",
+     "start": 1783,
+     "end": 1790
+    }
+   ]
+  },
+  {
+   "text": "like!",
+   "start": 1790,
+   "end": 1801,
+   "words": [
+    {
+     "text": "like!",
+     "start": 1790,
+     "end": 1801
+    }
+   ]
+  },
+  {
+   "text": "I've got a",
+   "start": 1801,
+   "end": 1819,
+   "words": [
+    {
+     "text": "I've",
+     "start": 1801,
+     "end": 1810
+    },
+    {
+     "text": "got",
+     "start": 1810,
+     "end": 1816
+    },
+    {
+     "text": "a",
+     "start": 1816,
+     "end": 1819
+    }
+   ]
+  },
+  {
+   "text": "lot more interesting",
+   "start": 1819,
+   "end": 1847,
+   "words": [
+    {
+     "text": "lot",
+     "start": 1819,
+     "end": 1827
+    },
+    {
+     "text": "more",
+     "start": 1827,
+     "end": 1832
+    },
+    {
+     "text": "interesting",
+     "start": 1832,
+     "end": 1847
+    }
+   ]
+  },
+  {
+   "text": "stuff for you.",
+   "start": 1847,
+   "end": 1879,
+   "words": [
+    {
+     "text": "stuff",
+     "start": 1847,
+     "end": 1856
+    },
+    {
+     "text": "for",
+     "start": 1856,
+     "end": 1861
+    },
+    {
+     "text": "you.",
+     "start": 1861,
+     "end": 1879
     }
    ]
   }

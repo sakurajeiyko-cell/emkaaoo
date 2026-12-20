@@ -8,7 +8,7 @@ import plan from "./plan.json";
 import { FPS, VFPS, Scene3D, Room, Box, Sign, Plant, Doodle, Actor, Shelf, Desk, Monitor, Clock,
   pointKeys, bonkAt, useSec, canvasTex, HIP, HEAD_Z, REST_F, REST_B, LightPreset } from "./kit";
 import { Cyl, Ball, Pop, Flip, up, D, Frame, Bubble, V3, K3, clamp } from "./sets";
-import { Confetti, Bunting } from "./town";
+import { Confetti, Bunting, Cursor } from "./town";
 import { at, END } from "./timing";
 
 const fontFamily = "Montserrat";
@@ -95,6 +95,15 @@ const swing = (t0: number, t1: number, side: "f" | "b", per = 0.7, ph = 0): K3[]
   for (let t = t0, i = 0; t < t1; t += per / 2, i++) o.push([t + ph, sx * (i % 2 ? 0.16 : 0.34), i % 2 ? HIP - 0.02 : HIP + 0.3]);
   o.push([t1 + ph + 0.3, ...(side === "f" ? REST_F : REST_B)]); return o;
 };
+// одна лыжа: тонкая, с загнутым носком, полоской и креплением
+const Ski: React.FC<{ c: string }> = ({ c }) => (<group>
+  <Box p={[0, 0, 0]} s={[1.5, 0.016, 0.075]} c={c} r={0.35} />
+  <Box p={[0, 0.0095, 0]} s={[1.3, 0.003, 0.025]} c={WHT} line={false} />
+  {[[0.79, 0.012, 0.35, 0.1], [0.87, 0.04, 0.75, 0.08], [0.91, 0.075, 1.15, 0.05]].map(([x, y, r, l], i) => <Box key={i} p={[x, y, 0]} s={[l, 0.016, 0.075 - i * 0.008]} c={c} rot={[0, 0, r]} r={0.35} />)}
+  <Box p={[-0.77, 0.008, 0]} s={[0.06, 0.016, 0.075]} c={c} rot={[0, 0, -0.25]} r={0.35} />
+  <Box p={[0.0, 0.016, 0]} s={[0.3, 0.018, 0.08]} c="#5a606b" metal={0.5} r={0.3} />
+  <Box p={[0.12, 0.035, 0]} s={[0.06, 0.03, 0.082]} c="#2a2d33" line={false} />
+</group>);
 const Skis: React.FC<{ w?: K3[]; pos: V3; mode: Mode; c?: string; per?: number; seed?: number }> = ({ w, pos, mode, c = RED, per = 0.7, seed = 0 }) => {
   const s = useSec();
   const [x, z] = w ? pathAt(w, s) : [pos[0], pos[2]];
@@ -103,19 +112,14 @@ const Skis: React.FC<{ w?: K3[]; pos: V3; mode: Mode; c?: string; per?: number; 
   const ph = moving ? (s / per + seed) * Math.PI * 2 : 0;
   const dir = w && w[w.length - 1][1] < w[0][1] ? -1 : 1;
   return (<group position={[x, 0, z]} scale={[dir, 1, 1]}>{[-1, 1].map((k) => {
-    const sk = mode === "skate" ? -k * 0.38 : 0;
-    const slide = mode === "classic" ? Math.sin(ph) * 0.16 * k : 0;
-    const lift = mode === "skate" ? Math.max(0, Math.sin(ph) * k) * 0.07 : 0;
-    return (<group key={k} position={[slide + (mode === "skate" ? 0.15 : 0), 0.02 + lift, k * (mode === "skate" ? 0.08 : 0.12)]} rotation={[0, sk, 0]}>
-      <Box p={[0, 0, 0]} s={[1.5, 0.03, 0.08]} c={c} r={0.4} />
-      <Box p={[0.78, 0.04, 0]} s={[0.12, 0.03, 0.08]} c={c} rot={[0, 0, 0.6]} />
-      <Box p={[0.05, 0.04, 0]} s={[0.18, 0.05, 0.1]} c={INK} line={false} />
-    </group>);
-  })}
-  </group>);
+    const sk = mode === "skate" ? -k * 0.22 : 0;
+    const slide = mode === "classic" ? Math.sin(ph) * 0.14 * k : 0;
+    const lift = mode === "skate" ? Math.max(0, Math.sin(ph) * k) * 0.06 : 0;
+    return (<group key={k} position={[slide, 0.012 + lift, k * (mode === "skate" ? 0.16 : 0.1)]} rotation={[0, sk, 0]}><Ski c={c} /></group>);
+  })}</group>);
 };
-const Skier: React.FC<{ a: Actor; mode: Mode; c?: string; per?: number }> = ({ a, mode, c, per }) => (<>
-  <Doodle a={{ ...a, pos: [a.pos[0], 0.05, a.pos[2]] }} /><Skis w={a.walk} pos={a.pos} mode={mode} c={c} per={per} seed={a.seed * 0.37} />
+const Skier: React.FC<{ a: Actor; mode: Mode; c?: string; per?: number }> = ({ a, mode, c = RED, per }) => (<>
+  <Doodle a={{ ...a, pos: [a.pos[0], 0.04, a.pos[2]], look: { ...a.look, shoe: "boot", shoeC: c, poles: true } }} /><Skis w={a.walk} pos={a.pos} mode={mode} c={c} per={per} seed={a.seed * 0.37} />
 </>);
 
 // ===================================================================== каток
@@ -137,6 +141,19 @@ const Rink: React.FC<{ children?: React.ReactNode }> = ({ children }) => (<>
   <Frame p={[2.4, 2.2, -2.43]} w={0.9} h={0.36} bg={WHT} fg={BLU} text="SKATE RENTAL" sz={60} />
   <group position={[-2.9, 0, 0.6]}>{[0, 1, 2].map((i) => <Box key={i} p={[0, 0.14 + i * 0.26, 0]} s={[0.4, 0.04, 0.4]} c="#9aa3ad" />)}{[0, 1].map((i) => <Box key={"s" + i} p={[-0.08 + i * 0.16, 0.48, 0]} s={[0.1, 0.12, 0.22]} c={i ? WHT : INK} />)}</group>
   <Plant p={[3.1, 0, 0.8]} h={0.7} />
+  {/* табло, гирлянда, конусы, пингвин-помощник, клюшки, шайбы, ледовый комбайн, какао */}
+  <group position={[-1.3, 2.25, -2.4]}><Box p={[0, 0, -0.02]} s={[1.0, 0.42, 0.04]} c={INK} /><Sign p={[0, 0.08, 0]} w={0.9} h={0.16} text="HOME 3 : 2 AWAY" bg={INK} fg={YEL} glow={0.9} sz={56} /><Sign p={[0, -0.1, 0]} w={0.6} h={0.12} text="PERIOD 2" bg={INK} fg={RED} glow={0.9} sz={60} /></group>
+  <Bunting a={[-3.2, 3.0, -2.3]} b={[3.2, 3.0, -2.3]} n={20} />
+  {[[-1.6, 0.9], [-0.9, 1.1], [1.0, 1.0], [1.7, 0.8]].map(([x, z], i) => <group key={i} position={[x, 0, z]}><mesh position={[0, 0.13, 0]} castShadow><coneGeometry args={[0.08, 0.26, 12]} /><meshStandardMaterial color={ORG} /></mesh><Box p={[0, 0.01, 0]} s={[0.17, 0.02, 0.17]} c={ORG} line={false} /><Box p={[0, 0.15, 0]} s={[0.1, 0.03, 0.1]} c={WHT} line={false} /></group>)}
+  <group position={[1.45, 0, -0.9]}><Ball p={[0, 0.3, 0]} r={0.22} c={INK} s={[1, 1.4, 1]} /><Ball p={[0, 0.27, 0.12]} r={0.15} c={WHT} s={[1, 1.4, 0.6]} /><Ball p={[0, 0.66, 0]} r={0.13} c={INK} />
+    {[-1, 1].map((k) => <Ball key={k} p={[k * 0.05, 0.69, 0.11]} r={0.025} c={WHT} />)}<mesh position={[0, 0.63, 0.14]} rotation={[Math.PI / 2, 0, 0]}><coneGeometry args={[0.03, 0.07, 8]} /><meshStandardMaterial color={ORG} /></mesh>
+    <Box p={[0, 0.5, -0.18]} s={[0.36, 0.04, 0.04]} c={RED} /><Box p={[0, 0.02, 0]} s={[0.4, 0.04, 0.3]} c={ORG} /></group>
+  <group position={[-3.0, 0, -1.4]}><Box p={[0, 0.5, 0]} s={[0.12, 1.0, 0.6]} c="#7a4a2c" />{[0, 1, 2, 3].map((i) => <group key={i}><Box p={[0.08, 0.6, -0.22 + i * 0.15]} s={[0.03, 1.1, 0.03]} c={[RED, BLU, YEL, GRN][i]} rot={[0.1, 0, 0]} /><Box p={[0.16, 0.08, -0.22 + i * 0.15]} s={[0.2, 0.05, 0.04]} c={INK} rot={[0, 0, 0.2]} /></group>)}</group>
+  {[[0.2, 0.3], [0.55, -0.5], [-0.6, -1.2]].map(([x, z], i) => <Cyl key={i} p={[x, 0.025, z]} r={0.04} h={0.025} c={INK} />)}
+  <group position={[-2.2, 0, -1.55]}><Box p={[0, 0.4, 0]} s={[0.9, 0.55, 0.55]} c={BLU} /><Box p={[0.25, 0.85, 0]} s={[0.35, 0.35, 0.5]} c="#cfe8ff" /><Box p={[0.25, 0.85, 0]} s={[0.36, 0.36, 0.51]} c={BLU} line={false} />
+    {[-0.28, 0.28].map((x) => <Cyl key={x} p={[x, 0.12, 0.29]} r={0.1} h={0.06} c={INK} rot={[Math.PI / 2, 0, 0]} />)}<Sign p={[-0.1, 0.42, 0.28]} w={0.6} h={0.13} text="ICE MACHINE" bg={BLU} fg={WHT} glow={0.5} sz={60} /></group>
+  <group position={[2.85, 0, -0.3]}><Box p={[0, 0.45, 0]} s={[0.5, 0.9, 0.6]} c="#7a4a2c" /><Box p={[0, 1.15, 0]} s={[0.6, 0.06, 0.7]} c={RED} /><Sign p={[-0.255, 0.65, 0]} w={0.5} h={0.14} text="HOT COCOA" bg={WHT} fg="#7a4a2c" glow={0.4} sz={60} rotY={-Math.PI / 2} />
+    {[0, 1].map((i) => <Cyl key={i} p={[0, 0.95, -0.12 + i * 0.22]} r={0.04} h={0.1} c={WHT} />)}</group>
   {children}</>);
 const Arrow: React.FC<{ t: number; p: V3; rz?: number; c?: string; text?: string; until?: number }> = ({ t, p, rz = 0, c = RED, text, until }) => (
   <Pop at={t} until={until} p={p} amt={0.6}><group rotation={[0, 0, rz]}>
@@ -201,15 +218,15 @@ const N7 = [0, 1, 2].map((i): Actor => ({ pos: [0, 0, -0.62], seed: 4 + i, look:
   expr: ex([0, "smug"], [a(4, 2) + i * 0.2, "shock"], [a(4, 6) + i * 0.1, "realize"], [a(4, 9), i === 1 ? "terror" : "shock"]),
   walk: [[a(4, 0) - 0.1, -1.6 + i * 0.9, -0.62], [END, -0.6 + i * 0.9, -0.62]], handF: swing(a(4, 0), a(4, 9) + 1, "f", 1.1, i * 0.2) }));
 // ---- 8. каток: кроссовки скользят
-const R8: Actor = { pos: [-0.2, 0, -0.2], seed: 9, look: { body: ORG, hair: "spiky" }, expr: ex([0, "grin"], [a(5, 1), "nervous"], [a(5, 6), "shock"], [a(5, 8), "terror"]),
+const R8: Actor = { pos: [-0.2, 0, -0.2], seed: 9, look: { body: ORG, hair: "spiky", shoe: "sneaker", shoeC: BLU }, expr: ex([0, "grin"], [a(5, 1), "nervous"], [a(5, 6), "shock"], [a(5, 8), "terror"]),
   walk: [[a(5, 0), -0.6, -0.2], [a(5, 5), -0.1, -0.2], [a(5, 7), -0.25, -0.2], [a(5, 9), -0.7, -0.2]],
   lean: [[a(5, 0), 0, 0], [a(5, 6), -0.15, 0], [a(5, 8), 0.35, 0], [a(5, 9) + 0.3, 0.25, 0]],
   handF: up(a(5, 7), a(5, 9) + 0.5, "f", 0.45, HEAD_Z + 0.2), handB: up(a(5, 7), a(5, 9) + 0.5, "b", 0.45, HEAD_Z + 0.25) };
 // ---- 9. каток: конькобежец толкается вбок
-const R9: Actor = { pos: [0, 0, -0.2], seed: 10, look: { body: GRN, hair: "slick", stripes: WHT }, expr: ex([0, "smug"], [a(5, 12), "grin"], [a(5, 13), "proud"], [a(5, 19), "smug"], [a(5, 21), "proud"]),
+const R9: Actor = { pos: [0, 0, -0.2], seed: 10, look: { body: GRN, hair: "slick", stripes: WHT, shoe: "skate", shoeC: INK }, expr: ex([0, "smug"], [a(5, 12), "grin"], [a(5, 13), "proud"], [a(5, 19), "smug"], [a(5, 21), "proud"]),
   walk: [[a(5, 10), -1.3, -0.3], [a(5, 13), -0.6, 0.05], [a(5, 16), 0.1, -0.35], [a(5, 19), 0.8, 0.0], [a(5, 22) + 0.5, 1.5, -0.3]],
   lean: [[a(5, 10), 0, 0], [a(5, 13), -0.2, 0], [a(5, 16), 0.2, 0], [a(5, 19), -0.2, 0], [a(5, 22), 0.15, 0]], handF: swing(a(5, 10), a(5, 22), "f", 0.9), handB: swing(a(5, 10) + 0.45, a(5, 22), "b", 0.9) };
-const R9b: Actor = { pos: [-1.9, 0, -1.2], seed: 9, look: { body: ORG, hair: "spiky" }, expr: ex([0, "nervous"], [a(5, 13), "realize"], [a(5, 20), "shock"]), lean: [[0, 0.3, 0]] };
+const R9b: Actor = { pos: [-1.9, 0, -1.2], seed: 9, look: { body: ORG, hair: "spiky", shoe: "sneaker", shoeC: BLU }, expr: ex([0, "nervous"], [a(5, 13), "realize"], [a(5, 20), "shock"]), lean: [[0, 0.3, 0]] };
 // ---- 10. лыжа под углом = лезвие
 const K10: Actor = { pos: [0, 0, 0.62], seed: 1, look: KOCH, expr: ex([0, "smug"], [a(6, 4), "grin"], [a(6, 8), "proud"]),
   walk: [[a(6, 0) - 0.1, -1.4, 0.62], [a(6, 9) + 0.2, 0.6, 0.62]], handF: swing(a(6, 0), a(6, 9), "f", 0.6), handB: swing(a(6, 0) + 0.3, a(6, 9), "b", 0.6) };
@@ -232,6 +249,12 @@ const N14 = [0, 1, 2].map((i): Actor => ({ pos: [0, 0, -0.62], seed: 4 + i, look
   expr: ex([0, "stern"], [a(8, 3) + i * 0.2, "nervous"], [a(8, 8), "holdlaugh"], [a(8, 12) + i * 0.15, i === 1 ? "laugh" : "grin"]),
   walk: [[a(8, 0) - 0.1, -3.6 + i * 1.15, -0.62], [END, -1.0 + i * 1.15, -0.62]], handF: swing(a(8, 0), END, "f", 0.6, i * 0.15), handB: swing(a(8, 0) + 0.3, END, "b", 0.6, i * 0.15) }));
 
+// ---- 15. подпишись и ставь лайк
+const CLICK = a(9, 0) + 0.3, LIKE = a(9, 3);
+const K15: Actor = { pos: [-0.5, 0, 0.0], seed: 1, look: KOCH, expr: ex([0, "grin"], [a(9, 0), "proud"], [a(9, 3), "laugh"], [a(9, 5), "grin"], [a(9, 9), "smug"], [a(9, 12), "laugh"]),
+  talk: [[a(9, 0), a(9, 12) + 0.4]], handF: up(a(9, 0), a(9, 4), "f", 0.36, HEAD_Z + 0.3) };
+const N15: Actor = { pos: [0.55, 0, -0.15], seed: 5, look: NOR[1], expr: ex([0, "smug"], [a(9, 2), "grin"], [a(9, 4), "laugh"], [a(9, 9), "proud"]), handB: up(a(9, 3), a(9, 8), "b", 0.36) };
+
 // ===================================================================== всплывашки
 const Say: React.FC<{ t: number; until?: number; p: V3; text: string; w?: number; bg?: string; fg?: string; sz?: number }> = ({ t, until, p, text, w = 0.95, bg = WHT, fg = INK, sz = 60 }) =>
   <Pop at={t} until={until} p={p} amt={0.5}><Bubble p={[0, 0, 0]} text={text} w={w} h={0.22} sz={sz} bg={bg} fg={fg} /></Pop>;
@@ -252,6 +275,10 @@ const Score: React.FC<{ p: V3; keys: [number, string, string, string][] }> = ({ 
   {[-0.85, 0.85].map((x) => <Box key={x} p={[x, -1.0, -0.05]} s={[0.08, 2.1, 0.08]} c="#5a606b" />)}
   <Flip p={[0, 0, 0]} w={1.6} h={0.5} keys={keys} sz={150} />
 </group>);
+
+const SubBtn: React.FC<{ t: number }> = ({ t }) => { const s = useSec(), on = s >= t; return <group scale={on ? bonkAt(s, t, 0.2) : 1}><Box p={[0, 0, -0.02]} s={[1.14, 0.28, 0.03]} c={WHT} /><Sign p={[0, 0, 0]} w={1.08} h={0.23} text={on ? "SUBSCRIBED ✓" : "SUBSCRIBE"} bg={on ? "#5a606b" : "#e62e2e"} fg={WHT} glow={0.9} sz={on ? 60 : 72} /></group>; };
+const LikeBtn: React.FC<{ t: number }> = ({ t }) => { const s = useSec(), b = s >= t ? bonkAt(s, t, 0.4) : 1; return <group scale={b}><Box p={[0, 0, -0.02]} s={[0.66, 0.28, 0.03]} c={WHT} /><Sign p={[0, 0, 0]} w={0.6} h={0.23} text="♥ LIKE" bg={s >= t ? "#ff3b6b" : "#9aa3ad"} fg={WHT} glow={0.9} sz={118} /></group>; };
+const Hearts: React.FC<{ t: number }> = ({ t }) => { const s = useSec() - t; if (s < 0) return null; return <>{Array.from({ length: 9 }, (_, i) => { const q = s * 0.7 - i * 0.16; if (q < 0 || q > 1.1) return null; return <group key={i} position={[Math.sin(i * 2.4 + q * 5) * 0.14, q * 0.75, 0]} scale={0.6 + (i % 3) * 0.25}>{[-1, 1].map((k) => <mesh key={k} position={[k * 0.028, 0.02, 0]}><sphereGeometry args={[0.04, 12, 10]} /><meshBasicMaterial color="#ff3b6b" /></mesh>)}<mesh position={[0, -0.022, 0]} rotation={[0, 0, Math.PI]}><coneGeometry args={[0.062, 0.09, 12]} /><meshBasicMaterial color="#ff3b6b" /></mesh></group>; })}</>; };
 
 // ===================================================================== шоты
 const start = (p: number) => Math.max(0, at(p, 0) - 0.1);
@@ -298,8 +325,8 @@ const SHOTS: Shot[] = [
     <Pop at={a(4, 6)} p={[0.2, 2.3, -0.2]} amt={0.6}><Sign p={[0, 0, 0]} w={0.3} h={0.38} text="?" bg={YEL} fg={RED} glow={0.6} sz={420} /></Pop></Snow> },
   // 8. «Try running on ice in sneakers. Your foot slides back.»
   { t: start(5), cam: [[0.3, 1.35, 2.5], [0.0, 1.3, 2.2], [-0.3, 1.0, -0.6], [-0.3, 1.0, -0.6], 70, 68], body: <Rink>
-    {D([R8])}<Pow t={a(5, 4)} p={[-0.25, 2.05, -0.1]} text="SNEAKERS" w={0.7} until={a(5, 9) + 1} bg={ORG} fg={WHT} sz={70} />
-    <Arrow t={a(5, 8)} p={[-0.3, 0.25, 0.4]} rz={Math.PI} text="SLIDES BACK" /></Rink> },
+    {D([R8])}<Pow t={a(5, 4)} p={[-0.25, 2.0, -0.1]} text="SNEAKERS" w={0.8} until={a(5, 9) + 1} bg={ORG} fg={WHT} sz={90} /><Arrow t={a(5, 5)} until={a(5, 8)} p={[0.35, 0.3, 0.1]} rz={Math.PI * 0.85} c={ORG} />
+    <Arrow t={a(5, 8)} p={[-0.95, 0.75, 0.2]} rz={Math.PI} text="SLIDES BACK" /></Rink> },
   // 9. «But a skater pushes to the side, so the ice can't slip away.»
   { t: start(5) + (a(5, 10) - start(5)) - 0.1, cam: [[-0.2, 1.4, 2.7], [0.3, 1.35, 2.4], [0, 1.0, -0.5], [0.2, 1.0, -0.5], 72, 70], body: <Rink>
     {D([R9, R9b])}
@@ -330,6 +357,12 @@ const SHOTS: Shot[] = [
     <Pow t={a(8, 1)} p={[-0.6, 2.2, 0]} text="DIDN'T WORK" w={0.8} until={a(8, 3)} bg={INK} fg={YEL} sz={70} />
     <Pop at={a(8, 14)} p={[0.4, 2.35, -0.3]} amt={0.6}><Bubble p={[0, 0, 0]} text="ICE RINK ✓" w={0.8} sz={80} bg={BLU} fg={WHT} /></Pop>
     <Confetti t={a(8, 14)} p={[0, 2.6, 0]} n={50} /></Snow> },
+  // 15. «Subscribe and hit like! I've got a lot more interesting stuff for you.»
+  { t: start(9), bg: SKY, cam: [[0.3, 1.5, 2.6], [0, 1.45, 2.3], [0, 1.3, -0.3], [0, 1.3, -0.3], 72, 70], body: <Snow finish banner="THANKS FOR WATCHING">
+    <Skier a={K15} mode="classic" c={YEL} /><Skier a={N15} mode="classic" />
+    <Pop at={a(9, 0) - 0.05} p={[0, 2.12, 0.35]} amt={0.4}><SubBtn t={CLICK} /></Pop><Pop at={a(9, 2)} p={[0, 1.78, 0.35]} amt={0.4}><LikeBtn t={LIKE} /></Pop>
+    <group position={[0.15, 1.85, 0.45]}><Hearts t={LIKE} /></group><Cursor t={CLICK} p={[0.38, 2.02, 0.45]} />
+    <Confetti t={CLICK} p={[0, 2.6, 0]} n={60} w={1.2} loop /></Snow> },
 ];
 
 // ===================================================================== субтитры

@@ -1,6 +1,7 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
-export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean; cap?: string };
+export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean; cap?: string;
+  shoe?: "boot" | "sneaker" | "skate"; shoeC?: string; poles?: boolean };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
@@ -67,11 +68,41 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   // ноги
   for (const s of [1, -1]) {
     limb(B(s * W * 0.2, 0.05), [s * 0.08, 0.03], s * 0.04);
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(X(s * 0.08 + 0.015), Y(0.022), 0.05 * K, 0.026 * K, 0, 0, Math.PI * 2); ctx.fill();
+    const fx = s * 0.08 + 0.015;
+    if (!look.shoe) { ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(X(fx), Y(0.022), 0.05 * K, 0.026 * K, 0, 0, Math.PI * 2); ctx.fill(); continue; }
+    const sc = look.shoeC ?? "#d64545";
+    if (look.shoe === "sneaker") {        // кроссовок: белый верх, цветная полоска, серая подошва
+      ctx.fillStyle = "#9aa3ad"; ctx.beginPath(); ctx.roundRect(X(fx - 0.065), Y(0.018), 0.135 * K, 0.018 * K, 0.008 * K); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.strokeStyle = INK; ctx.lineWidth = 0.012 * K;
+      ctx.beginPath(); ctx.moveTo(X(fx - 0.06), Y(0.018)); ctx.lineTo(X(fx - 0.055), Y(0.07)); ctx.quadraticCurveTo(X(fx - 0.01), Y(0.085), X(fx + 0.02), Y(0.05));
+      ctx.quadraticCurveTo(X(fx + 0.07), Y(0.045), X(fx + 0.07), Y(0.018)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = sc; ctx.lineWidth = 0.014 * K; ctx.beginPath(); ctx.moveTo(X(fx - 0.04), Y(0.035)); ctx.quadraticCurveTo(X(fx), Y(0.055), X(fx + 0.04), Y(0.035)); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 0.008 * K; ctx.beginPath(); ctx.moveTo(X(fx - 0.03), Y(0.068)); ctx.lineTo(X(fx), Y(0.062)); ctx.stroke();
+    } else {                               // лыжный/хоккейный ботинок: высокий, с застёжками
+      const by = look.shoe === "skate" ? 0.035 : 0.004;
+      ctx.fillStyle = sc; ctx.strokeStyle = INK; ctx.lineWidth = 0.013 * K;
+      ctx.beginPath(); ctx.moveTo(X(fx - 0.05), Y(by)); ctx.lineTo(X(fx - 0.045), Y(by + 0.11)); ctx.lineTo(X(fx + 0.02), Y(by + 0.11));
+      ctx.lineTo(X(fx + 0.025), Y(by + 0.055)); ctx.quadraticCurveTo(X(fx + 0.075), Y(by + 0.05), X(fx + 0.075), Y(by)); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#2a2d33"; ctx.fillRect(X(fx - 0.055), Y(by + 0.012), 0.135 * K, 0.012 * K);
+      ctx.strokeStyle = "#e8eef5"; ctx.lineWidth = 0.008 * K; for (const yy of [0.075, 0.045]) { ctx.beginPath(); ctx.moveTo(X(fx - 0.04), Y(by + yy)); ctx.lineTo(X(fx + 0.01), Y(by + yy)); ctx.stroke(); }
+      if (look.shoe === "skate") {          // лезвие конька
+        ctx.strokeStyle = "#9aa3ad"; ctx.lineWidth = 0.01 * K; for (const xx of [-0.03, 0.045]) { ctx.beginPath(); ctx.moveTo(X(fx + xx), Y(by)); ctx.lineTo(X(fx + xx), Y(0.012)); ctx.stroke(); }
+        ctx.strokeStyle = "#c9ccd1"; ctx.lineWidth = 0.012 * K; ctx.beginPath(); ctx.moveTo(X(fx - 0.06), Y(0.008)); ctx.lineTo(X(fx + 0.07), Y(0.008)); ctx.quadraticCurveTo(X(fx + 0.09), Y(0.01), X(fx + 0.085), Y(0.025)); ctx.stroke();
+      }
+    }
   }
+  // лыжная палка: от кулака вниз к снегу, с кольцом и ремешком
+  const pole = (h: [number, number], out: number) => {
+    const top: [number, number] = [h[0] - out * 0.01, h[1] + 0.09], tip: [number, number] = [h[0] + out * 0.09, Math.max(-0.02, h[1] - 1.05)];
+    const L = (a: [number, number], b: [number, number], w: number, c: string) => { ctx.strokeStyle = c; ctx.lineWidth = w * K; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); };
+    L(top, tip, 0.03, INK); L(top, tip, 0.014, "#c9ccd1");
+    const k = (y: number): [number, number] => [top[0] + (tip[0] - top[0]) * y, top[1] + (tip[1] - top[1]) * y];
+    L(top, k(0.16), 0.034, INK); L(top, k(0.16), 0.02, look.shoeC ?? "#d64545");
+    const b = k(0.9); ctx.strokeStyle = INK; ctx.lineWidth = 0.01 * K; ctx.fillStyle = "#ffd23f"; ctx.beginPath(); ctx.ellipse(X(b[0]), Y(b[1]), 0.04 * K, 0.012 * K, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  };
   const shB = B(W * 0.44, bh * 0.7), shF = B(-W * 0.44, bh * 0.7);
   const hB = p.handB ?? [W * 0.75, HIP + 0.06], hF = p.handF ?? [-W * 0.75, HIP + 0.06];
-  limb(shB, hB, p.bendB ?? -0.12); hand(hB);
+  limb(shB, hB, p.bendB ?? -0.12); if (look.poles) pole(hB, 1); hand(hB);
   // тело
   ctx.save();
   const o = B(0, 0); ctx.translate(X(o[0]), Y(o[1])); ctx.rotate(lean);
@@ -204,5 +235,5 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     ctx.fillStyle = p.mug; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h * 0.6, w, h, 0.02 * K); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#5a3018"; ctx.beginPath(); ctx.ellipse(x, y - h * 0.56, w * 0.42, h * 0.11, 0, 0, Math.PI * 2); ctx.fill();
   }
-  limb(shF, hF, p.bendF ?? 0.12); hand(hF);
+  limb(shF, hF, p.bendF ?? 0.12); if (look.poles) pole(hF, -1); hand(hF);
 }
