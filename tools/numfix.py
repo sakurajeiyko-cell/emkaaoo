@@ -1,7 +1,7 @@
 # Сливает произнесённые числа в audio/words.json в тот вид, как они написаны в voice_display.txt (точное время субтитров-цифр).
 #   python3 tools/numfix.py   (после asr_sherpa.py, до plan.mjs)
 import json
-R = [("NINE HUNDRED MILLION DOLLARS", "$900 million"), ("A HUNDRED", "100"), ("FOUR", "4"), ("MC DONALD'S", "McDonald's"), ("MC DONALD", "McDonald's"), ("WEB SITE", "website"), ("REPAIR MAN", "repairman"), ("START UP", "startup"), ("EMILED", "emailed"), ("PHONES", "phone"),
+R = [("NINETEEN EIGHTY TWO", "1982"), ("TEN PER CENT", "10%"), ("TWO HUNDRED METERS", "200 meters"), ("NINE HUNDRED MILLION DOLLARS", "$900 million"), ("A HUNDRED", "100"), ("FOUR", "4"), ("MC DONALD'S", "McDonald's"), ("MC DONALD", "McDonald's"), ("WEB SITE", "website"), ("REPAIR MAN", "repairman"), ("START UP", "startup"), ("EMILED", "emailed"), ("PHONES", "phone"),
      ("NINETEEN EIGHTY FIVE", "1985"), ("A DOLLAR FIFTY", "$1.50"), ("DOLLAR FIFTY", "$1.50"), ("FOUR SIXTY", "$4.60"), ("TO DAY", "today"),
      ("TWO HUNDRED MILLION", "200 million"), ("THREE HUNDRED DOLLAR", "$300"), ("FORTY", "40"), ("KOSGO", "Costco"), ("COSCO", "Costco"), ("COSGO", "Costco")]
 w = json.load(open("audio/words.json")); i = 0; out = []

@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1748,
+ "total": 1758,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -16,1290 +16,1306 @@
  },
  "groups": [
   {
-   "text": "There's one machine",
+   "text": "In 1982,",
    "start": 0,
-   "end": 24,
+   "end": 40,
    "words": [
     {
-     "text": "There's",
+     "text": "In",
      "start": 0,
-     "end": 7
+     "end": 5
     },
     {
-     "text": "one",
-     "start": 7,
-     "end": 13
-    },
-    {
-     "text": "machine",
-     "start": 13,
-     "end": 24
+     "text": "1982,",
+     "start": 5,
+     "end": 40
     }
    ]
   },
   {
-   "text": "in America that",
-   "start": 24,
-   "end": 48,
+   "text": "officials tried",
+   "start": 40,
+   "end": 64,
    "words": [
     {
-     "text": "in",
-     "start": 24,
-     "end": 29
+     "text": "officials",
+     "start": 40,
+     "end": 58
     },
     {
-     "text": "America",
-     "start": 29,
-     "end": 44
-    },
-    {
-     "text": "that",
-     "start": 44,
-     "end": 48
+     "text": "tried",
+     "start": 58,
+     "end": 64
     }
    ]
   },
   {
-   "text": "breaks more than",
-   "start": 48,
-   "end": 73,
+   "text": "to ban an",
+   "start": 64,
+   "end": 79,
    "words": [
     {
-     "text": "breaks",
-     "start": 48,
-     "end": 60
-    },
-    {
-     "text": "more",
-     "start": 60,
+     "text": "to",
+     "start": 64,
      "end": 67
     },
     {
-     "text": "than",
+     "text": "ban",
      "start": 67,
-     "end": 73
+     "end": 74
+    },
+    {
+     "text": "an",
+     "start": 74,
+     "end": 79
     }
    ]
   },
   {
-   "text": "anything else.",
-   "start": 73,
-   "end": 101,
+   "text": "American skier's",
+   "start": 79,
+   "end": 108,
    "words": [
     {
-     "text": "anything",
-     "start": 73,
-     "end": 86
+     "text": "American",
+     "start": 79,
+     "end": 94
     },
     {
-     "text": "else.",
-     "start": 86,
-     "end": 101
+     "text": "skier's",
+     "start": 94,
+     "end": 108
     }
    ]
   },
   {
-   "text": "And every McDonald's",
-   "start": 101,
-   "end": 139,
+   "text": "secret weapon.",
+   "start": 108,
+   "end": 142,
    "words": [
     {
-     "text": "And",
-     "start": 101,
-     "end": 110
-    },
-    {
-     "text": "every",
-     "start": 110,
+     "text": "secret",
+     "start": 108,
      "end": 120
     },
     {
-     "text": "McDonald's",
+     "text": "weapon.",
      "start": 120,
-     "end": 139
+     "end": 142
     }
    ]
   },
   {
-   "text": "has one.",
-   "start": 139,
-   "end": 158,
+   "text": "Ice skating.",
+   "start": 142,
+   "end": 172,
    "words": [
     {
-     "text": "has",
-     "start": 139,
-     "end": 146
+     "text": "Ice",
+     "start": 142,
+     "end": 151
     },
     {
-     "text": "one.",
-     "start": 146,
-     "end": 158
+     "text": "skating.",
+     "start": 151,
+     "end": 172
     }
    ]
   },
   {
-   "text": "Imagine it's 100",
-   "start": 158,
-   "end": 197,
+   "text": "Imagine you're Bill",
+   "start": 172,
+   "end": 206,
    "words": [
     {
      "text": "Imagine",
-     "start": 158,
-     "end": 178
+     "start": 172,
+     "end": 191
     },
     {
-     "text": "it's",
-     "start": 178,
-     "end": 185
-    },
-    {
-     "text": "100",
-     "start": 185,
+     "text": "you're",
+     "start": 191,
      "end": 197
-    }
-   ]
-  },
-  {
-   "text": "degrees out.",
-   "start": 197,
-   "end": 221,
-   "words": [
+    },
     {
-     "text": "degrees",
+     "text": "Bill",
      "start": 197,
-     "end": 212
-    },
-    {
-     "text": "out.",
-     "start": 212,
-     "end": 221
+     "end": 206
     }
    ]
   },
   {
-   "text": "You walk into",
-   "start": 221,
-   "end": 242,
+   "text": "Koch from Vermont.",
+   "start": 206,
+   "end": 239,
    "words": [
     {
-     "text": "You",
-     "start": 221,
-     "end": 228
+     "text": "Koch",
+     "start": 206,
+     "end": 215
     },
     {
-     "text": "walk",
-     "start": 228,
-     "end": 236
+     "text": "from",
+     "start": 215,
+     "end": 220
     },
     {
-     "text": "into",
-     "start": 236,
-     "end": 242
+     "text": "Vermont.",
+     "start": 220,
+     "end": 239
     }
    ]
   },
   {
-   "text": "McDonald's and ask",
-   "start": 242,
-   "end": 274,
+   "text": "And cross-country",
+   "start": 239,
+   "end": 270,
    "words": [
     {
-     "text": "McDonald's",
-     "start": 242,
-     "end": 262
+     "text": "And",
+     "start": 239,
+     "end": 246
     },
     {
-     "text": "and",
-     "start": 262,
-     "end": 266
-    },
-    {
-     "text": "ask",
-     "start": 266,
-     "end": 274
+     "text": "cross-country",
+     "start": 246,
+     "end": 270
     }
    ]
   },
   {
-   "text": "for ice cream.",
-   "start": 274,
-   "end": 298,
+   "text": "skiing is sacred",
+   "start": 270,
+   "end": 301,
    "words": [
     {
-     "text": "for",
-     "start": 274,
-     "end": 278
+     "text": "skiing",
+     "start": 270,
+     "end": 283
     },
     {
-     "text": "ice",
-     "start": 278,
-     "end": 286
+     "text": "is",
+     "start": 283,
+     "end": 289
     },
     {
-     "text": "cream.",
-     "start": 286,
-     "end": 298
+     "text": "sacred",
+     "start": 289,
+     "end": 301
     }
    ]
   },
   {
-   "text": "The cashier doesn't",
-   "start": 298,
-   "end": 335,
+   "text": "to Scandinavians.",
+   "start": 301,
+   "end": 338,
    "words": [
     {
-     "text": "The",
-     "start": 298,
+     "text": "to",
+     "start": 301,
      "end": 305
     },
     {
-     "text": "cashier",
+     "text": "Scandinavians.",
      "start": 305,
-     "end": 323
-    },
-    {
-     "text": "doesn't",
-     "start": 323,
-     "end": 335
+     "end": 338
     }
    ]
   },
   {
-   "text": "even look up.",
-   "start": 335,
-   "end": 356,
+   "text": "Norwegians are basically",
+   "start": 338,
+   "end": 379,
    "words": [
     {
-     "text": "even",
-     "start": 335,
-     "end": 341
+     "text": "Norwegians",
+     "start": 338,
+     "end": 359
     },
     {
-     "text": "look",
-     "start": 341,
-     "end": 349
+     "text": "are",
+     "start": 359,
+     "end": 364
     },
     {
-     "text": "up.",
-     "start": 349,
-     "end": 356
+     "text": "basically",
+     "start": 364,
+     "end": 379
     }
    ]
   },
   {
-   "text": "Machine's broken.",
-   "start": 356,
-   "end": 394,
+   "text": "born on skis.",
+   "start": 379,
+   "end": 413,
    "words": [
     {
-     "text": "Machine's",
-     "start": 356,
-     "end": 374
+     "text": "born",
+     "start": 379,
+     "end": 389
     },
     {
-     "text": "broken.",
-     "start": 374,
+     "text": "on",
+     "start": 389,
      "end": 394
-    }
-   ]
-  },
-  {
-   "text": "Next McDonald's.",
-   "start": 394,
-   "end": 430,
-   "words": [
-    {
-     "text": "Next",
-     "start": 394,
-     "end": 403
     },
     {
-     "text": "McDonald's.",
-     "start": 403,
-     "end": 430
+     "text": "skis.",
+     "start": 394,
+     "end": 413
     }
    ]
   },
   {
-   "text": "Broken.",
-   "start": 430,
+   "text": "For a hundred",
+   "start": 413,
+   "end": 439,
+   "words": [
+    {
+     "text": "For",
+     "start": 413,
+     "end": 422
+    },
+    {
+     "text": "a",
+     "start": 422,
+     "end": 430
+    },
+    {
+     "text": "hundred",
+     "start": 430,
+     "end": 439
+    }
+   ]
+  },
+  {
+   "text": "years,",
+   "start": 439,
    "end": 451,
    "words": [
     {
-     "text": "Broken.",
-     "start": 430,
+     "text": "years,",
+     "start": 439,
      "end": 451
     }
    ]
   },
   {
-   "text": "The third one.",
+   "text": "everyone skis the",
    "start": 451,
    "end": 485,
    "words": [
     {
-     "text": "The",
+     "text": "everyone",
      "start": 451,
-     "end": 460
+     "end": 466
     },
     {
-     "text": "third",
-     "start": 460,
-     "end": 472
+     "text": "skis",
+     "start": 466,
+     "end": 480
     },
     {
-     "text": "one.",
-     "start": 472,
+     "text": "the",
+     "start": 480,
      "end": 485
     }
    ]
   },
   {
-   "text": "Broken.",
+   "text": "same way.",
    "start": 485,
-   "end": 508,
+   "end": 504,
    "words": [
     {
-     "text": "Broken.",
+     "text": "same",
      "start": 485,
-     "end": 508
+     "end": 494
+    },
+    {
+     "text": "way.",
+     "start": 494,
+     "end": 504
     }
    ]
   },
   {
-   "text": "There's even a",
-   "start": 508,
-   "end": 531,
+   "text": "Skis parallel.",
+   "start": 504,
+   "end": 546,
    "words": [
     {
-     "text": "There's",
-     "start": 508,
-     "end": 520
+     "text": "Skis",
+     "start": 504,
+     "end": 522
     },
     {
-     "text": "even",
-     "start": 520,
-     "end": 527
-    },
-    {
-     "text": "a",
-     "start": 527,
-     "end": 531
+     "text": "parallel.",
+     "start": 522,
+     "end": 546
     }
    ]
   },
   {
-   "text": "website with a",
-   "start": 531,
-   "end": 556,
+   "text": "Step,",
+   "start": 546,
+   "end": 564,
    "words": [
     {
-     "text": "website",
-     "start": 531,
-     "end": 549
-    },
-    {
-     "text": "with",
-     "start": 549,
-     "end": 553
-    },
-    {
-     "text": "a",
-     "start": 553,
-     "end": 556
+     "text": "Step,",
+     "start": 546,
+     "end": 564
     }
    ]
   },
   {
-   "text": "live map of",
-   "start": 556,
-   "end": 580,
+   "text": "step,",
+   "start": 564,
+   "end": 581,
    "words": [
     {
-     "text": "live",
-     "start": 556,
-     "end": 567
-    },
-    {
-     "text": "map",
-     "start": 567,
-     "end": 575
-    },
-    {
-     "text": "of",
-     "start": 575,
-     "end": 580
+     "text": "step,",
+     "start": 564,
+     "end": 581
     }
    ]
   },
   {
-   "text": "every broken machine",
-   "start": 580,
-   "end": 611,
+   "text": "step.",
+   "start": 581,
+   "end": 600,
    "words": [
     {
-     "text": "every",
-     "start": 580,
-     "end": 589
-    },
-    {
-     "text": "broken",
-     "start": 589,
-     "end": 599
-    },
-    {
-     "text": "machine",
-     "start": 599,
-     "end": 611
+     "text": "step.",
+     "start": 581,
+     "end": 600
     }
    ]
   },
   {
-   "text": "in the country.",
-   "start": 611,
-   "end": 638,
+   "text": "But you point",
+   "start": 600,
+   "end": 624,
+   "words": [
+    {
+     "text": "But",
+     "start": 600,
+     "end": 608
+    },
+    {
+     "text": "you",
+     "start": 608,
+     "end": 617
+    },
+    {
+     "text": "point",
+     "start": 617,
+     "end": 624
+    }
+   ]
+  },
+  {
+   "text": "your skis out",
+   "start": 624,
+   "end": 645,
+   "words": [
+    {
+     "text": "your",
+     "start": 624,
+     "end": 630
+    },
+    {
+     "text": "skis",
+     "start": 630,
+     "end": 641
+    },
+    {
+     "text": "out",
+     "start": 641,
+     "end": 645
+    }
+   ]
+  },
+  {
+   "text": "in a V",
+   "start": 645,
+   "end": 661,
    "words": [
     {
      "text": "in",
-     "start": 611,
-     "end": 614
+     "start": 645,
+     "end": 648
     },
     {
-     "text": "the",
-     "start": 614,
-     "end": 619
+     "text": "a",
+     "start": 648,
+     "end": 653
     },
     {
-     "text": "country.",
-     "start": 619,
-     "end": 638
+     "text": "V",
+     "start": 653,
+     "end": 661
     }
    ]
   },
   {
-   "text": "So how do",
-   "start": 638,
-   "end": 659,
+   "text": "and push sideways,",
+   "start": 661,
+   "end": 693,
    "words": [
     {
-     "text": "So",
-     "start": 638,
-     "end": 649
+     "text": "and",
+     "start": 661,
+     "end": 666
     },
     {
-     "text": "how",
-     "start": 649,
-     "end": 655
+     "text": "push",
+     "start": 666,
+     "end": 675
     },
     {
-     "text": "do",
-     "start": 655,
-     "end": 659
+     "text": "sideways,",
+     "start": 675,
+     "end": 693
     }
    ]
   },
   {
-   "text": "you break ice",
-   "start": 659,
-   "end": 680,
+   "text": "like a hockey",
+   "start": 693,
+   "end": 714,
    "words": [
     {
-     "text": "you",
-     "start": 659,
-     "end": 664
+     "text": "like",
+     "start": 693,
+     "end": 698
     },
     {
-     "text": "break",
-     "start": 664,
-     "end": 671
+     "text": "a",
+     "start": 698,
+     "end": 703
     },
     {
-     "text": "ice",
-     "start": 671,
-     "end": 680
+     "text": "hockey",
+     "start": 703,
+     "end": 714
     }
    ]
   },
   {
-   "text": "cream this often?",
-   "start": 680,
-   "end": 712,
+   "text": "player.",
+   "start": 714,
+   "end": 728,
    "words": [
     {
-     "text": "cream",
-     "start": 680,
-     "end": 688
-    },
-    {
-     "text": "this",
-     "start": 688,
-     "end": 694
-    },
-    {
-     "text": "often?",
-     "start": 694,
-     "end": 712
+     "text": "player.",
+     "start": 714,
+     "end": 728
     }
    ]
   },
   {
-   "text": "Every night,",
-   "start": 712,
-   "end": 731,
-   "words": [
-    {
-     "text": "Every",
-     "start": 712,
-     "end": 724
-    },
-    {
-     "text": "night,",
-     "start": 724,
-     "end": 731
-    }
-   ]
-  },
-  {
-   "text": "the machine heats",
-   "start": 731,
+   "text": "The Norwegian next",
+   "start": 728,
    "end": 760,
    "words": [
     {
-     "text": "the",
-     "start": 731,
-     "end": 739
+     "text": "The",
+     "start": 728,
+     "end": 737
     },
     {
-     "text": "machine",
-     "start": 739,
-     "end": 752
+     "text": "Norwegian",
+     "start": 737,
+     "end": 755
     },
     {
-     "text": "heats",
-     "start": 752,
+     "text": "next",
+     "start": 755,
      "end": 760
     }
    ]
   },
   {
-   "text": "itself up to",
+   "text": "to you:",
    "start": 760,
-   "end": 779,
+   "end": 775,
    "words": [
     {
-     "text": "itself",
+     "text": "to",
      "start": 760,
-     "end": 771
+     "end": 765
     },
     {
-     "text": "up",
-     "start": 771,
-     "end": 776
-    },
-    {
-     "text": "to",
-     "start": 776,
-     "end": 779
+     "text": "you:",
+     "start": 765,
+     "end": 775
     }
    ]
   },
   {
-   "text": "kill bacteria.",
-   "start": 779,
-   "end": 809,
+   "text": "Did he confuse",
+   "start": 775,
+   "end": 804,
    "words": [
     {
-     "text": "kill",
-     "start": 779,
-     "end": 785
+     "text": "Did",
+     "start": 775,
+     "end": 783
     },
     {
-     "text": "bacteria.",
-     "start": 785,
+     "text": "he",
+     "start": 783,
+     "end": 789
+    },
+    {
+     "text": "confuse",
+     "start": 789,
+     "end": 804
+    }
+   ]
+  },
+  {
+   "text": "this with an",
+   "start": 804,
+   "end": 817,
+   "words": [
+    {
+     "text": "this",
+     "start": 804,
      "end": 809
-    }
-   ]
-  },
-  {
-   "text": "That takes up",
-   "start": 809,
-   "end": 830,
-   "words": [
+    },
     {
-     "text": "That",
+     "text": "with",
      "start": 809,
+     "end": 812
+    },
+    {
+     "text": "an",
+     "start": 812,
      "end": 817
-    },
-    {
-     "text": "takes",
-     "start": 817,
-     "end": 825
-    },
-    {
-     "text": "up",
-     "start": 825,
-     "end": 830
     }
    ]
   },
   {
-   "text": "to 4 hours.",
-   "start": 830,
-   "end": 857,
+   "text": "ice rink?",
+   "start": 817,
+   "end": 837,
    "words": [
     {
-     "text": "to",
-     "start": 830,
-     "end": 835
+     "text": "ice",
+     "start": 817,
+     "end": 824
     },
     {
-     "text": "4",
-     "start": 835,
-     "end": 843
-    },
-    {
-     "text": "hours.",
-     "start": 843,
-     "end": 857
+     "text": "rink?",
+     "start": 824,
+     "end": 837
     }
    ]
   },
   {
-   "text": "And if anything",
-   "start": 857,
-   "end": 883,
+   "text": "And you pass",
+   "start": 837,
+   "end": 861,
    "words": [
     {
      "text": "And",
-     "start": 857,
-     "end": 865
+     "start": 837,
+     "end": 843
     },
     {
-     "text": "if",
-     "start": 865,
-     "end": 871
+     "text": "you",
+     "start": 843,
+     "end": 851
     },
     {
-     "text": "anything",
-     "start": 871,
+     "text": "pass",
+     "start": 851,
+     "end": 861
+    }
+   ]
+  },
+  {
+   "text": "all of them.",
+   "start": 861,
+   "end": 883,
+   "words": [
+    {
+     "text": "all",
+     "start": 861,
+     "end": 869
+    },
+    {
+     "text": "of",
+     "start": 869,
+     "end": 873
+    },
+    {
+     "text": "them.",
+     "start": 873,
      "end": 883
     }
    ]
   },
   {
-   "text": "goes wrong,",
+   "text": "How is that",
    "start": 883,
-   "end": 904,
+   "end": 902,
    "words": [
     {
-     "text": "goes",
+     "text": "How",
      "start": 883,
-     "end": 892
-    },
-    {
-     "text": "wrong,",
-     "start": 892,
-     "end": 904
-    }
-   ]
-  },
-  {
-   "text": "it just locks",
-   "start": 904,
-   "end": 928,
-   "words": [
-    {
-     "text": "it",
-     "start": 904,
-     "end": 910
-    },
-    {
-     "text": "just",
-     "start": 910,
-     "end": 917
-    },
-    {
-     "text": "locks",
-     "start": 917,
-     "end": 928
-    }
-   ]
-  },
-  {
-   "text": "itself.",
-   "start": 928,
-   "end": 947,
-   "words": [
-    {
-     "text": "itself.",
-     "start": 928,
-     "end": 947
-    }
-   ]
-  },
-  {
-   "text": "It's like your",
-   "start": 947,
-   "end": 967,
-   "words": [
-    {
-     "text": "It's",
-     "start": 947,
-     "end": 957
-    },
-    {
-     "text": "like",
-     "start": 957,
-     "end": 962
-    },
-    {
-     "text": "your",
-     "start": 962,
-     "end": 967
-    }
-   ]
-  },
-  {
-   "text": "phone sometimes",
-   "start": 967,
-   "end": 992,
-   "words": [
-    {
-     "text": "phone",
-     "start": 967,
-     "end": 979
-    },
-    {
-     "text": "sometimes",
-     "start": 979,
-     "end": 992
-    }
-   ]
-  },
-  {
-   "text": "won't turn on",
-   "start": 992,
-   "end": 1012,
-   "words": [
-    {
-     "text": "won't",
-     "start": 992,
-     "end": 1000
-    },
-    {
-     "text": "turn",
-     "start": 1000,
-     "end": 1006
-    },
-    {
-     "text": "on",
-     "start": 1006,
-     "end": 1012
-    }
-   ]
-  },
-  {
-   "text": "after charging,",
-   "start": 1012,
-   "end": 1034,
-   "words": [
-    {
-     "text": "after",
-     "start": 1012,
-     "end": 1019
-    },
-    {
-     "text": "charging,",
-     "start": 1019,
-     "end": 1034
-    }
-   ]
-  },
-  {
-   "text": "and only one",
-   "start": 1034,
-   "end": 1063,
-   "words": [
-    {
-     "text": "and",
-     "start": 1034,
-     "end": 1044
-    },
-    {
-     "text": "only",
-     "start": 1044,
-     "end": 1053
-    },
-    {
-     "text": "one",
-     "start": 1053,
-     "end": 1063
-    }
-   ]
-  },
-  {
-   "text": "repairman is allowed",
-   "start": 1063,
-   "end": 1094,
-   "words": [
-    {
-     "text": "repairman",
-     "start": 1063,
-     "end": 1081
+     "end": 891
     },
     {
      "text": "is",
-     "start": 1081,
-     "end": 1085
+     "start": 891,
+     "end": 896
     },
-    {
-     "text": "allowed",
-     "start": 1085,
-     "end": 1094
-    }
-   ]
-  },
-  {
-   "text": "to fix it.",
-   "start": 1094,
-   "end": 1116,
-   "words": [
-    {
-     "text": "to",
-     "start": 1094,
-     "end": 1097
-    },
-    {
-     "text": "fix",
-     "start": 1097,
-     "end": 1108
-    },
-    {
-     "text": "it.",
-     "start": 1108,
-     "end": 1116
-    }
-   ]
-  },
-  {
-   "text": "For a fee.",
-   "start": 1116,
-   "end": 1146,
-   "words": [
-    {
-     "text": "For",
-     "start": 1116,
-     "end": 1123
-    },
-    {
-     "text": "a",
-     "start": 1123,
-     "end": 1128
-    },
-    {
-     "text": "fee.",
-     "start": 1128,
-     "end": 1146
-    }
-   ]
-  },
-  {
-   "text": "Two engineers built",
-   "start": 1146,
-   "end": 1182,
-   "words": [
-    {
-     "text": "Two",
-     "start": 1146,
-     "end": 1155
-    },
-    {
-     "text": "engineers",
-     "start": 1155,
-     "end": 1176
-    },
-    {
-     "text": "built",
-     "start": 1176,
-     "end": 1182
-    }
-   ]
-  },
-  {
-   "text": "a tiny box",
-   "start": 1182,
-   "end": 1205,
-   "words": [
-    {
-     "text": "a",
-     "start": 1182,
-     "end": 1185
-    },
-    {
-     "text": "tiny",
-     "start": 1185,
-     "end": 1195
-    },
-    {
-     "text": "box",
-     "start": 1195,
-     "end": 1205
-    }
-   ]
-  },
-  {
-   "text": "that showed exactly",
-   "start": 1205,
-   "end": 1231,
-   "words": [
     {
      "text": "that",
-     "start": 1205,
-     "end": 1208
-    },
-    {
-     "text": "showed",
-     "start": 1208,
-     "end": 1217
-    },
-    {
-     "text": "exactly",
-     "start": 1217,
-     "end": 1231
+     "start": 896,
+     "end": 902
     }
    ]
   },
   {
-   "text": "what was wrong.",
-   "start": 1231,
+   "text": "possible?",
+   "start": 902,
+   "end": 926,
+   "words": [
+    {
+     "text": "possible?",
+     "start": 902,
+     "end": 926
+    }
+   ]
+  },
+  {
+   "text": "Try running on",
+   "start": 926,
+   "end": 953,
+   "words": [
+    {
+     "text": "Try",
+     "start": 926,
+     "end": 937
+    },
+    {
+     "text": "running",
+     "start": 937,
+     "end": 948
+    },
+    {
+     "text": "on",
+     "start": 948,
+     "end": 953
+    }
+   ]
+  },
+  {
+   "text": "ice in sneakers.",
+   "start": 953,
+   "end": 983,
+   "words": [
+    {
+     "text": "ice",
+     "start": 953,
+     "end": 958
+    },
+    {
+     "text": "in",
+     "start": 958,
+     "end": 963
+    },
+    {
+     "text": "sneakers.",
+     "start": 963,
+     "end": 983
+    }
+   ]
+  },
+  {
+   "text": "Your foot slides",
+   "start": 983,
+   "end": 1014,
+   "words": [
+    {
+     "text": "Your",
+     "start": 983,
+     "end": 989
+    },
+    {
+     "text": "foot",
+     "start": 989,
+     "end": 997
+    },
+    {
+     "text": "slides",
+     "start": 997,
+     "end": 1014
+    }
+   ]
+  },
+  {
+   "text": "back.",
+   "start": 1014,
+   "end": 1022,
+   "words": [
+    {
+     "text": "back.",
+     "start": 1014,
+     "end": 1022
+    }
+   ]
+  },
+  {
+   "text": "But a skater",
+   "start": 1022,
+   "end": 1050,
+   "words": [
+    {
+     "text": "But",
+     "start": 1022,
+     "end": 1031
+    },
+    {
+     "text": "a",
+     "start": 1031,
+     "end": 1037
+    },
+    {
+     "text": "skater",
+     "start": 1037,
+     "end": 1050
+    }
+   ]
+  },
+  {
+   "text": "pushes to the",
+   "start": 1050,
+   "end": 1073,
+   "words": [
+    {
+     "text": "pushes",
+     "start": 1050,
+     "end": 1063
+    },
+    {
+     "text": "to",
+     "start": 1063,
+     "end": 1067
+    },
+    {
+     "text": "the",
+     "start": 1067,
+     "end": 1073
+    }
+   ]
+  },
+  {
+   "text": "side,",
+   "start": 1073,
+   "end": 1082,
+   "words": [
+    {
+     "text": "side,",
+     "start": 1073,
+     "end": 1082
+    }
+   ]
+  },
+  {
+   "text": "so the ice",
+   "start": 1082,
+   "end": 1100,
+   "words": [
+    {
+     "text": "so",
+     "start": 1082,
+     "end": 1087
+    },
+    {
+     "text": "the",
+     "start": 1087,
+     "end": 1092
+    },
+    {
+     "text": "ice",
+     "start": 1092,
+     "end": 1100
+    }
+   ]
+  },
+  {
+   "text": "can't slip away.",
+   "start": 1100,
+   "end": 1133,
+   "words": [
+    {
+     "text": "can't",
+     "start": 1100,
+     "end": 1109
+    },
+    {
+     "text": "slip",
+     "start": 1109,
+     "end": 1120
+    },
+    {
+     "text": "away.",
+     "start": 1120,
+     "end": 1133
+    }
+   ]
+  },
+  {
+   "text": "A ski on",
+   "start": 1133,
+   "end": 1157,
+   "words": [
+    {
+     "text": "A",
+     "start": 1133,
+     "end": 1140
+    },
+    {
+     "text": "ski",
+     "start": 1140,
+     "end": 1151
+    },
+    {
+     "text": "on",
+     "start": 1151,
+     "end": 1157
+    }
+   ]
+  },
+  {
+   "text": "an angle works",
+   "start": 1157,
+   "end": 1181,
+   "words": [
+    {
+     "text": "an",
+     "start": 1157,
+     "end": 1161
+    },
+    {
+     "text": "angle",
+     "start": 1161,
+     "end": 1172
+    },
+    {
+     "text": "works",
+     "start": 1172,
+     "end": 1181
+    }
+   ]
+  },
+  {
+   "text": "like a blade.",
+   "start": 1181,
+   "end": 1207,
+   "words": [
+    {
+     "text": "like",
+     "start": 1181,
+     "end": 1187
+    },
+    {
+     "text": "a",
+     "start": 1187,
+     "end": 1190
+    },
+    {
+     "text": "blade.",
+     "start": 1190,
+     "end": 1207
+    }
+   ]
+  },
+  {
+   "text": "The new stride",
+   "start": 1207,
+   "end": 1236,
+   "words": [
+    {
+     "text": "The",
+     "start": 1207,
+     "end": 1214
+    },
+    {
+     "text": "new",
+     "start": 1214,
+     "end": 1223
+    },
+    {
+     "text": "stride",
+     "start": 1223,
+     "end": 1236
+    }
+   ]
+  },
+  {
+   "text": "made Koch about",
+   "start": 1236,
    "end": 1259,
    "words": [
     {
-     "text": "what",
-     "start": 1231,
-     "end": 1237
+     "text": "made",
+     "start": 1236,
+     "end": 1244
     },
     {
-     "text": "was",
-     "start": 1237,
-     "end": 1243
+     "text": "Koch",
+     "start": 1244,
+     "end": 1251
     },
     {
-     "text": "wrong.",
-     "start": 1243,
+     "text": "about",
+     "start": 1251,
      "end": 1259
     }
    ]
   },
   {
-   "text": "Restaurant owners",
+   "text": "10% faster,",
    "start": 1259,
-   "end": 1291,
+   "end": 1295,
    "words": [
     {
-     "text": "Restaurant",
+     "text": "10%",
      "start": 1259,
      "end": 1279
     },
     {
-     "text": "owners",
+     "text": "faster,",
      "start": 1279,
-     "end": 1291
+     "end": 1295
     }
    ]
   },
   {
-   "text": "loved it.",
-   "start": 1291,
-   "end": 1310,
+   "text": "and in 1982",
+   "start": 1295,
+   "end": 1339,
    "words": [
     {
-     "text": "loved",
-     "start": 1291,
-     "end": 1302
+     "text": "and",
+     "start": 1295,
+     "end": 1301
     },
     {
-     "text": "it.",
-     "start": 1302,
-     "end": 1310
+     "text": "in",
+     "start": 1301,
+     "end": 1305
+    },
+    {
+     "text": "1982",
+     "start": 1305,
+     "end": 1339
     }
    ]
   },
   {
-   "text": "Then McDonald's",
-   "start": 1310,
-   "end": 1337,
+   "text": "he won the",
+   "start": 1339,
+   "end": 1358,
    "words": [
     {
-     "text": "Then",
-     "start": 1310,
-     "end": 1317
+     "text": "he",
+     "start": 1339,
+     "end": 1346
     },
     {
-     "text": "McDonald's",
-     "start": 1317,
-     "end": 1337
-    }
-   ]
-  },
-  {
-   "text": "emailed everyone:",
-   "start": 1337,
-   "end": 1367,
-   "words": [
-    {
-     "text": "emailed",
-     "start": 1337,
-     "end": 1350
-    },
-    {
-     "text": "everyone:",
-     "start": 1350,
-     "end": 1367
-    }
-   ]
-  },
-  {
-   "text": "Don't use it.",
-   "start": 1367,
-   "end": 1400,
-   "words": [
-    {
-     "text": "Don't",
-     "start": 1367,
-     "end": 1379
-    },
-    {
-     "text": "use",
-     "start": 1379,
-     "end": 1390
-    },
-    {
-     "text": "it.",
-     "start": 1390,
-     "end": 1400
-    }
-   ]
-  },
-  {
-   "text": "The startup sued",
-   "start": 1400,
-   "end": 1433,
-   "words": [
-    {
-     "text": "The",
-     "start": 1400,
-     "end": 1406
-    },
-    {
-     "text": "startup",
-     "start": 1406,
-     "end": 1423
-    },
-    {
-     "text": "sued",
-     "start": 1423,
-     "end": 1433
-    }
-   ]
-  },
-  {
-   "text": "for $900 million.",
-   "start": 1433,
-   "end": 1485,
-   "words": [
-    {
-     "text": "for",
-     "start": 1433,
-     "end": 1437
-    },
-    {
-     "text": "$900",
-     "start": 1437,
-     "end": 1457
-    },
-    {
-     "text": "million.",
-     "start": 1457,
-     "end": 1485
-    }
-   ]
-  },
-  {
-   "text": "And you're back",
-   "start": 1485,
-   "end": 1507,
-   "words": [
-    {
-     "text": "And",
-     "start": 1485,
-     "end": 1491
-    },
-    {
-     "text": "you're",
-     "start": 1491,
-     "end": 1501
-    },
-    {
-     "text": "back",
-     "start": 1501,
-     "end": 1507
-    }
-   ]
-  },
-  {
-   "text": "at the counter.",
-   "start": 1507,
-   "end": 1531,
-   "words": [
-    {
-     "text": "at",
-     "start": 1507,
-     "end": 1511
+     "text": "won",
+     "start": 1346,
+     "end": 1352
     },
     {
      "text": "the",
-     "start": 1511,
-     "end": 1514
-    },
-    {
-     "text": "counter.",
-     "start": 1514,
-     "end": 1531
+     "start": 1352,
+     "end": 1358
     }
    ]
   },
   {
-   "text": "Ice cream?",
-   "start": 1531,
+   "text": "overall World Cup.",
+   "start": 1358,
+   "end": 1399,
+   "words": [
+    {
+     "text": "overall",
+     "start": 1358,
+     "end": 1373
+    },
+    {
+     "text": "World",
+     "start": 1373,
+     "end": 1381
+    },
+    {
+     "text": "Cup.",
+     "start": 1381,
+     "end": 1399
+    }
+   ]
+  },
+  {
+   "text": "Officials were furious.",
+   "start": 1399,
+   "end": 1451,
+   "words": [
+    {
+     "text": "Officials",
+     "start": 1399,
+     "end": 1421
+    },
+    {
+     "text": "were",
+     "start": 1421,
+     "end": 1427
+    },
+    {
+     "text": "furious.",
+     "start": 1427,
+     "end": 1451
+    }
+   ]
+  },
+  {
+   "text": "They banned skating",
+   "start": 1451,
+   "end": 1483,
+   "words": [
+    {
+     "text": "They",
+     "start": 1451,
+     "end": 1459
+    },
+    {
+     "text": "banned",
+     "start": 1459,
+     "end": 1470
+    },
+    {
+     "text": "skating",
+     "start": 1470,
+     "end": 1483
+    }
+   ]
+  },
+  {
+   "text": "in the first",
+   "start": 1483,
+   "end": 1497,
+   "words": [
+    {
+     "text": "in",
+     "start": 1483,
+     "end": 1485
+    },
+    {
+     "text": "the",
+     "start": 1485,
+     "end": 1490
+    },
+    {
+     "text": "first",
+     "start": 1490,
+     "end": 1497
+    }
+   ]
+  },
+  {
+   "text": "and last 200",
+   "start": 1497,
+   "end": 1525,
+   "words": [
+    {
+     "text": "and",
+     "start": 1497,
+     "end": 1502
+    },
+    {
+     "text": "last",
+     "start": 1502,
+     "end": 1511
+    },
+    {
+     "text": "200",
+     "start": 1511,
+     "end": 1525
+    }
+   ]
+  },
+  {
+   "text": "meters,",
+   "start": 1525,
+   "end": 1541,
+   "words": [
+    {
+     "text": "meters,",
+     "start": 1525,
+     "end": 1541
+    }
+   ]
+  },
+  {
+   "text": "and made the",
+   "start": 1541,
    "end": 1558,
    "words": [
     {
-     "text": "Ice",
-     "start": 1531,
-     "end": 1542
+     "text": "and",
+     "start": 1541,
+     "end": 1547
     },
     {
-     "text": "cream?",
-     "start": 1542,
+     "text": "made",
+     "start": 1547,
+     "end": 1553
+    },
+    {
+     "text": "the",
+     "start": 1553,
      "end": 1558
     }
    ]
   },
   {
-   "text": "Machine's broken.",
+   "text": "courses steeper.",
    "start": 1558,
-   "end": 1595,
+   "end": 1590,
    "words": [
     {
-     "text": "Machine's",
+     "text": "courses",
      "start": 1558,
-     "end": 1577
+     "end": 1572
     },
     {
-     "text": "broken.",
-     "start": 1577,
-     "end": 1595
+     "text": "steeper.",
+     "start": 1572,
+     "end": 1590
     }
    ]
   },
   {
-   "text": "Subscribe and hit",
-   "start": 1595,
-   "end": 1648,
+   "text": "It didn't work.",
+   "start": 1590,
+   "end": 1626,
    "words": [
     {
-     "text": "Subscribe",
-     "start": 1595,
-     "end": 1636
+     "text": "It",
+     "start": 1590,
+     "end": 1599
     },
     {
-     "text": "and",
-     "start": 1636,
-     "end": 1640
+     "text": "didn't",
+     "start": 1599,
+     "end": 1613
     },
     {
-     "text": "hit",
-     "start": 1640,
-     "end": 1648
+     "text": "work.",
+     "start": 1613,
+     "end": 1626
     }
    ]
   },
   {
-   "text": "like!",
-   "start": 1648,
-   "end": 1658,
+   "text": "Today the whole",
+   "start": 1626,
+   "end": 1657,
    "words": [
     {
-     "text": "like!",
-     "start": 1648,
-     "end": 1658
+     "text": "Today",
+     "start": 1626,
+     "end": 1641
+    },
+    {
+     "text": "the",
+     "start": 1641,
+     "end": 1647
+    },
+    {
+     "text": "whole",
+     "start": 1647,
+     "end": 1657
     }
    ]
   },
   {
-   "text": "I've got a",
-   "start": 1658,
-   "end": 1676,
+   "text": "world skates.",
+   "start": 1657,
+   "end": 1683,
    "words": [
     {
-     "text": "I've",
-     "start": 1658,
-     "end": 1668
+     "text": "world",
+     "start": 1657,
+     "end": 1665
     },
     {
-     "text": "got",
-     "start": 1668,
-     "end": 1674
-    },
-    {
-     "text": "a",
-     "start": 1674,
-     "end": 1676
+     "text": "skates.",
+     "start": 1665,
+     "end": 1683
     }
    ]
   },
   {
-   "text": "lot more interesting",
-   "start": 1676,
-   "end": 1704,
+   "text": "Even the Norwegians",
+   "start": 1683,
+   "end": 1717,
    "words": [
     {
-     "text": "lot",
-     "start": 1676,
-     "end": 1685
+     "text": "Even",
+     "start": 1683,
+     "end": 1692
     },
     {
-     "text": "more",
-     "start": 1685,
-     "end": 1690
+     "text": "the",
+     "start": 1692,
+     "end": 1698
     },
     {
-     "text": "interesting",
-     "start": 1690,
-     "end": 1704
+     "text": "Norwegians",
+     "start": 1698,
+     "end": 1717
     }
    ]
   },
   {
-   "text": "stuff for you.",
-   "start": 1704,
-   "end": 1736,
+   "text": "are on the",
+   "start": 1717,
+   "end": 1731,
    "words": [
     {
-     "text": "stuff",
-     "start": 1704,
-     "end": 1714
+     "text": "are",
+     "start": 1717,
+     "end": 1722
     },
     {
-     "text": "for",
-     "start": 1714,
-     "end": 1718
+     "text": "on",
+     "start": 1722,
+     "end": 1725
     },
     {
-     "text": "you.",
-     "start": 1718,
-     "end": 1736
+     "text": "the",
+     "start": 1725,
+     "end": 1731
+    }
+   ]
+  },
+  {
+   "text": "rink.",
+   "start": 1731,
+   "end": 1749,
+   "words": [
+    {
+     "text": "rink.",
+     "start": 1731,
+     "end": 1749
     }
    ]
   }
