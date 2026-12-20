@@ -112,14 +112,13 @@ const Skis: React.FC<{ w?: K3[]; pos: V3; mode: Mode; c?: string; per?: number; 
   const ph = moving ? (s / per + seed) * Math.PI * 2 : 0;
   const dir = w && w[w.length - 1][1] < w[0][1] ? -1 : 1;
   return (<group position={[x, 0, z]} scale={[dir, 1, 1]}>{[-1, 1].map((k) => {
-    const sk = mode === "skate" ? -k * 0.22 : 0;
-    const slide = mode === "classic" ? Math.sin(ph) * 0.14 * k : 0;
-    const lift = mode === "skate" ? Math.max(0, Math.sin(ph) * k) * 0.06 : 0;
-    return (<group key={k} position={[slide, 0.012 + lift, k * (mode === "skate" ? 0.16 : 0.1)]} rotation={[0, sk, 0]}><Ski c={c} /></group>);
+    // каждая нога — на своей лыже: крепление ровно под ботинком (ботинки дудла на x = ±0.08)
+    const sk = mode === "skate" ? -k * (0.13 + 0.03 * Math.max(0, Math.sin(ph) * k)) : 0;
+    return (<group key={k} position={[k * 0.08 + 0.015 * dir, 0.012, k * 0.05]} rotation={[0, sk, 0]}><Ski c={c} /></group>);
   })}</group>);
 };
 const Skier: React.FC<{ a: Actor; mode: Mode; c?: string; per?: number }> = ({ a, mode, c = RED, per }) => (<>
-  <Doodle a={{ ...a, pos: [a.pos[0], 0.04, a.pos[2]], look: { ...a.look, shoe: "boot", shoeC: c, poles: true } }} /><Skis w={a.walk} pos={a.pos} mode={mode} c={c} per={per} seed={a.seed * 0.37} />
+  <Doodle a={{ ...a, glide: true, pos: [a.pos[0], 0.032, a.pos[2]], look: { ...a.look, shoe: "boot", shoeC: c, poles: true } }} /><Skis w={a.walk} pos={a.pos} mode={mode} c={c} per={per} seed={a.seed * 0.37} />
 </>);
 
 // ===================================================================== каток

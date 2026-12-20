@@ -192,7 +192,7 @@ export type Actor = {
   pos: V3; look: Look; seed: number;
   expr: [number, string][];                 // [[секунда, эмоция], ...] — бонк на каждой смене
   handF?: Key[]; handB?: Key[]; lean?: Key[]; talk?: [number, number][]; walk?: Key[]; hidden?: [number, number][];
-  tiltK?: Key[]; mug?: string; shake?: [number, number][];   // кружка в руке; «мотает головой»
+  tiltK?: Key[]; mug?: string; shake?: [number, number][]; glide?: boolean;   // кружка в руке; «мотает головой»
 };
 // Жест «указать» в сторону (dx, dz) от плеча: замах → выброс → удержание → возврат.
 export const pointKeys = (t: number, dx: number, dz: number, hold = 1.0, side: "f" | "b" = "f"): Key[] => {
@@ -234,8 +234,8 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
   };
   let bob = 0, pos: V3 = a.pos;
   if (a.walk) { const [x, z] = walkAt(t), [x2, z2] = walkAt(t - 0.07); pos = [x, a.pos[1], z];
-    if (Math.hypot(x - x2, z - z2) > 0.004) bob = Math.abs(Math.sin(t * 11)) * 0.05; }
-  pos = [pos[0], pos[1] + bob + Math.max(0, Math.sin(t * 2.2 + a.seed)) * 0.008, pos[2]];
+    if (!a.glide && Math.hypot(x - x2, z - z2) > 0.004) bob = Math.abs(Math.sin(t * 11)) * 0.05; }
+  pos = [pos[0], pos[1] + bob + (a.glide ? 0 : Math.max(0, Math.sin(t * 2.2 + a.seed)) * 0.008), pos[2]];
   const yaw = Math.atan2(cam.x - pos[0], cam.z - pos[2]);
   return (
     <mesh position={[pos[0], pos[1] + PLANE_H / 2, pos[2]]} rotation={[0, yaw, 0]} receiveShadow>
