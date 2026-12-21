@@ -25,7 +25,7 @@ export const useSec = () => { const f = useCurrentFrame(); const { t0 } = useCon
 
 // ------------------------------------------------------------------ обводка рёбер (как Line Art)
 let lineMat: LineMaterial | null = null;
-const getLineMat = (w: number, h: number) => {
+export const getLineMat = (w: number, h: number) => {
   if (!lineMat) lineMat = new LineMaterial({ color: LINE, linewidth: 3.2, worldUnits: false });
   lineMat.resolution.set(w, h);
   return lineMat;
@@ -192,7 +192,7 @@ export type Actor = {
   pos: V3; look: Look; seed: number;
   expr: [number, string][];                 // [[секунда, эмоция], ...] — бонк на каждой смене
   handF?: Key[]; handB?: Key[]; lean?: Key[]; talk?: [number, number][]; walk?: Key[]; hidden?: [number, number][];
-  tiltK?: Key[]; mug?: string; shake?: [number, number][]; glide?: boolean;   // кружка в руке; «мотает головой»
+  tiltK?: Key[]; mug?: string; lo?: boolean; shake?: [number, number][]; glide?: boolean;   // кружка в руке; «мотает головой»
 };
 // Жест «указать» в сторону (dx, dz) от плеча: замах → выброс → удержание → возврат.
 export const pointKeys = (t: number, dx: number, dz: number, hold = 1.0, side: "f" | "b" = "f"): Key[] => {
@@ -204,7 +204,7 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
   const sec = useSec();
   const { cam } = useContext(ShotCtx);
   const { canvas, tex } = useMemo(() => {
-    const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
+    const cv = document.createElement("canvas"); cv.width = a.lo ? CW / 2 : CW; cv.height = a.lo ? CH / 2 : CH;
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { canvas: cv, tex: t };
   }, []);
   const f2 = Math.floor(sec * FPS / 2) * 2;                              // для моргания и дрожи (15 р/с)
@@ -223,7 +223,8 @@ export const Doodle: React.FC<{ a: Actor }> = ({ a }) => {
     handF: a.handF ? track(t, a.handF) : REST_F, handB: a.handB ? track(t, a.handB) : REST_B,
     lean: (a.lean ? track(t, a.lean)[0] : 0) + Math.sin(t * 1.4 + a.seed * 1.7) * 0.035, tilt: (a.tiltK ? track(t, a.tiltK)[0] : 0) + Math.sin(t * 1.1 + a.seed) * 0.05 + (a.shake?.some(([s, e]) => t >= s && t < e) ? Math.sin(t * 15) * 0.2 : 0), mug: a.mug,
   };
-  drawDoodle(canvas.getContext("2d")!, a.look, pose, rnd);
+  const g2 = canvas.getContext("2d")!; g2.setTransform(a.lo ? 0.5 : 1, 0, 0, a.lo ? 0.5 : 1, 0, 0);
+  drawDoodle(g2, a.look, pose, rnd);
   tex.needsUpdate = true;
   // ходьба: ровная скорость (без «перелёта»), с подпрыгиванием шагов
   const walkAt = (tt: number): [number, number] => {

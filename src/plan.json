@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "total": 1875,
+ "total": 2018,
  "video": "video.mp4",
  "voice": "voice.mp3",
  "music": "music.wav",
@@ -145,11 +145,11 @@
     {
      "text": "Imagine",
      "start": 143,
-     "end": 161
+     "end": 162
     },
     {
      "text": "you",
-     "start": 161,
+     "start": 162,
      "end": 167
     },
     {
@@ -452,11 +452,11 @@
     {
      "text": "And",
      "start": 562,
-     "end": 572
+     "end": 571
     },
     {
      "text": "everyone",
-     "start": 572,
+     "start": 571,
      "end": 589
     },
     {
@@ -1356,11 +1356,11 @@
     {
      "text": "tourist",
      "start": 1722,
-     "end": 1739
+     "end": 1740
     },
     {
      "text": "told",
-     "start": 1739,
+     "start": 1740,
      "end": 1746
     }
    ]
@@ -1368,7 +1368,7 @@
   {
    "text": "them nothing new.",
    "start": 1746,
-   "end": 1775,
+   "end": 1776,
    "words": [
     {
      "text": "them",
@@ -1383,28 +1383,28 @@
     {
      "text": "new.",
      "start": 1766,
-     "end": 1775
+     "end": 1776
     }
    ]
   },
   {
    "text": "But now everyone",
-   "start": 1775,
+   "start": 1776,
    "end": 1814,
    "words": [
     {
      "text": "But",
-     "start": 1775,
+     "start": 1776,
      "end": 1785
     },
     {
      "text": "now",
      "start": 1785,
-     "end": 1794
+     "end": 1796
     },
     {
      "text": "everyone",
-     "start": 1794,
+     "start": 1796,
      "end": 1814
     }
    ]
@@ -1412,7 +1412,7 @@
   {
    "text": "knew that everyone",
    "start": 1814,
-   "end": 1845,
+   "end": 1846,
    "words": [
     {
      "text": "knew",
@@ -1427,19 +1427,119 @@
     {
      "text": "everyone",
      "start": 1828,
-     "end": 1845
+     "end": 1846
     }
    ]
   },
   {
    "text": "knew.",
-   "start": 1845,
-   "end": 1863,
+   "start": 1846,
+   "end": 1878,
    "words": [
     {
      "text": "knew.",
-     "start": 1845,
-     "end": 1863
+     "start": 1846,
+     "end": 1878
+    }
+   ]
+  },
+  {
+   "text": "Subscribe and hit",
+   "start": 1878,
+   "end": 1918,
+   "words": [
+    {
+     "text": "Subscribe",
+     "start": 1878,
+     "end": 1905
+    },
+    {
+     "text": "and",
+     "start": 1905,
+     "end": 1910
+    },
+    {
+     "text": "hit",
+     "start": 1910,
+     "end": 1918
+    }
+   ]
+  },
+  {
+   "text": "like!",
+   "start": 1918,
+   "end": 1928,
+   "words": [
+    {
+     "text": "like!",
+     "start": 1918,
+     "end": 1928
+    }
+   ]
+  },
+  {
+   "text": "I've got a",
+   "start": 1928,
+   "end": 1947,
+   "words": [
+    {
+     "text": "I've",
+     "start": 1928,
+     "end": 1937
+    },
+    {
+     "text": "got",
+     "start": 1937,
+     "end": 1943
+    },
+    {
+     "text": "a",
+     "start": 1943,
+     "end": 1947
+    }
+   ]
+  },
+  {
+   "text": "lot more interesting",
+   "start": 1947,
+   "end": 1974,
+   "words": [
+    {
+     "text": "lot",
+     "start": 1947,
+     "end": 1954
+    },
+    {
+     "text": "more",
+     "start": 1954,
+     "end": 1960
+    },
+    {
+     "text": "interesting",
+     "start": 1960,
+     "end": 1974
+    }
+   ]
+  },
+  {
+   "text": "stuff for you.",
+   "start": 1974,
+   "end": 2005,
+   "words": [
+    {
+     "text": "stuff",
+     "start": 1974,
+     "end": 1983
+    },
+    {
+     "text": "for",
+     "start": 1983,
+     "end": 1988
+    },
+    {
+     "text": "you.",
+     "start": 1988,
+     "end": 2005
     }
    ]
   }

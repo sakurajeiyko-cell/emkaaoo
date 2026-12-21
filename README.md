@@ -6,7 +6,7 @@
 Локально: `npm ci`, затем `REMOTION_VFPS=15 npx remotion render src/index.ts Video out/preview.mp4 --scale=0.5`.
 Прошлый ролик (лыжник Билл Кох): тексты, тайминги и Video.tsx в `script/ski/`.
 Прошлый ролик (мороженое McDonald's): тексты, тайминги и Video.tsx в `script/icecream/`.
-Шоты — `src/Video.tsx` (массив SHOTS: время начала и камера каждой склейки), улица с машинами — `src/town.tsx`, моменты — по словам голоса: `at(абзац, слово)` из `src/words.json` (`node tools/words.mjs` после `plan.mjs`); голос `public/voice.mp3` (ElevenLabs, Brian, ×1.1), субтитры `src/plan.json` (`node tools/plan.mjs`), музыка `node tools/music.mjs 63 playful`. Тайминги слов: `python3 tools/asr_sherpa.py public/voice.mp3 ~/asr/sherpa-onnx-zipformer-en-2023-06-26`, затем `python3 tools/numfix.py` (числа), `plan.mjs`, `words.mjs`.
+Шоты — `src/Video.tsx` (массив SHOTS: время начала и камера каждой склейки), улица с машинами — `src/town.tsx`, `src/street.tsx` (главная улица, автобус, телефонные будки), моменты — по словам голоса: `at(абзац, слово)` из `src/words.json` (`node tools/words.mjs` после `plan.mjs`); голос `public/voice.mp3` (ElevenLabs, Brian, ×1.1), субтитры `src/plan.json` (`node tools/plan.mjs`), музыка `node tools/music.mjs 63 playful`. Тайминги слов: `python3 tools/asr_sherpa.py public/voice.mp3 ~/asr/sherpa-onnx-zipformer-en-2023-06-26`, затем `python3 tools/numfix.py` (числа), `plan.mjs`, `words.mjs`.
 Прошлый ролик (хот-дог Costco): тексты, тайминги и Video.tsx в `script/costco/`.
 Прошлый ролик (цент против миллиона): тексты, тайминги и Video.tsx в `script/penny/`.
 Прошлый ролик (средний попкорн): тексты, тайминги и Video.tsx в `script/popcorn/`.

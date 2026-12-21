@@ -1,7 +1,8 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
 export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean; cap?: string;
-  shoe?: "boot" | "sneaker" | "skate"; shoeC?: string; poles?: boolean; nose?: string };
+  shoe?: "boot" | "sneaker" | "skate"; shoeC?: string; poles?: boolean; nose?: string;
+  hat?: string; hatC?: string; glasses?: "round" | "sun" | "square"; stache?: string; beard?: string; scarf?: string; bag?: string; apron?: string; camera?: boolean; bow?: string; buttons?: boolean; blush?: boolean; earrings?: string; hairC?: string };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
@@ -118,6 +119,14 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     ctx.fillStyle = look.tie; ctx.beginPath(); ctx.moveTo(-W * 0.035 * K, -bh * 0.95 * K); ctx.lineTo(W * 0.035 * K, -bh * 0.95 * K);
     ctx.lineTo(W * 0.05 * K, -bh * 0.55 * K); ctx.lineTo(0, -bh * 0.48 * K); ctx.lineTo(-W * 0.05 * K, -bh * 0.55 * K); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
+  if (look.buttons) { ctx.fillStyle = "#fff6dc"; stroke(0.006); for (const k of [0.5, 0.33, 0.16]) { ctx.beginPath(); ctx.arc(0, -bh * k * K, 0.011 * K, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } }
+  if (look.apron) { ctx.fillStyle = look.apron; stroke(0.012); ctx.beginPath(); ctx.roundRect(-bw * 0.33 * K, -bh * 0.66 * K, bw * 0.66 * K, bh * 0.6 * K, 0.03 * K); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-bw * 0.17 * K, -bh * 0.36 * K, bw * 0.34 * K, bh * 0.18 * K, 0.015 * K); ctx.stroke(); }
+  if (look.bag) { stroke(0.034); ctx.beginPath(); ctx.moveTo(-bw * 0.32 * K, -bh * 0.94 * K); ctx.lineTo(bw * 0.46 * K, -bh * 0.2 * K); ctx.stroke(); stroke(0.02, look.bag); ctx.beginPath(); ctx.moveTo(-bw * 0.32 * K, -bh * 0.94 * K); ctx.lineTo(bw * 0.46 * K, -bh * 0.2 * K); ctx.stroke();
+    ctx.fillStyle = look.bag; stroke(0.014); ctx.beginPath(); ctx.roundRect(bw * 0.22 * K, -bh * 0.3 * K, 0.13 * K, 0.12 * K, 0.02 * K); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#ffd23f"; ctx.fillRect((bw * 0.22 + 0.055) * K, (-bh * 0.3 + 0.045) * K, 0.022 * K, 0.028 * K); }
+  if (look.camera) { stroke(0.012); ctx.beginPath(); ctx.moveTo(-bw * 0.26 * K, -bh * 0.96 * K); ctx.lineTo(-0.05 * K, -bh * 0.5 * K); ctx.moveTo(bw * 0.26 * K, -bh * 0.96 * K); ctx.lineTo(0.05 * K, -bh * 0.5 * K); ctx.stroke();
+    ctx.fillStyle = "#3a3f4a"; stroke(0.012); ctx.beginPath(); ctx.roundRect(-0.075 * K, -bh * 0.52 * K, 0.15 * K, 0.1 * K, 0.015 * K); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#bfe0ff"; ctx.beginPath(); ctx.arc(0, (-bh * 0.52 + 0.052) * K, 0.034 * K, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#d64545"; ctx.beginPath(); ctx.arc(0.053 * K, (-bh * 0.52 + 0.02) * K, 0.01 * K, 0, Math.PI * 2); ctx.fill(); }
   if (look.lanyard) {
     stroke(0.018, "#2f6fd6"); ctx.beginPath(); ctx.moveTo(-W * 0.16 * K, -bh * 0.98 * K); ctx.lineTo(-W * 0.2 * K, -bh * 0.44 * K); ctx.stroke();
     ctx.fillStyle = "#fff"; stroke(0.008); ctx.fillRect(-W * 0.3 * K, -bh * 0.44 * K, W * 0.2 * K, bh * 0.22 * K); ctx.strokeRect(-W * 0.3 * K, -bh * 0.44 * K, W * 0.2 * K, bh * 0.22 * K);
@@ -137,11 +146,11 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
   ctx.restore();
   stroke(0.028); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
   // волосы (чёлка выше бровей)
-  ctx.fillStyle = "#1b1615"; ctx.beginPath(); ctx.arc(0, 0, r * 1.05, Math.PI, Math.PI * 2);
+  const HC = look.hairC ?? "#1b1615"; ctx.fillStyle = HC; ctx.beginPath(); ctx.arc(0, 0, r * 1.05, Math.PI, Math.PI * 2);
   const fr = look.hair === "slick" ? 0.55 : 0.46;
   ctx.lineTo(r * 0.85, -r * (fr - 0.04)); ctx.lineTo(r * 0.45, -r * (fr + 0.02)); ctx.lineTo(-r * 0.2, -r * (fr + 0.06)); ctx.lineTo(-r * 0.8, -r * fr);
   ctx.closePath(); ctx.fill(); stroke(0.022); ctx.stroke();
-  ctx.fillStyle = "#1b1615";
+  ctx.fillStyle = HC;
   if (look.hair === "spiky") for (let i = 0; i < 6; i++) { const a = Math.PI * (1.08 + i * 0.17);
     ctx.beginPath(); ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r * 0.9); ctx.lineTo(Math.cos(a + 0.08) * r * 1.28, Math.sin(a + 0.08) * r * 1.22); ctx.lineTo(Math.cos(a + 0.17) * r, Math.sin(a + 0.17) * r * 0.9); ctx.fill(); }
   if (look.hair === "long") { ctx.fillRect(-r * 1.06, -r * 0.1, r * 0.22, r * 1.15); ctx.fillRect(r * 0.84, -r * 0.1, r * 0.22, r * 1.15); }
@@ -195,7 +204,10 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     if (q) { ctx.fillStyle = INK; ctx.font = `900 ${r * 0.32}px Arial Black, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", lx * 0.05, ny + r * 0.02); }
     else { ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.beginPath(); ctx.ellipse(lx * 0.05 - r * 0.06, ny - r * 0.06, r * 0.04, r * 0.03, 0, 0, Math.PI * 2); ctx.fill(); }
   }
+  if (look.blush && !E.cheeks) { ctx.fillStyle = "rgba(255,130,130,0.5)"; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * r * 0.58, r * 0.27, r * 0.14, r * 0.09, 0, 0, Math.PI * 2); ctx.fill(); } }
   if (E.cheeks) { ctx.fillStyle = "#f0b3a4"; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * r * 0.55, r * 0.3, r * 0.2, r * 0.14, 0, 0, Math.PI * 2); ctx.fill(); } }
+  if (look.beard) { ctx.fillStyle = look.beard; stroke(0.018); ctx.beginPath(); ctx.arc(0, 0, r * 0.99, Math.PI * 0.05, Math.PI * 0.95); ctx.quadraticCurveTo(-r * 0.62, r * 0.36, -r * 0.3, r * 0.36); ctx.lineTo(r * 0.3, r * 0.36); ctx.quadraticCurveTo(r * 0.62, r * 0.36, r * 0.98, r * 0.16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f5f1ea"; ctx.beginPath(); ctx.ellipse(0, r * 0.56, r * 0.4, r * 0.23, 0, 0, Math.PI * 2); ctx.fill(); }
   // рот
   let [mt, mp] = E.mouth;
   const tk = p.talk ?? 0;
@@ -232,8 +244,36 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     ctx.fillStyle = "#d66a6c"; ctx.beginPath(); ctx.ellipse(mx, my + mh * 0.6, mw * 0.5, mh * 0.25, 0, 0, Math.PI * 2); ctx.fill();
     stroke(0.024, "#fff"); ctx.beginPath(); ctx.moveTo(mx - mw * 0.75, my - r * 0.025); ctx.lineTo(mx + mw * 0.75, my - r * 0.025); ctx.stroke();
   }
+  if (look.stache) { ctx.fillStyle = look.stache; stroke(0.01); for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, r * 0.36); ctx.quadraticCurveTo(s * r * 0.2, r * 0.28, s * r * 0.4, r * 0.42); ctx.quadraticCurveTo(s * r * 0.5, r * 0.4, s * r * 0.48, r * 0.3); ctx.quadraticCurveTo(s * r * 0.44, r * 0.56, s * r * 0.1, r * 0.46); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
+  if (look.glasses) { const sun = look.glasses === "sun"; for (const s of [-1, 1]) { stroke(0.02, sun ? INK : "#7a2b1c"); ctx.beginPath(); if (look.glasses === "round") ctx.arc(s * r * 0.35, -r * 0.02, r * 0.25, 0, Math.PI * 2); else ctx.roundRect(s * r * 0.35 - r * 0.25, -r * 0.2, r * 0.5, r * 0.36, r * 0.09);
+      if (sun) { ctx.fillStyle = "#26304a"; ctx.fill(); } else { ctx.fillStyle = "rgba(190,230,255,0.25)"; ctx.fill(); } ctx.stroke(); ctx.beginPath(); ctx.moveTo(s * r * 0.6, -r * 0.06); ctx.lineTo(s * r * 0.95, -r * 0.12); ctx.stroke();
+      if (sun) { stroke(0.012, "#ffffff"); ctx.beginPath(); ctx.moveTo(s * r * 0.35 - r * 0.12, r * 0.04); ctx.lineTo(s * r * 0.35 - r * 0.02, -r * 0.12); ctx.stroke(); } }
+    stroke(0.018, sun ? INK : "#7a2b1c"); ctx.beginPath(); ctx.moveTo(-r * 0.1, -r * 0.04); ctx.lineTo(r * 0.1, -r * 0.04); ctx.stroke(); }
+  if (look.earrings) { ctx.fillStyle = look.earrings; stroke(0.01); for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * r * 0.95, r * 0.38, r * 0.09, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } }
+  if (look.hat) {   // головные уборы: поверх волос, лоб открыт
+    const h = look.hatC ?? "#d64545"; ctx.fillStyle = h; stroke(0.022);
+    const P = (f: () => void, c?: string) => { if (c) ctx.fillStyle = c; ctx.beginPath(); f(); ctx.fill(); ctx.stroke(); };
+    switch (look.hat) {
+      case "beanie": P(() => { ctx.arc(0, -r * 0.4, r * 0.93, Math.PI, Math.PI * 2); ctx.closePath(); }); P(() => ctx.roundRect(-r * 1.0, -r * 0.62, r * 2.0, r * 0.28, r * 0.1), "#fff6dc"); P(() => ctx.arc(0, -r * 1.42, r * 0.2, 0, Math.PI * 2)); break;
+      case "top": P(() => ctx.rect(-r * 0.55, -r * 1.75, r * 1.1, r * 1.1), h); ctx.fillStyle = "#d64545"; ctx.fillRect(-r * 0.54, -r * 0.95, r * 1.08, r * 0.2); P(() => ctx.ellipse(0, -r * 0.68, r * 1.05, r * 0.14, 0, 0, Math.PI * 2), h); break;
+      case "cowboy": P(() => { ctx.moveTo(-r * 0.62, -r * 0.7); ctx.quadraticCurveTo(-r * 0.6, -r * 1.55, -r * 0.2, -r * 1.42); ctx.quadraticCurveTo(0, -r * 1.25, r * 0.2, -r * 1.42); ctx.quadraticCurveTo(r * 0.6, -r * 1.55, r * 0.62, -r * 0.7); ctx.closePath(); }); P(() => { ctx.moveTo(-r * 1.45, -r * 0.95); ctx.quadraticCurveTo(-r * 0.8, -r * 0.5, 0, -r * 0.55); ctx.quadraticCurveTo(r * 0.8, -r * 0.5, r * 1.45, -r * 0.95); ctx.quadraticCurveTo(r * 0.8, -r * 0.82, 0, -r * 0.82); ctx.quadraticCurveTo(-r * 0.8, -r * 0.82, -r * 1.45, -r * 0.95); }); break;
+      case "chef": for (const [x, y, q] of [[-0.45, -1.35, 0.38], [0.45, -1.35, 0.38], [0, -1.5, 0.45]]) P(() => ctx.arc(x * r, y * r, q * r, 0, Math.PI * 2), "#ffffff"); P(() => ctx.rect(-r * 0.68, -r * 1.2, r * 1.36, r * 0.55), "#ffffff"); break;
+      case "grad": P(() => ctx.rect(-r * 0.72, -r * 1.0, r * 1.44, r * 0.42), h); P(() => { ctx.moveTo(0, -r * 1.6); ctx.lineTo(r * 1.3, -r * 1.15); ctx.lineTo(0, -r * 0.8); ctx.lineTo(-r * 1.3, -r * 1.15); ctx.closePath(); }, h); stroke(0.018, "#ffd23f"); ctx.beginPath(); ctx.moveTo(0, -r * 1.18); ctx.lineTo(r * 0.95, -r * 1.05); ctx.lineTo(r * 0.98, -r * 0.6); ctx.stroke(); ctx.fillStyle = "#ffd23f"; ctx.fillRect(r * 0.9, -r * 0.62, r * 0.16, r * 0.24); break;
+      case "beret": P(() => ctx.ellipse(-r * 0.12, -r * 0.92, r * 1.02, r * 0.4, -0.16, 0, Math.PI * 2)); P(() => ctx.arc(-r * 0.05, -r * 1.36, r * 0.07, 0, Math.PI * 2)); break;
+      case "phones": stroke(0.045); ctx.beginPath(); ctx.arc(0, -r * 0.05, r * 1.12, Math.PI * 1.02, Math.PI * 1.98); ctx.stroke(); stroke(0.026, h); ctx.beginPath(); ctx.arc(0, -r * 0.05, r * 1.12, Math.PI * 1.02, Math.PI * 1.98); ctx.stroke(); stroke(0.02); for (const s of [-1, 1]) P(() => ctx.roundRect(s * r * 1.1 - r * 0.15, -r * 0.25, r * 0.3, r * 0.55, r * 0.12), h); break;
+      case "flower": for (let i = 0; i < 6; i++) P(() => ctx.arc(r * 0.62 + Math.cos(i * 1.047) * r * 0.2, -r * 0.82 + Math.sin(i * 1.047) * r * 0.2, r * 0.14, 0, Math.PI * 2), h); P(() => ctx.arc(r * 0.62, -r * 0.82, r * 0.13, 0, Math.PI * 2), "#ffd23f"); break;
+      case "bow": for (const s of [-1, 1]) P(() => { ctx.moveTo(0, -r * 1.08); ctx.lineTo(s * r * 0.52, -r * 1.42); ctx.lineTo(s * r * 0.52, -r * 0.78); ctx.closePath(); }, h); P(() => ctx.arc(0, -r * 1.08, r * 0.13, 0, Math.PI * 2), h); break;
+      case "straw": P(() => { ctx.arc(0, -r * 0.72, r * 0.68, Math.PI, Math.PI * 2); ctx.closePath(); }, h); ctx.fillStyle = "#d64545"; ctx.fillRect(-r * 0.67, -r * 0.92, r * 1.34, r * 0.18); P(() => ctx.ellipse(0, -r * 0.7, r * 1.3, r * 0.17, 0, 0, Math.PI * 2), h); break;
+      case "helmet": P(() => { ctx.arc(0, -r * 0.45, r * 0.98, Math.PI, Math.PI * 2); ctx.closePath(); }, h); P(() => ctx.roundRect(-r * 0.12, -r * 1.48, r * 0.24, r * 1.0, r * 0.08), h); P(() => ctx.roundRect(-r * 1.12, -r * 0.56, r * 2.24, r * 0.16, r * 0.07), h); break;
+      case "party": P(() => { ctx.moveTo(0, -r * 2.0); ctx.lineTo(r * 0.52, -r * 0.78); ctx.lineTo(-r * 0.52, -r * 0.78); ctx.closePath(); }, h); P(() => ctx.arc(0, -r * 2.0, r * 0.13, 0, Math.PI * 2), "#ffd23f"); for (const [x, y] of [[0, -1.5], [-0.2, -1.05], [0.22, -1.1]]) { ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x * r, y * r, r * 0.07, 0, Math.PI * 2); ctx.fill(); } break;
+    }
+  }
   if (E.sweat) { ctx.fillStyle = "#c9e6ff"; stroke(0.01, "#3d7fd0"); ctx.beginPath(); ctx.moveTo(r * 0.98, -r * 0.5); ctx.quadraticCurveTo(r * 1.1, -r * 0.25, r * 0.98, -r * 0.18); ctx.quadraticCurveTo(r * 0.86, -r * 0.25, r * 0.98, -r * 0.5); ctx.fill(); ctx.stroke(); }
   ctx.restore();
+  if (look.scarf || look.bow) { ctx.save(); const n = B(0, bh); ctx.translate(X(n[0]), Y(n[1])); ctx.rotate(lean); stroke(0.016);
+    if (look.scarf) { ctx.fillStyle = look.scarf; ctx.beginPath(); ctx.roundRect(0.03 * K, 0, 0.065 * K, 0.19 * K, 0.015 * K); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-0.13 * K, -0.035 * K, 0.26 * K, 0.075 * K, 0.035 * K); ctx.fill(); ctx.stroke(); }
+    if (look.bow) { ctx.fillStyle = look.bow; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, 0.04 * K); ctx.lineTo(s * 0.075 * K, 0); ctx.lineTo(s * 0.075 * K, 0.08 * K); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
+    ctx.restore(); }
   // передняя рука поверх
   if (p.mug) {   // кружка в передней руке
     const x = X(hF[0]), y = Y(hF[1]), w = 0.12 * K, h = 0.14 * K;
