@@ -1,7 +1,7 @@
 // Персонаж-дудл на Canvas 2D — порт kit/chars.py: тот же дизайн и та же мимика.
 // Локальные координаты в метрах: x вправо, z вверх, 0 = пол. Плоскость PLANE_W × PLANE_H.
 export type Look = { body: string; hair: "bowl" | "spiky" | "long" | "slick"; tie?: string; lanyard?: boolean; stripes?: string; creepy?: boolean; cap?: string;
-  shoe?: "boot" | "sneaker" | "skate"; shoeC?: string; poles?: boolean };
+  shoe?: "boot" | "sneaker" | "skate"; shoeC?: string; poles?: boolean; nose?: string };
 export type Pose = {
   expr: string; blink: boolean; bonk: number; breathe: number; lookX?: number; talk?: number;
   lean?: number; tilt?: number; squash?: number; hip?: number;
@@ -189,12 +189,18 @@ export function drawDoodle(ctx: CanvasRenderingContext2D, look: Look, p: Pose, r
     const inner = ex - s * r * 0.13, outer = ex + s * r * 0.15;
     stroke(0.028); ctx.beginPath(); ctx.moveTo(outer, by + bt * r * 0.07); ctx.lineTo((inner + outer) / 2, by - r * 0.02); ctx.lineTo(inner, by - bt * r * 0.14); ctx.stroke();
   }
+  if (look.nose) {   // нос: цвет или "?" (зритель не знает своего)
+    const q = look.nose === "?", ny = r * 0.2;
+    ctx.fillStyle = q ? "#ffd23f" : look.nose; stroke(0.02); ctx.beginPath(); ctx.ellipse(lx * 0.05, ny, r * (q ? 0.2 : 0.17), r * (q ? 0.2 : 0.15), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (q) { ctx.fillStyle = INK; ctx.font = `900 ${r * 0.32}px Arial Black, Arial, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", lx * 0.05, ny + r * 0.02); }
+    else { ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.beginPath(); ctx.ellipse(lx * 0.05 - r * 0.06, ny - r * 0.06, r * 0.04, r * 0.03, 0, 0, Math.PI * 2); ctx.fill(); }
+  }
   if (E.cheeks) { ctx.fillStyle = "#f0b3a4"; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * r * 0.55, r * 0.3, r * 0.2, r * 0.14, 0, 0, Math.PI * 2); ctx.fill(); } }
   // рот
   let [mt, mp] = E.mouth;
   const tk = p.talk ?? 0;
   if (tk > 0.15 && ["flat", "smirk", "squiggle", "pressed"].includes(mt)) { mt = "open"; mp = 0.4 + 0.6 * tk; }
-  const my = r * 0.45, mx = lx * 0.04;
+  const my = r * (look.nose ? 0.53 : 0.45), mx = lx * 0.04;
   stroke(0.018);
   if (mt === "flat") { ctx.beginPath(); ctx.moveTo(mx - r * 0.17, my); ctx.quadraticCurveTo(mx, my - mp * r * 0.12, mx + r * 0.17, my); ctx.stroke(); }
   else if (mt === "smirk") { ctx.beginPath(); ctx.moveTo(mx - r * 0.14, my); ctx.quadraticCurveTo(mx + r * 0.05, my + r * 0.12, mx + r * 0.22, my - r * 0.08); ctx.stroke(); }
